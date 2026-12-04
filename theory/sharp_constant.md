@@ -16,7 +16,8 @@ o(·) and C are uniform over all graphs; they depend on d only.
 
 Let d ≥ 4. As n → ∞ with nd even:
 
-(a) **Regular graphs are asymptotically tied.** A*_reg = A(H) + O(n^{−1−η_d}), η_d := min(1/d, 1 − 3/d)/2 > 0, where H is
+(a) **Asymptotic near-optimality of high-girth regular expanders.** *(Heading corrected 2026-12-04: (a) does not say that all
+regular graphs have similar reliability, only that none beats H by more than o(1/n).)* A*_reg = A(H) + O(n^{−1−η_d}), η_d := min(1/d, 1 − 3/d)/2 > 0, where H is
 the high-girth expander of Theorem S. In particular every d-regular graph has A ≤ A(H) + o(1/n).
 
 (b) **Penalty per deficient vertex.** Uniformly over irregular G ∈ 𝒢_{n,m}:
@@ -171,7 +172,8 @@ Hence, on (0, p₊],
      results file is replaced.)*
 3. **d = 3.** The same statement is expected (κ₃ = 1/3, T = 1 structure). The proof does not transfer verbatim: for d = 3 the
    weight-5 clusters (ε₁'s np^{3d−4} = np⁵ term) integrate to Θ(1/n). One would redo (a)–(c) inside the S₃ framework, where those
-   terms are put into Y exactly. **OPEN** (conjecture C3 in `HYPOTHESES.md`).
+   terms are put into Y exactly. *Update 2026-12-04:* done in `theory/cubic_sharp.md` (Theorem K₃, **VERIFIED**): n·Δ(n,3) → −1/3 and
+   the T = 1 structure hold for large even n.
 4. **Not covered.** (c) only says the best irregular graph is at most 1/(dn) worse than H. It does not identify *which* T = 1 graph is
    best. The data (`results/irregular_structure.md`) say: the best one is the best single endpoint relocation of the regular
    maximizer, and its deficient and surplus vertices are adjacent, except at (7,4) and (10,7). Heuristically adjacency saves one

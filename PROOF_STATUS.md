@@ -1,6 +1,6 @@
 # Proof status
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-04.
 
 Status labels (revised 2026-12-03 after the independent review; see `reports/INDEPENDENT_VERIFICATION.md`):
 * **VERIFIED**: complete proof written, and checked step by step by an independent adversarial referee (a separate agent that
@@ -49,7 +49,8 @@ reading is simple graphs.** The multigraph reading is tracked separately (§2, l
 | **Every fixed d ≥ 2, all n ≥ n_0(d)** | **CORRECTED AND VERIFIED** (Cor. S: d = 2 plus Thms S, S₃). n_0(d) is not explicit (≈ 10^{47} or more for d = 3) | `theory/sparse_regime.md` |
 | Small-p consequence of Theorem 5: "if G − h − ℓ is connected then R_{G'} − R_G = p^{deg ℓ}(1+O(p))" | **DISPROVED** (n = 8 counterexample, leading term −p). Replaced by Proposition 5a (needs λ(G−h−ℓ) ≥ s_0+1), which is VERIFIED. No proof used the false claim. | `theory/relocation_identity.md`; `experiments/check_relocation_smallp.py` |
 | Fixed d ≥ 4: sharp constant n·Δ(n,d) → −1/d, and every best irregular graph has degree sequence (d−1)¹dⁿ⁻²(d+1)¹ for n ≥ n₂(d) (Theorem K, Cor. K1, K2) | **CORRECTED AND VERIFIED** (2026-12-04; exposition fixes E1–E7) | `theory/sharp_constant.md`; `reports/review_theorem_K.md` |
-| d = 3: sharp constant −1/3 and T = 1 structure | OPEN (conjecture C3) | `theory/sharp_constant.md` Remark 3 |
+| d = 3: sharp constant n·Δ(n,3) → −1/3, and every best irregular graph has degree sequence (2, 3ⁿ⁻², 4) for large even n (Theorem K₃, Cor. K₃1, K₃2; former conjecture C3) | **VERIFIED** (2026-12-04; referee found no fatal or substantive issue, eight minor exposition items applied; one arithmetic slip in the referee's own remark on T₀ corrected by erratum) | `theory/cubic_sharp.md`; `reports/review_theorem_K3.md` |
+| **Every fixed d ≥ 3: regular maximizers, gap (1+o(1))/(dn), best irregular graph has exactly one vertex of degree d−1 and one of degree d+1 (Theorem F)** | Assembly of Theorems S, S₃, K, K₃ (status of its parts) | `theory/fixed_degree_theorem.md` |
 | d and n−d both growing | OPEN. Neither Theorem S nor Theorem D\* applies. Conjectures U and U-mid and the obstruction are in `theory/middle_regime.md` | — |
 | Fixed d ≥ 3 with n_0(d) > n > 12, and c ≥ 2 with n_1(c) > n > 12 | OPEN (all thresholds are astronomical) | — |
 | Multigraph version (loopless) | SUPPORTED for 16 pairs, including d ≥ n | `results/multigraph/` |
@@ -71,6 +72,7 @@ reading is simple graphs.** The multigraph reading is tracked separately (§2, l
 | Lemma F (fragmentation), Lemma Q (separated-set ratio), Lemma T (cluster sum via Cayley / tree function) | **VERIFIED** (also checked numerically, no violation; `results/review_D_lemmas.txt`) | `theory/dense_regime.md` §2 |
 | Lemma M (gluing bookkeeping for low-degree clusters) | **CORRECTED AND VERIFIED** (statement true; proof's union bound repaired by excluding 2-cycles) | `theory/dense_regime.md` §5.2 |
 | Lemma W (weight ≥ 3d−4 for non-edge-local clusters of I/J events, d ≥ 4), Lemma E (edge-local cumulants), Lemma C (cluster expansion of the I/J family via MNPS) | **CORRECTED AND VERIFIED** (Lemma W first-moment sentence; Ξ_0 removed from Lemma C; Lemma C given MNPS Thm 11); Lemma C's error exponents checked by exact power series on 19 regular graphs | `theory/sparse_regime.md` §2 |
+| Lemma C₃ (two-sided cubic cluster expansion on a locally cubic set Q in a graph of max degree ≤ 4 and girth ≥ 5) | **VERIFIED** (2026-12-04; exact series on 7 cubic graphs and 84 relocations: p¹…p⁵ coefficients of log P + Y_Q vanish) | `theory/cubic_sharp.md` |
 | Lemma W3 (cubic clusters: union ≤ 5 forces a cycle of length ≤ 4, or a member defect), Lemma P (every local defect is a net penalty) | **CORRECTED AND VERIFIED** (W3 and P; Lemmas Y and D added; full proofs in `reports/review_theorem_S3.md`). W3(b) checked by brute force on all cubic graphs with n = 10, 12, 14, 16; the sign predicted by P checked by exact series for n = 10, 12, 14 | `theory/sparse_regime.md` §5 |
 
 ## 5. Known gaps and where the proofs stop

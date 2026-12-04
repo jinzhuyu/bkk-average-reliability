@@ -34,7 +34,9 @@ multigraph version is tested separately (`PROOF_STATUS.md` §1).
 | c = 2: every max→min relocation is coefficientwise dominant (H7) | SUPPORTED (n ≤ 12) |
 | Strict degree balancing; every pair; averaging; every x for max→min; coefficientwise dominance in general | REFUTED (explicit counterexamples) |
 | Fixed d ≥ 4: sharp constant n·Δ(n,d) → −1/d; best irregular graph has signature (d−1)¹dⁿ⁻²(d+1)¹ for large n (Theorem K) | **CORRECTED AND VERIFIED** (2026-12-04) |
-| d = 3 sharp constant (−1/3); unified prediction Δ ≈ −∫q²p^{d−1}e^{−Y} for all 3 ≤ d ≤ n−2, incl. d ≈ α ln n | **OPEN** (conjectures C3, U, U-mid; strong numerical support) |
+| d = 3: n·Δ(n,3) → −1/3; best irregular graph has degree sequence (2, 3ⁿ⁻², 4) for large even n (Theorem K₃) | **VERIFIED** (2026-12-04) |
+| ⇒ Theorem F: for every fixed d ≥ 3, regular maximizers, gap (1+o(1))/(dn), and exactly one vertex each of degree d∓1 in the best irregular graph | from the rows above (`theory/fixed_degree_theorem.md`) |
+| Unified prediction Δ ≈ −∫q²p^{d−1}e^{−Y} for all 3 ≤ d ≤ n−2, incl. d ≈ α ln n | **OPEN** (conjectures U, U-mid; strong numerical support) |
 | d → ∞ and n−d → ∞ together; finite n between the computed range and n_0 | **OPEN** |
 
 ## 3. New mathematics
@@ -112,12 +114,12 @@ prediction (494, 309).
    expansion applies uniformly. A natural target is d = Θ(log n), where both mechanisms meet.
 3. **Explicit n_0.** Effective constants that would close a range such as d = 3, n ≥ 14, by combining with computation. Currently the
    constants are far too large.
-4. **Sharp constant.** Settled for fixed d ≥ 4 (Theorem K: κ_d = 1/d). Open for d = 3 (C3: κ₃ = 1/3; the small-n value 0.12 is a
-   slow-convergence artefact) and for growing d (Conjecture U-mid).
+4. **Sharp constant.** Settled for every fixed d ≥ 3 (Theorem K for d ≥ 4, Theorem K₃ for d = 3: κ_d = 1/d; the small-n value 0.12 at
+   d = 3 is a slow-convergence artefact). Open for growing d (Conjecture U-mid).
 5. **A local (relocation) proof at fixed d** (H6). The data say a good x always exists, but every-x fails.
 
 Lean formalization and a manuscript remain on hold, by instruction. A recommended first-manuscript scope is in
-`reports/INDEPENDENT_VERIFICATION.md` §7.
+`reports/INDEPENDENT_VERIFICATION.md` §7, refined by the theorem-oriented outline `reports/paper_outline.md` (2026-12-04).
 
 ## 7. Reproducing
 

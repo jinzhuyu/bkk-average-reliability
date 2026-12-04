@@ -168,6 +168,17 @@ No error changed the statement or a constant of any main theorem.
 
 ## 8. Extensions (review item 8)
 
+*Update 2026-12-04.* Items 1–3 below were carried out (commits 5aef54b, 68741c7, 1537928). Then the sharp fixed-degree theory
+was completed:
+* **Theorem K** (d ≥ 4): CORRECTED AND VERIFIED (`reports/review_theorem_K.md`).
+* **Theorem K₃** (d = 3, `theory/cubic_sharp.md`): n·Δ(n,3) → −1/3, and every best irregular graph has degree sequence
+  (2, 3ⁿ⁻², 4) for large even n. Referee (`reports/review_theorem_K3.md`): **VERIFIED**. There was no fatal or substantive issue.
+  Eight minor exposition items were applied. The referee's numerical checks: exact series on 7 cubic graphs and 84 relocations;
+  the Harris step by brute force; Lemma P's sign on 30 cubic graphs with short cycles. The referee's own remark that T₀ = 425 fails
+  was an arithmetic slip, corrected by an erratum appended to the report.
+* **Theorem F** (`theory/fixed_degree_theorem.md`): the unified statement for every fixed d ≥ 3, with all external results listed.
+* The intermediate regime stays exploratory (`theory/middle_regime.md`).
+
 Not started, by instruction, until verification was complete. Verification is now complete in the sense of §1. Candidates, in
 order:
 1. characterize the D(G) = 2 optimum, the signature observed at every pair;

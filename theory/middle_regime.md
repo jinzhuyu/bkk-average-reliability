@@ -15,13 +15,27 @@ If disconnection near the threshold is driven by isolated vertices, which are ne
   **Conjecture U.** Δ(n,d) = −(1 + o(1))·P(n,d), uniformly in 3 ≤ d ≤ n − 2, where
   P(n,d) := ∫₀¹ q²p^{d−1}e^{−Y(p)} dp and Y = np^d + (nd/2)ψ(p) (ψ as in Lemma E).
 
-Consequences, by evaluating P:
-* **Fixed d:** n·d·P → 1, which is Theorem K's constant κ_d = 1/d. Proved for d ≥ 4; conjectured for d = 3 (C3).
+Two different kinds of statement must be kept apart *(clarified 2026-12-04)*:
+* **Asymptotics of the model integral P(n,d).** These are calculus facts. With t = np^d, P = (1/(dn))∫₀^n q²e^{−t−(nd/2)ψ}dt,
+  where p = (t/n)^{1/d} and q = 1 − p. Dominated convergence gives:
+  * fixed d: n·d·P → 1;
+  * d = α ln n: p → e^{−1/α} for fixed t, and (nd/2)ψ ≤ (nd/2)p^{2d−2} → 0, so n·d·P → (1 − e^{−1/α})²;
+  * d = n − 1 − c: q = (ln n − ln t)/d·(1 + o(1)), so n·d·P·d²/(ln n)² → 1.
+    More precisely n·d·P ≈ ((ln n + γ)² + π²/6)/d², which explains the ratio 1.21 to (1 − n^{−1/d})² seen at n = 1000.
+  These limits are justified (sketch; routine).
+* **The equivalence Δ(n,d) ~ −P(n,d).** This is conjectural (Conjecture U). It is a theorem only for fixed d ≥ 4 (Theorem K).
+
+Consequences *if* Conjecture U holds:
+* **Fixed d:** κ_d = 1/d. Proved for every d ≥ 3 (Theorem K for d ≥ 4; Theorem K₃ for d = 3, `theory/cubic_sharp.md`).
 * **d = α ln n:** n·d·Δ → −(1 − e^{−1/α})². The window is p ≈ n^{−1/d} = e^{−1/α}, so q is bounded away from 0 and 1 there.
   (Conjecture U-mid.)
 * **Dense, d = n − 1 − c:** q ≈ ln n/n in the window, so |Δ| ≍ (ln n)²/n⁴. The q² factor is the "gain ≈ q²p^δ" of Theorem D's
-  heuristic, and Theorem D proves the sign but not the constant. Here the J-term (nd/2)ψ is of the same order as np^d, so P must
-  be used as is, not its simplified form.
+  heuristic, and Theorem D proves the sign but not the constant.
+  * *Corrected 2026-12-04.* The previous text said the J-term (nd/2)ψ is of the same order as np^d here. **That is wrong.** In the
+    window, p^{2d−2} ≈ n^{−2} and ψ ≈ p^{2d−2}q², so (nd/2)ψ ≈ q²/2 = O((ln n/n)²) = o(1). The q² in ψ had been dropped. In the
+    dense regime too, Y = np^d(1 + o(1)).
+  * The departure of P from (1 − n^{−1/d})² (factor 1.2–1.5) comes from the variation of q across the window (the ln t term
+    above), not from ψ.
 
 ## 2. Evidence (`results/middle_regime_model.md`)
 
@@ -48,11 +62,11 @@ Consequences, by evaluating P:
   c = n − 1 − d bounded.
 * **Natural next step.** A differential version of the cluster expansion: write log R_G − log R_H as a sum of cumulants of clusters
   that touch the changed edges. Then bound only those, using Lemma W-type weights uniformly in d (Lemma W's weight bound 3d − 4
-  holds for every d ≥ 4). This would also give the sharp constant for d = 3 if the S₃ defect families are included.
+  holds for every d ≥ 4). (The d = 3 sharp constant has since been proved by absolute expansions, Theorem K₃, because d is fixed there.)
 
 ## 4. Registry
 
-* C3: κ₃ = 1/3, and T = 1 structure for d = 3. OPEN.
+* C3: κ₃ = 1/3, and T = 1 structure for d = 3. **VERIFIED** 2026-12-04 (Theorem K₃).
 * U: Conjecture U. OPEN.
 * U-mid: n·d·Δ → −(1 − e^{−1/α})² for d ~ α ln n. OPEN.
 

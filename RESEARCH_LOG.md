@@ -318,3 +318,26 @@ S, S₃ and the dense regime; a novelty audit; and statuses VERIFIED / CORRECTED
   Δ ≈ −∫q²p^{d−1}e^{−Y}. Its ratio to the exact gaps is 1.01–1.38 on all 19 pairs with d ≥ 3. For d = α ln n it predicts
   n·d·Δ → −(1 − e^{−1/α})² (U-mid). Obstruction: the absolute-expansion comparison of Theorem S has a relative error
   ≍ n^{−1/d}, which is constant when d ≍ log n. A differential cluster expansion is needed (`theory/middle_regime.md`).
+
+### 2026-12-04 — Sharp fixed-degree theory completed (d = 3), and documentation fixes
+* **Documentation fixes requested in review.**
+  * 2A: the heading in `sharp_constant.md` is now "Asymptotic near-optimality of high-girth regular expanders".
+  * 2B: the relocation direction was reversed in `results/irregular_structure.md`, `experiments/irregular_structure.py`, H4c and
+    `VERIFIED_RESULTS.md`. Correct form: G = H* − bx + ax, with a the surplus vertex and b the deficient vertex.
+  * 2C: the dense-regime claim that (nd/2)ψ is of order np^d was **wrong**, because it dropped a q² factor. In fact
+    (nd/2)ψ ≈ q²/2 = o(1).
+  * 2D: `middle_regime.md` now separates the justified calculus limits of P(n,d) from the conjectural Δ ~ −P.
+* **Theorem K₃** (`theory/cubic_sharp.md`), proved along the proposed Parts A–C, with no obstruction:
+  * (a) every cubic G has A(G) ≤ A(H) + O(n^{−4/3}(ln n)^{7/3}). This uses Lemma P with V_far = V, and (L₃).
+  * (b) the penalty is ≥ (min(k,3) − o(1))/(3n). Bonferroni handles T < 426, the S₃ bound handles T ≥ 426, and a degree-1 vertex
+    costs ≍ n^{−2/3}.
+  * (c) G₁ = H − ux + vx loses ≤ 1/(3n) + o(1/n). This uses the new Lemma C₃ on Q = V ∖ {u, v}, plus 22 exceptional events
+    through Harris, plus union bounds that separate sets containing u (weight j + 1).
+  * Hence n·Δ(n,3) → −1/3, and for large even n the best irregular graph has degree sequence (2, 3ⁿ⁻², 4). Conjecture C3 is closed.
+* **Referee** (`reports/review_theorem_K3.md`): **VERIFIED**. There was no fatal or substantive issue, and the eight minor items
+  M1–M8 were applied. One of them (M8) contained an arithmetic slip about T₀; we corrected it by an appended erratum (any T₀ ≥ 421
+  works).
+* **Theorem F** (`theory/fixed_degree_theorem.md`): the unified fixed-d ≥ 3 statement, with the proof structure and external results
+  X1–X8.
+* **Paper outline**: `reports/paper_outline.md` (no manuscript).
+* Full BKK conjecture: still OPEN (middle regime; finite n below the thresholds).

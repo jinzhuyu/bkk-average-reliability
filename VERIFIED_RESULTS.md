@@ -158,16 +158,18 @@ See `PROOF_STATUS.md` §2 and §4. In brief:
 * d = 2 for all n;
 * d = n−2 for all n (via Kelmans);
 * d = n−1−c for fixed c, n ≥ n_0'(c), on the class δ ≥ 0.9n (Theorem D⁺);
-* the same for all graphs (Theorem D\*, PROVED\*, pending independent check);
+* the same for all graphs (Theorem D\*, CORRECTED AND VERIFIED);
 * fixed d ≥ 3, n ≥ n_0(d): every irregular graph is beaten by a d-regular graph of large girth and good expansion, by at least
-  1/(40e²dn) (Theorem S for d ≥ 4, Theorem S₃ for d = 3; PROVED\*, `theory/sparse_regime.md`);
+  1/(40e²dn) (Theorem S for d ≥ 4, Theorem S₃ for d = 3; CORRECTED AND VERIFIED, `theory/sparse_regime.md`);
+* sharp form, every fixed d ≥ 3: n·Δ(n,d) → −1/d, and the best irregular graph has degree sequence (d−1)¹dⁿ⁻²(d+1)¹ for large n
+  (Theorem K, d ≥ 4, CORRECTED AND VERIFIED; Theorem K₃, d = 3, VERIFIED 2026-12-04; combined as Theorem F);
 * the relocation identity (Theorem 5), checked symbolically on 12 graphs.
 
 ## Structure of the best irregular graph (2026-12-04, `results/irregular_structure.md`)
 
 `experiments/irregular_structure.py`. Exact; every relocation evaluated with arel fdp and spot-checked with arpy.
 * At all 26 pairs, the best irregular graph G is one endpoint relocation away from the regular maximizer H*. It is the best of all
-  non-isomorphic relocations H* − ax + bx.
+  non-isomorphic relocations H* − bx + ax (a = surplus vertex, b = deficient vertex; direction corrected 2026-12-04).
 * The surplus vertex a and the deficient vertex b are adjacent in G at 24/26 pairs. The exceptions, (7,4) and (10,7), are exactly
   the pairs whose regular maximizer has vertex connectivity κ < d.
 

@@ -1,0 +1,21 @@
+# review_K3_integrals
+Lemma E (d=3): -k1(J) + k2 - k3 + psi = 0
+psi series: p**4 - 2*p**5 + p**6 + 2*p**7 - 2*p**8 - p**9 + O(p**10)
+psi/p^4 at p in {1e-6,.01,.1,.2,.3,1/3}: [0.999998, 0.980102, 0.811792, 0.652608, 0.526828, 0.492455]  (need 0 <= . <= 1)
+6e^2/(1-e^-1) = 70.1359;  T0=426 -> T0/6 = 71.000 > it: True;  T=425/6 = 70.833
+alpha3 = 0.080786, g2 = 423, alpha3*g2/2 = 17.086 (>=17), alpha3*(g2-1)/2 - 1 = 16.046 (>=16)
+g0 of S3 = 15/alpha3 + 1 = 186.67 <= g2: True
+4e p+^a3 <= p+^(a3/2) needs p+ <= (4e)^(-2/a3) = 10^-25.7;  n ~ 36 ln n / p+^3 ~ 10^81
+n=1000 j=2: quad=3.333333e-01 formula=3.333333e-01
+n=1000 j=3: quad=2.976598e-02 formula=2.976598e-02
+n=1000 j=4: quad=3.009151e-03 formula=3.009151e-03
+n=1000 j=6: quad=3.968798e-05 formula=3.968798e-05
+n=1000000 j=2: quad=3.333333e-01 formula=3.333333e-01
+n=1000000 j=3: quad=2.976598e-03 formula=2.976598e-03
+n=1000000 j=4: quad=3.009151e-05 formula=3.009151e-05
+n=1000000 j=6: quad=3.974798e-09 formula=3.968798e-09
+n * int p^2 e^{-np^3} = 1/3 exactly; this is the leading 1/(3n).
+Bonferroni: two degree-2 stars share <= 1 edge (simple graph) -> union >= 3; adjacent degree-2 pair: union = 3.
+max_(0<eps<=1/3) (e^eps - e^-eps)/eps = 2.0372 (<= 3)
+max over grid (x in [0,10), eps in [0,1/3]) of [(1-e^-x) - 3 eps] - [e^-eps - e^(-x+eps)] = 0 (<= 0 required)
+exact sum_L P(A) for G1 (from review_K3_series S3) = p^2+p^3+4p^4+7p^5+9p^6; p^2+p^3+40p^4 - sum_L >= 0 for p<=1/40: True
