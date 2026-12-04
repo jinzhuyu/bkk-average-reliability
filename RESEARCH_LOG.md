@@ -84,7 +84,8 @@ from them):
   the regular optimum with one edge moved.
 * Often every regular graph beats every irregular graph ((8,4), (8,5), (8,6), (9,6), (10,6)…), but not always:
   (8,3) 4/5, (9,4) 14/16, (10,3) 11/19.
-* Every regular maximizer is 3-connected (κ ≥ 3), hence twist-rigid (H3 supported). λ = d always. κ < d only for
+* Every regular maximizer is 3-connected (κ ≥ 3), hence twist-rigid (H3 supported). [**Corrected 2026-12-03:** true only for
+  d ≥ 3. For d = 2 the maximizer is C_n (κ = 2); its 2-separation twists are again cycles, so H3 is unaffected.] λ = d always. κ < d only for
   (7,4) (κ = 3) and (10,7) (κ = 6).
 
 ### 2026-12-03 — (7,4): the optimum is the complement of C3 ∪ C4, not of C7
@@ -97,6 +98,11 @@ Literature: a web-search summary claimed that Rela–Robledo–Romero (2019) pro
 Canale–Rela–Robledo–Romero, arXiv:2012.04738, instead lists "C3∪C4 (complement)" as the known 4-regular UMRG. So the
 summary was garbled, and our optimum agrees with the known UMRG. Lesson: never trust search-engine summaries of
 theorems; check the primary text.
+[**Corrected 2026-12-03 (novelty review):** the paragraph above is wrong about the literature. arXiv:2012.04738**v1**, §3.6
+(read directly on 2026-12-03), states that the only non-trivial known 4-regular UMRG is the complement of C7, and cites Rela et
+al. (2019). The search summary was therefore *accurate* about the 2019 claim. The listing of the complement of C3 ∪ C4 is from
+**v2** and other later sources. Our uniform-dominance identity refutes the 2019 claim, while the correct optimum was already in the
+literature.]
 
 ### 2026-12-03 — Relocation test extended (n = 9; n = 10, d = 2)
 Exact sign (m ≤ 33): n = 9 d = 2 (239 irregular), d = 4 (33,350 irregular, 4.45M moves), d = 6 (766), n = 10 d = 2
@@ -255,3 +261,38 @@ also supported in this range (results/multigraph/).
   n = 10 (58 of 13.6 million moves).
 * n = 14 rerun done: in all 509 graphs the leading coefficient is minus the number of minimum-weight defects (508 graphs), or there is
   no defect and nothing below order 6 (1 graph). The claim now holds for all 613 cubic graphs with n = 10, 12, 14.
+
+### 2026-12-03 — Independent review: verification, corrections, exact re-certification
+The review brief asked for: a correction of the false small-p claim; exact integer re-certification; adversarial verification of
+S, S₃ and the dense regime; a novelty audit; and statuses VERIFIED / CORRECTED AND VERIFIED / PROOF INCOMPLETE / DISPROVED / OPEN.
+* **Small-p claim (item 1): DISPROVED.** The n = 8 counterexample has ΔR = −p(1−p)⁷(4p²+3p+1)(6p²+3p+1), caused by a bridge of
+  G−h−ℓ. Replaced by Proposition 5a (adds λ(G−h−ℓ) ≥ s_0+1), proved and checked exhaustively for n ≤ 7. The audit of
+  downstream uses found none: the dense proofs use identity (1) only, as the referee confirmed.
+* **Exact re-certification (item 2).** New `arel xscan` ranks by J = lcm(1..m+1)·A in overflow-checked uint128, with all ties
+  recorded. All 26 pairs were rerun:
+  * all consistent, with 0 disagreements between float and exact ranking;
+  * every value and maximizer is unchanged;
+  * every maximizer and runner-up was rechecked with arpy;
+  * geng completeness was checked against OEIS A001349.
+
+  (12,3): 14,484,609 graphs in 718 s. The "3-connected" overstatement is fixed: κ ≥ 3 for d ≥ 3, λ = d always, κ < d at (7,4)
+  and (10,7).
+* **Referees (items 3–6).** Separate adversarial agents rebuilt each proof and wrote their own falsification code.
+  * Theorem S: CORRECTED AND VERIFIED (citation → Bordenave 2020; excision count; Lemma W first moment; Ξ₀; log exponent).
+  * Theorem S₃: CORRECTED AND VERIFIED (charges counted in G_far; Lemma Y; Lemma D replaces a false domination claim; "exactly
+    3p⁵"). It also found that `check_cubic_defects.py` does not test 𝓕*_G exactly; a new script does, on 80 irregular graphs.
+  * Theorem 5: VERIFIED (320/320). Theorem D: VERIFIED.
+  * D⁺: CORRECTED AND VERIFIED. The Case (ii) consecutive-ratio claim was false; the a_2 envelope repairs it, with Σa_s/a_2 ≤ 1.008
+    numerically.
+  * D\*: CORRECTED AND VERIFIED (Lemma M 2-cycle gap; s = 1 dominance proved).
+  * Thresholds: S₃ n_0 ~ 10^{47}; D\* n_1(1) ~ 10^{85}.
+* **Novelty (item 7).**
+  * New: S, S₃ and D\* (as far as found).
+  * Classical: d = 2, d = n−2, Cor. 7 (swing surgery).
+  * Partly known: the Θ(1/n) heuristic and the n ≤ 9 certifications.
+  * (7,4): arXiv:2012.04738v1 §3.6 (read directly) does claim C̄₇ is the 4-regular UMRG, citing Rela et al. 2019. The earlier entry
+    in this log, which blamed a "garbled summary", was wrong and is annotated. Our identity refutes the 2019 claim, and C̄₃∪C₄ was
+    already in the later literature.
+* **Full BKK conjecture: still OPEN.** The middle regime, the finite ranges below the thresholds, and the multigraph reading are not
+  covered.
+* **Records.** Error history: `FAILED_APPROACHES.md` §E. Summary: `reports/INDEPENDENT_VERIFICATION.md`.

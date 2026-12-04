@@ -1,0 +1,210 @@
+{
+ "n": 7,
+ "d": 4,
+ "m": 14,
+ "L": "360360",
+ "count": 64,
+ "n_regular": 2,
+ "n_irregular": 62,
+ "float_disagreements": 0,
+ "wall_seconds": 0.3,
+ "n_regular_geng_degree_filter": 2,
+ "n_regular_consistent": true,
+ "count_geng_direct": 64,
+ "count_consistent": true,
+ "regular": {
+  "A_exact": "9565/18018",
+  "A_float": 0.5308580308580308,
+  "J": "191300",
+  "n_maximizers": 1,
+  "maximizers": [
+   "FFzvO"
+  ],
+  "maximizer_N": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1200,
+   2460,
+   2668,
+   1932,
+   994,
+   364,
+   91,
+   14,
+   1
+  ],
+  "runner_up_A_exact": "35/66",
+  "n_runner_up": 1,
+  "runner_up_examples": [
+   "FUzro"
+  ],
+  "margin_best_minus_runner_up": "5/9009",
+  "independently_rechecked_with_arpy": 2
+ },
+ "irregular": {
+  "A_exact": "2419/4620",
+  "A_float": 0.5235930735930736,
+  "J": "188682",
+  "n_maximizers": 1,
+  "maximizers": [
+   "FFzfo"
+  ],
+  "maximizer_N": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1152,
+   2352,
+   2577,
+   1893,
+   985,
+   363,
+   91,
+   14,
+   1
+  ],
+  "runner_up_A_exact": "37691/72072",
+  "n_runner_up": 1,
+  "runner_up_examples": [
+   "FEzvo"
+  ],
+  "margin_best_minus_runner_up": "227/360360",
+  "independently_rechecked_with_arpy": 2
+ },
+ "gap_irr_minus_reg_exact": "-17/2340",
+ "gap_irr_minus_reg_float": -0.007264957264957265,
+ "gap_relative": -0.013685311029796131,
+ "strong_conjecture_holds": true,
+ "maximizers_unique": true,
+ "comparison_with_float_run": {
+  "regular_value_same": true,
+  "regular_maximizer_same": true,
+  "irregular_value_same": true,
+  "irregular_maximizer_same": true,
+  "count_same": true
+ },
+ "best_by_signature": [
+  [
+   "4^7",
+   0.5308580308580308,
+   "FFzvO"
+  ],
+  [
+   "3^1 4^5 5^1",
+   0.5235930735930736,
+   "FFzfo"
+  ],
+  [
+   "3^2 4^3 5^2",
+   0.5161949161949162,
+   "FC~vo"
+  ],
+  [
+   "3^2 4^4 6^1",
+   0.5124098124098124,
+   "FEzfw"
+  ],
+  [
+   "3^3 4^1 5^3",
+   0.5089133089133089,
+   "FC~vW"
+  ],
+  [
+   "3^3 4^2 5^1 6^1",
+   0.5053890553890554,
+   "FCzvw"
+  ],
+  [
+   "3^4 5^2 6^1",
+   0.5006327006327006,
+   "F?~vw"
+  ],
+  [
+   "2^1 4^4 5^2",
+   0.4953712953712954,
+   "FEr~o"
+  ],
+  [
+   "3^4 4^1 6^2",
+   0.49387279387279387,
+   "FCZ~w"
+  ],
+  [
+   "2^1 4^5 6^1",
+   0.49002109002109,
+   "FEzVw"
+  ],
+  [
+   "2^1 3^1 4^2 5^3",
+   0.48835608835608835,
+   "FC~uw"
+  ],
+  [
+   "2^1 3^1 4^3 5^1 6^1",
+   0.48535353535353537,
+   "FCvvw"
+  ],
+  [
+   "2^1 3^2 5^4",
+   0.4806138306138306,
+   "FEl}w"
+  ],
+  [
+   "2^1 3^2 4^1 5^2 6^1",
+   0.47871017871017874,
+   "FCz^w"
+  ],
+  [
+   "2^1 3^2 4^2 6^2",
+   0.4768897768897769,
+   "FCr~w"
+  ],
+  [
+   "2^1 3^3 5^1 6^2",
+   0.4717060717060717,
+   "F?z~w"
+  ],
+  [
+   "2^2 4^1 5^4",
+   0.46122766122766123,
+   "FEu|w"
+  ],
+  [
+   "2^2 4^2 5^2 6^1",
+   0.4602675102675103,
+   "FCu~w"
+  ],
+  [
+   "2^2 4^3 6^2",
+   0.45872460872460874,
+   "FCf~w"
+  ],
+  [
+   "1^1 4^3 5^3",
+   0.39937839937839936,
+   "FEv^o"
+  ],
+  [
+   "1^1 4^4 5^1 6^1",
+   0.39937839937839936,
+   "FEr^w"
+  ],
+  [
+   "1^1 3^1 4^2 5^2 6^1",
+   0.39442501942501945,
+   "FCv^w"
+  ],
+  [
+   "1^1 3^1 4^1 5^4",
+   0.39442501942501945,
+   "FEv\\w"
+  ]
+ ]
+}

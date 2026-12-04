@@ -1,7 +1,7 @@
 # Verified results
 
 Last updated: 2026-12-03. Only results backed by exact computation, independently cross-checked, or by a written proof.
-Proof status (proved / PROVED\* / open) is in `PROOF_STATUS.md`. Conjectural material is in `HYPOTHESES.md`.
+Proof status (VERIFIED / CORRECTED AND VERIFIED / OPEN, …) is in `PROOF_STATUS.md`. Conjectural material is in `HYPOTHESES.md`.
 
 ## 1. Exact evaluators and their validation
 
@@ -25,6 +25,26 @@ Checks passed (`tests/test_validation.py`):
 A = S/(m+1)! with S = Σ_k N_k k!(m−k)!, so comparisons between graphs with the same m are exact integer comparisons.
 
 ## 2. Milestone 1: Δ(n,d) = A*_irr − A*_reg, exhaustive over all connected simple graphs
+
+**Exact re-certification (2026-12-03, review item 2).** All 26 pairs were rerun with `arel xscan`
+(`experiments/run_exhaustive_exact.py`). Every graph is ranked by the exact integer J(G) = L_m·A(G), where L_m = lcm(1..m+1) and
+J = Σ_k N_k·L_m/((m+1)C(m,k)). The arithmetic is unsigned 128-bit with every multiply and add overflow-checked, J ≤ L_m is
+asserted, and L_m is cross-checked against Python's math.lcm. **All** maximizers and all runner-ups are recorded, with no top-K
+truncation. Every maximizer and runner-up is recomputed independently with `src/arpy.py`: exact A and identical N-vector.
+Completeness checks:
+* the total of the per-part counts equals a direct geng count for each (n,m);
+* the regular count equals `geng -d d -D d`;
+* Σ_m of geng's counts equals OEIS A001349 for n ≤ 10 (`results/geng_completeness.txt`);
+* per-m counts match the networkx atlas for n ≤ 7.
+
+Results (`results/exhaustive_exact/SUMMARY.md` and per-pair JSON):
+* 26/26 pairs are consistent, with 0 disagreements between float and exact ranking;
+* the regular maximizer and the best irregular graph are each unique at every pair;
+* the strong conjecture holds at every pair, with exact gaps listed;
+* every value and maximizer agrees with the earlier float-ranked runs;
+* (12,3): 14,484,609 graphs, regular A* = 1856657/5290740, irregular A* = 1444207/4232592, exact gap −68531/7054320.
+
+Tests: `tests/test_validation.py::test_xscan_exact` compares xscan with brute-force arpy ranking, ties included, on three pairs.
 
 Full table with the top irregular graphs per pair: `results/delta_table.md`. Certificates (maximizer g6, exact A, N-vector),
 each independently recomputed by arpy deletion–contraction: `graphs/certificates.{md,csv}`.
@@ -66,9 +86,15 @@ non-cubic graph A = 0.3412110121 (paper: 0.34121). The paper's census counts are
 
 Descriptive observations (not used as evidence of any local property):
 * the best irregular graph always has degree signature (d−1)¹ d^{n−2} (d+1)¹;
-* every regular maximizer is 3-connected;
-* the literature value for (7,4) is corrected: the optimum is the complement of C3 ∪ C4, which uniformly dominates the complement
-  of C7: R difference p⁶(1−p)⁶(10p²+6p+1).
+* every regular maximizer with d ≥ 3 is 3-connected, and λ = d for every regular maximizer. Vertex connectivity can be below d:
+  (7,4) has κ = 3 and (10,7) has κ = 6. For d = 2 the maximizer is C_n, with κ = 2. *(Corrected 2026-12-03. The earlier text said
+  "every regular maximizer is 3-connected", which is false for d = 2. Source: `results/exhaustive_exact/SUMMARY.md`.)*
+* (7,4): the optimum is the complement of C3 ∪ C4, which uniformly dominates the complement of C7, with R difference
+  p⁶(1−p)⁶(10p²+6p+1). The complement of C7 was claimed to be a UMRG by Rela–Robledo–Romero (LOD 2019), and arXiv:2012.04738v1
+  (§3.6, read directly) repeats the claim. The identity refutes that claim. The complement of C3 ∪ C4 was *already* listed as the
+  4-regular UMRG on 7 vertices in other literature: Myrvold 1990, Romero 2022, arXiv:2012.04738v2 and Rosenstock–Canale, per
+  `reports/review_novelty.md`; not all were read directly. So this is a refutation of a published claim, not a new optimum.
+  *(Corrected 2026-12-03.)*
 
 ## 3. Degree-balancing relocation (exact signs)
 

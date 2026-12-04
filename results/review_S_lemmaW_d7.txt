@@ -1,0 +1,2 @@
+d=7 kmax=3 graphs_with_Q=29 nonlocal_clusters=646717 violations=0 3d-4=17 min_union=17
+  attained in rr G~~~~{ [('I', (0,)), ('J', (1, 6))]

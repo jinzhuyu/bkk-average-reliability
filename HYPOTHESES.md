@@ -1,14 +1,15 @@
 # Hypothesis registry
 
 Status values: OPEN (untested), SUPPORTED (no counterexample in the stated range), REFUTED (explicit
-counterexample), PROVED, PARTIAL (proved under extra conditions).
+counterexample), PROVED, PARTIAL (proved under extra conditions). Proof labels VERIFIED / CORRECTED AND VERIFIED are as in
+`PROOF_STATUS.md` (2026-12-03 review). The old label PROVED\* is retired: every result that carried it has been refereed.
 Notation: d = 2m/n integer; D(G) = Σ_v (deg v − d)²; a *relocation* is H = G − e + f (e ∈ E, f ∉ E) with H
 connected and simple. A *degree-balancing* relocation has D(H) < D(G). "Shared" relocations have the
 form hx → ℓx. c := n − 1 − d (the complement F = Ḡ is c-regular iff G is regular).
 
 | ID | Statement | Evidence | Status |
 |---|---|---|---|
-| H0 | Main conjecture, weak / strong | Exhaustive: Δ(n,d) < 0 for every admissible pair with n ≤ 10, plus (11,8), (12,3), (12,9), (12,10). Both maximizers are unique in every case (`results/delta_table.md`). Asymptotically: every fixed d (Theorems S, S₃; d = 2 proved) and every fixed co-degree (Theorem D\*) | OPEN in general; CERTIFIED for the finite pairs; PROVED\* for fixed d or fixed n−1−d and n large |
+| H0 | Main conjecture, weak / strong | Exhaustive: Δ(n,d) < 0 for every admissible pair with n ≤ 10, plus (11,8), (12,3), (12,9), (12,10). Both maximizers are unique in every case; re-certified with exact integer ranking, all ties recorded (`results/exhaustive_exact/SUMMARY.md`). Asymptotically: every fixed d (Theorems S, S₃; d = 2 proved) and every fixed co-degree (Theorem D\*) | OPEN in general; CERTIFIED for the finite pairs; CORRECTED AND VERIFIED for fixed d or fixed n−1−d and n ≥ n_0 (astronomical, non-explicit for fixed d) |
 | H0m | Multigraph version | All loopless multigraphs for 16 small pairs, including d ≥ n: the maximizer is unique and regular, and simple when d ≤ n−1 | SUPPORTED (small n) |
 | H1 | Every connected irregular G with integer d has a degree-balancing relocation with A(H) ≥ A(G) (M(G) ≥ 0) | Exhaustive n ≤ 9 (all integer d), n = 10 for d ∈ {2,3,7,8} | SUPPORTED |
 | H1s | Strict version: M(G) > 0 | `GCQrUo` (n=8) and 5 graphs at (10,3) have M(G) = 0 exactly. Every case is a Whitney-twist tie with a cubic graph | REFUTED |
@@ -17,13 +18,13 @@ form hx → ℓx. c := n − 1 − d (the complement F = Ḡ is c-regular iff G 
 | H1'all | Every pair (h,ℓ) with deg h ≥ deg ℓ + 2 has a good x | `G?Bc~o` (n=8, m=12) | REFUTED |
 | H1'mmall | Every max→min relocation (every x) is non-decreasing | Holds at every computed pair with c ≤ 3: c = 1 (6,4), (8,6); c = 2 (6,3), (7,4), (8,5), (9,6), (10,7), (12,9); c = 3 (8,4), (10,6) (1,780,610 moves, 4 bridge ties). Fails at (8,3) (c = 4, d = 3: 301 negative moves, e.g. `G?B@~s`, h of degree 6, ℓ of degree 2), (9,4) (c = 4: 401 negative), (10,5) (c = 4: 58 negative of 13.6 million), (10,4) (c = 5: 18,148 negative) and (10,3) (c = 6: 40,521 negative) | REFUTED in general; SUPPORTED for c ≤ 3 |
 | H2 | Averaging: for a fixed pair (h,ℓ), Σ_x [A(G−hx+ℓx) − A(G)] ≥ 0 | `G?`vRg` (n=8, m=12) | REFUTED |
-| H3 | Twist rigidity: every AR-optimal regular graph has no degree-changing 2-separation twist | Every computed regular optimum is 3-connected | SUPPORTED (finite) |
+| H3 | Twist rigidity: every AR-optimal regular graph has no degree-changing 2-separation twist | Every computed regular optimum with d ≥ 3 is 3-connected; for d = 2 it is C_n, whose twists are cycles (corrected 2026-12-03) | SUPPORTED (finite) |
 | H4 | Uniqueness of the regular maximizer and of the best irregular graph | All computed pairs | SUPPORTED (finite) |
 | H4b | The best irregular graph has degree signature (d−1)¹ d^{n−2} (d+1)¹ | All computed pairs | SUPPORTED (finite) |
-| H5 | Dense regime: for fixed c ≥ 1 and n ≥ n_0(c), every irregular G with d = n−1−c has a strictly improving degree-balancing relocation | c = 1: every n (Theorem 8). Every c, δ ≥ 0.9n: any max→min move, any x (Theorem D⁺). Every c, all graphs: a max→min move with x of degree ≥ 0.9n (Theorem D\*). All in `theory/dense_regime.md` | PROVED (D⁺); PROVED\* (D\*, pending independent check) |
-| H6 | Sparse asymptotics: for fixed d ≥ 3 and n ≥ n_0(d), some max-degree → min-degree relocation strictly increases A | Data: some good x always exists ((8,3), (9,4), (10,3)). The conjecture itself at fixed d is now PROVED\* by a *global* argument (Theorems S, S₃), which says nothing about this local statement | OPEN |
+| H5 | Dense regime: for fixed c ≥ 1 and n ≥ n_0(c), every irregular G with d = n−1−c has a strictly improving degree-balancing relocation | c = 1: every n (Theorem 8). Every c, δ ≥ 0.9n: any max→min move, any x (Theorem D⁺). Every c, all graphs: a max→min move with x of degree ≥ 0.9n (Theorem D\*). All in `theory/dense_regime.md` | CORRECTED AND VERIFIED (D⁺, D\*; `reports/review_dense.md`) |
+| H6 | Sparse asymptotics: for fixed d ≥ 3 and n ≥ n_0(d), some max-degree → min-degree relocation strictly increases A | Data: some good x always exists ((8,3), (9,4), (10,3)). The conjecture itself at fixed d is now CORRECTED AND VERIFIED by a *global* argument (Theorems S, S₃), which says nothing about this local statement | OPEN |
 | H7 | c = 2 (d = n−3): every max→min relocation (any x) satisfies N_k(G') ≥ N_k(G) for all k | n = 6–10 and 12: all moves, e.g. 40,447 at n = 10 and 671,086 at n = 12, all strictly improving. Theorem D⁺ gives the A-version (not the coefficientwise one) for n ≥ n_0'(2) | SUPPORTED (n ≤ 12) |
-| H8 | Fixed d: Δ(n,d) = −Θ(1/n), with the gap explained by excess isolation of deficient vertices | Isolation model matches all 19 exact gaps with d ≥ 3 to within a factor 1.03–1.38 (`results/isolation_model.md`); n·Δ ≈ −0.12 (d = 3), −0.05 to −0.07 (d = 4). Theorems S and S₃ give Δ ≤ −1/(40e²dn) for every d ≥ 3 | PROVED\* upper bound for d ≥ 3 (Theorems S, S₃); the matching lower bound Δ ≥ −C/n is open |
+| H8 | Fixed d: Δ(n,d) = −Θ(1/n), with the gap explained by excess isolation of deficient vertices | Isolation model matches all 19 exact gaps with d ≥ 3 to within a factor 1.03–1.38 (`results/isolation_model.md`); n·Δ ≈ −0.12 (d = 3), −0.05 to −0.07 (d = 4). Theorems S and S₃ give Δ ≤ −1/(40e²dn) for every d ≥ 3 | CORRECTED AND VERIFIED upper bound for d ≥ 3 (Theorems S, S₃); the matching lower bound Δ ≥ −C/n is open |
 
 ## Notes on refuted hypotheses
 * **H1s.** In `GCQrUo` the pair {2,7} is a 2-vertex separation (two diamonds glued at vertex 7, joined

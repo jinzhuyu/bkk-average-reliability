@@ -1,0 +1,81 @@
+{
+ "n": 4,
+ "d": 2,
+ "m": 4,
+ "L": "60",
+ "count": 2,
+ "n_regular": 1,
+ "n_irregular": 1,
+ "float_disagreements": 0,
+ "wall_seconds": 0.3,
+ "n_regular_geng_degree_filter": 1,
+ "n_regular_consistent": true,
+ "count_geng_direct": 2,
+ "count_consistent": true,
+ "regular": {
+  "A_exact": "2/5",
+  "A_float": 0.4,
+  "J": "24",
+  "n_maximizers": 1,
+  "maximizers": [
+   "C]"
+  ],
+  "maximizer_N": [
+   0,
+   0,
+   0,
+   4,
+   1
+  ],
+  "runner_up_A_exact": null,
+  "n_runner_up": 0,
+  "runner_up_examples": [],
+  "margin_best_minus_runner_up": null,
+  "independently_rechecked_with_arpy": 1
+ },
+ "irregular": {
+  "A_exact": "7/20",
+  "A_float": 0.35,
+  "J": "21",
+  "n_maximizers": 1,
+  "maximizers": [
+   "CV"
+  ],
+  "maximizer_N": [
+   0,
+   0,
+   0,
+   3,
+   1
+  ],
+  "runner_up_A_exact": null,
+  "n_runner_up": 0,
+  "runner_up_examples": [],
+  "margin_best_minus_runner_up": null,
+  "independently_rechecked_with_arpy": 1
+ },
+ "gap_irr_minus_reg_exact": "-1/20",
+ "gap_irr_minus_reg_float": -0.05,
+ "gap_relative": -0.125,
+ "strong_conjecture_holds": true,
+ "maximizers_unique": true,
+ "comparison_with_float_run": {
+  "regular_value_same": true,
+  "regular_maximizer_same": true,
+  "irregular_value_same": true,
+  "irregular_maximizer_same": true,
+  "count_same": true
+ },
+ "best_by_signature": [
+  [
+   "2^4",
+   0.4,
+   "C]"
+  ],
+  [
+   "1^1 2^2 3^1",
+   0.35,
+   "CV"
+  ]
+ ]
+}

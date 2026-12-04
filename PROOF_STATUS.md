@@ -2,10 +2,16 @@
 
 Last updated: 2026-12-03.
 
-Status labels:
-* **PROVED**: complete proof written, with the file named.
-* **PROVED\***: complete proof written, but new and long, and checked only by its author. It needs an independent referee
-  before any external claim.
+Status labels (revised 2026-12-03 after the independent review; see `reports/INDEPENDENT_VERIFICATION.md`):
+* **VERIFIED**: complete proof written, and checked step by step by an independent adversarial referee (a separate agent that
+  worked from the theory file alone) with no mathematical error found. Typos may have been fixed.
+* **CORRECTED AND VERIFIED**: the referee found errors or gaps, a complete corrected proof was written (in the referee report
+  and/or the theory file), and the corrected proof was checked. The error history is kept in `FAILED_APPROACHES.md` §E.
+* **PROVED (classical)**: standard or published result, with the reference named.
+* **PROOF INCOMPLETE**: a written argument with an unresolved gap.
+* **DISPROVED**: a claim of ours shown false by an explicit counterexample.
+* "Verified" always means verified by an independent AI referee, not by a human expert or a journal.
+* The former label **PROVED\*** ("new, checked only by its author") is retired. Every result that carried it has been refereed.
 * **CERTIFIED**: exhaustive exact computation, cross-checked by independent code.
 * **SUPPORTED**: no counterexample within the stated computed range.
 * **REFUTED**: an explicit counterexample is given.
@@ -30,17 +36,20 @@ reading is simple graphs.** The multigraph reading is tracked separately (§2, l
 | Case | Status | Where |
 |---|---|---|
 | Weak and strong versions, all admissible (n,d) | **OPEN** | — |
-| Strong version (hence weak) for every admissible (n,d) with n ≤ 10, plus (11,8), (12,3), (12,9), (12,10). The regular maximizer is unique in each case. | **CERTIFIED** | `results/delta_table.md`, `results/exhaustive/` |
+| Strong version (hence weak) for every admissible (n,d) with n ≤ 10, plus (11,8), (12,3), (12,9), (12,10). The regular and the best irregular maximizer are unique in each case (all ties recorded, no top-K truncation). | **CERTIFIED** (re-certified 2026-12-03 with exact integer ranking J = lcm(1..m+1)·A in overflow-checked 128-bit arithmetic; generation completeness checked against OEIS A001349 and independent geng counts) | `results/exhaustive_exact/SUMMARY.md`, `results/exhaustive_exact/*.json` |
 | d = 1, d = n−1 (one graph in the class) | PROVED (trivial) | — |
-| d = 2, all n: C_n is the unique optimum | PROVED | §3 below |
-| d = n−2 (c = 1), all n: strong version | PROVED (via Kelmans 1981) | `theory/relocation_identity.md` Thm 8 |
-| d = n−1−c, fixed c ≥ 1, all n ≥ n_0'(c), restricted to graphs with δ(G) ≥ 0.9n: strong version | **PROVED** (new) | `theory/dense_regime.md` Thm D⁺ |
-| d = n−1−c, fixed c ≥ 1, all n ≥ n_1(c), all graphs: strong version | **PROVED\*** (new) | `theory/dense_regime.md` Thm D\*, Cor. D\*1 |
+| d = 2, all n: C_n is the unique optimum | PROVED (classical: C_n is a UMRG, Boesch–Li–Suffel 1991; short proof in §3) | §3 below |
+| d = n−2 (c = 1), all n: strong version | PROVED (classical: follows from Kelmans 1981, K_n − PM is a UMRG) | `theory/relocation_identity.md` Thm 8 |
+| d = n−1−c, fixed c ≥ 1, n ≥ n_0(c), graphs with Δ(Ḡ) ≤ c + n^{1/4} (Theorem D) | **VERIFIED** (one typo fixed) | `theory/dense_regime.md` §3; `reports/review_dense.md` §3 |
+| d = n−1−c, fixed c ≥ 1, all n ≥ n_0'(c), restricted to graphs with δ(G) ≥ 0.9n: strong version (Theorem D⁺) | **CORRECTED AND VERIFIED** (Case (ii) series ratio claim was false; repaired by comparison with a_2) | `theory/dense_regime.md` §5.1; full proof `reports/review_dense.md` §5 |
+| d = n−1−c, fixed c ≥ 1, all n ≥ n_1(c), all graphs: strong version (Theorem D\*) | **CORRECTED AND VERIFIED** (Lemma M union-bound 2-cycle gap; s = 1 dominance supplied) | `theory/dense_regime.md` §5.2; full proof `reports/review_dense.md` §6 |
 | d = n−1−c, c ≥ 2, 13 ≤ n < n_1(c) | OPEN. n_1(c) is effective but astronomically large | — |
-| Fixed d ≥ 4, all n ≥ n_0(d): strong version, with Δ(n,d) ≤ −1/(40e²dn) | **PROVED\*** (new; relies on MNPS 2020 Thm 11 and on girth/expansion of random regular graphs) | `theory/sparse_regime.md` Thm S |
-| d = 3 (BKK's cubic case), all even n ≥ n_0: strong version, with Δ(n,3) ≤ −1/(120e²n) | **PROVED\*** (new; defect-charging Lemma P replaces Lemma W) | `theory/sparse_regime.md` §5, Thm S₃ |
-| **Every fixed d ≥ 2, all n ≥ n_0(d)** | **PROVED\*** (Cor. S: d = 2 plus Thms S, S₃) | `theory/sparse_regime.md` |
+| Fixed d ≥ 4, all n ≥ n_0(d): strong version, with Δ(n,d) ≤ −1/(40e²dn) (Theorem S) | **CORRECTED AND VERIFIED** (relies on MNPS 2020 Thm 11, Bollobás–Wormald cycle counts, Bordenave 2020 Thm 1; corrections: citation, excision edge count, Lemma W first-moment step, Ξ_0, log exponent) | `theory/sparse_regime.md` Thm S; full proof `reports/review_theorem_S.md` §3 |
+| d = 3 (BKK's cubic case), all even n ≥ n_0: strong version, with Δ(n,3) ≤ −1/(120e²n) (Theorem S₃) | **CORRECTED AND VERIFIED** (corrections: charge counting in G_far, new Lemma Y (3n − N ≤ 108T), new Lemma D replacing a false domination claim, "at most" → "exactly 3p⁵ per triangle") | `theory/sparse_regime.md` §5; full proofs of W3, P in `reports/review_theorem_S3.md` |
+| **Every fixed d ≥ 2, all n ≥ n_0(d)** | **CORRECTED AND VERIFIED** (Cor. S: d = 2 plus Thms S, S₃). n_0(d) is not explicit (≈ 10^{47} or more for d = 3) | `theory/sparse_regime.md` |
+| Small-p consequence of Theorem 5: "if G − h − ℓ is connected then R_{G'} − R_G = p^{deg ℓ}(1+O(p))" | **DISPROVED** (n = 8 counterexample, leading term −p). Replaced by Proposition 5a (needs λ(G−h−ℓ) ≥ s_0+1), which is VERIFIED. No proof used the false claim. | `theory/relocation_identity.md`; `experiments/check_relocation_smallp.py` |
 | d and n−d both growing | OPEN. Neither Theorem S nor Theorem D\* applies | — |
+| Fixed d ≥ 3 with n_0(d) > n > 12, and c ≥ 2 with n_1(c) > n > 12 | OPEN (all thresholds are astronomical) | — |
 | Multigraph version (loopless) | SUPPORTED for 16 pairs, including d ≥ n | `results/multigraph/` |
 
 ## 3. Elementary cases
@@ -54,13 +63,13 @@ reading is simple graphs.** The multigraph reading is tracked separately (§2, l
 | Result | Status | File |
 |---|---|---|
 | Lemma 1 (edge addition R_{F+e} = R_F + (1−p)Π_F(u‖v)), Lemma 3 (identification), Lemma 4 (component product) | PROVED (standard) | `theory/relocation_identity.md` |
-| **Theorem 5**: exact one-endpoint relocation identity ΔR = q p^r E[∏π_K · p^{c_x}(p^{b_x} − p^{a_x})] | PROVED; also checked symbolically on 12 random graphs | `theory/relocation_identity.md`, `theory/dense_regime.md` §3 |
-| Theorem 6 (Kelmans transform), Corollary 7 (nested relocation strictly improves) | PROVED (6 classical) | `theory/relocation_identity.md` |
+| **Theorem 5**: exact one-endpoint relocation identity ΔR = q p^r E[∏π_K · p^{c_x}(p^{b_x} − p^{a_x})] | **VERIFIED** (independent re-derivation; exact polynomial check 320/320 by the referee). Novelty: elementary; no explicit prior statement found | `theory/relocation_identity.md`, `theory/dense_regime.md` §3 |
+| Theorem 6 (Kelmans transform), Corollary 7 (nested relocation strictly improves) | PROVED (both classical: Kelmans 1981; Cor. 7 is "swing surgery", Satyanarayana–Schoppmann–Suffel 1992) | `theory/relocation_identity.md` |
 | Whitney twists preserve R and can change degrees. So no *strict* local degree-balancing theorem holds for all graphs (H1s refuted) | PROVED, with explicit examples | `theory/relocation_identity.md`, `HYPOTHESES.md` |
-| Lemma F (fragmentation), Lemma Q (separated-set ratio), Lemma T (cluster sum via Cayley / tree function) | PROVED | `theory/dense_regime.md` §2 |
-| Lemma M (gluing bookkeeping for low-degree clusters) | PROVED\* | `theory/dense_regime.md` §5.2 |
-| Lemma W (weight ≥ 3d−4 for non-edge-local clusters of I/J events, d ≥ 4), Lemma E (edge-local cumulants), Lemma C (cluster expansion of the I/J family via MNPS) | PROVED (Lemma C: given MNPS Thm 11); Lemma C's error exponents checked by exact power series on 19 regular graphs | `theory/sparse_regime.md` §2 |
-| Lemma W3 (cubic clusters: union ≤ 5 forces a cycle of length ≤ 4, or a member defect), Lemma P (every local defect is a net penalty) | PROVED (W3), PROVED\* (P). W3(b) checked by brute force on all cubic graphs with n = 10, 12, 14, 16; the sign predicted by P checked by exact series for n = 10, 12, 14 | `theory/sparse_regime.md` §5 |
+| Lemma F (fragmentation), Lemma Q (separated-set ratio), Lemma T (cluster sum via Cayley / tree function) | **VERIFIED** (also checked numerically, no violation; `results/review_D_lemmas.txt`) | `theory/dense_regime.md` §2 |
+| Lemma M (gluing bookkeeping for low-degree clusters) | **CORRECTED AND VERIFIED** (statement true; proof's union bound repaired by excluding 2-cycles) | `theory/dense_regime.md` §5.2 |
+| Lemma W (weight ≥ 3d−4 for non-edge-local clusters of I/J events, d ≥ 4), Lemma E (edge-local cumulants), Lemma C (cluster expansion of the I/J family via MNPS) | **CORRECTED AND VERIFIED** (Lemma W first-moment sentence; Ξ_0 removed from Lemma C; Lemma C given MNPS Thm 11); Lemma C's error exponents checked by exact power series on 19 regular graphs | `theory/sparse_regime.md` §2 |
+| Lemma W3 (cubic clusters: union ≤ 5 forces a cycle of length ≤ 4, or a member defect), Lemma P (every local defect is a net penalty) | **CORRECTED AND VERIFIED** (W3 and P; Lemmas Y and D added; full proofs in `reports/review_theorem_S3.md`). W3(b) checked by brute force on all cubic graphs with n = 10, 12, 14, 16; the sign predicted by P checked by exact series for n = 10, 12, 14 | `theory/sparse_regime.md` §5 |
 
 ## 5. Known gaps and where the proofs stop
 

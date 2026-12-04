@@ -12,7 +12,7 @@ results for infinite families take priority over more finite verification.
 | III | Milestone 1: exhaustive Δ(n,d) for n ≤ 10, (12,3) reproduction, extras | Done |
 | IV | Degree-balancing test: M(G), feasibility, counterexamples, mechanism | Done for n ≤ 9 and four pairs at n = 10. Every-x max→min: done at 15 pairs, including all of n = 10 for d = 3–7 and (12,9) |
 | V | Exact ΔA identity for a relocation | Done (Theorem 5) |
-| VI | Infinite families | Dense regime: D⁺ proved, D\* PROVED\*. Sparse regime: every fixed d PROVED\* (Theorems S, S₃) |
+| VI | Infinite families | Dense regime: D VERIFIED; D⁺, D\* CORRECTED AND VERIFIED. Sparse regime: every fixed d CORRECTED AND VERIFIED (Theorems S, S₃); see `reports/INDEPENDENT_VERIFICATION.md` |
 | VII | Multigraph version | Supported for 16 pairs |
 
 ## Next steps, in priority order

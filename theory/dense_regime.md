@@ -3,13 +3,22 @@
 Status legend: **[proved]**: complete proof below. **[sketch]**: argument given, but some steps still need a full
 write-up. **[empirical]**: computational evidence only.
 
+**Review status (2026-12-03).** An independent referee agent reviewed this file (`reports/review_dense.md`). Verdicts: Theorem D
+**VERIFIED** (one typo). Theorems D⁺ and D\* **CORRECTED AND VERIFIED**. The corrections:
+* D⁺ Case (ii): the consecutive-ratio claim was false and is replaced by comparison with a_2.
+* D⁺ Case (i): explicit constants.
+* Lemma M: the union bound had a 2-cycle gap and is replaced by the restricted-assignment argument.
+* Regime II: the s = 1 dominance is now proved.
+Each is applied below and marked "corrected 2026-12-03". Complete corrected proofs of D⁺ and D\* are in §§5–6 of the report.
+"Verified" means checked by an independent referee agent, not by a human expert.
+
 Conventions as in `relocation_identity.md`: p = edge failure probability, q = 1 − p. R_G(p) is all-terminal reliability.
 A(G) = ∫_0^1 R_G. G ∈ 𝒢_{n,m} is connected and simple with m = n(n−1−c)/2, so the complement F = Ḡ has cn/2 edges, and G is
 regular iff F is c-regular.
 
 ## 0. Main result
 
-**Theorem D [proved].** Fix an integer c ≥ 1. There is an effective n_0(c) such that for every n ≥ n_0(c) with nc even, the
+**Theorem D [proved; VERIFIED 2026-12-03].** Fix an integer c ≥ 1. There is an effective n_0(c) such that for every n ≥ n_0(c) with nc even, the
 following holds. Let G ∈ 𝒢_{n,m} be irregular with Δ(Ḡ) ≤ c + n^{1/4}, i.e. min degree δ(G) ≥ n − 1 − c − n^{1/4}. Let h be a
 vertex of maximum degree, ℓ a vertex of minimum degree, and x any vertex of N(h)∖N[ℓ]. Then G' = G − hx + ℓx satisfies
 A(G') > A(G).
@@ -118,7 +127,7 @@ Apply Lemma Q (for O fixed) and Lemma T (inside O), then sum over the ≤ λ² n
 ≥ (δ − r) − s vertices of B ∪ C and ≥ (Δ − 1 − r) − s ≥ (δ − r) − s vertices of A ∪ C. With (F1) for K_x and for the other components
 inside O,
 
-    Neg_ii / Pos ≤ Σ_{s≥2} n^{s−1}/(s−1)! · (2p^{n−λ−s})^s · 2p^{δ−s} · e^{s+2} s! q^{s−1} / (q p^{δ})
+    Neg_ii / Pos ≤ Σ_{s≥2} n^{s−1}/(s−1)! · (2p^{n−λ−s})^s · 2p^{δ−s} · e^{s+2} s! q^{s−1} / p^{δ}
                 ≤ (2e²/(nq)) Σ_{s≥2} s β^s ≤ 8e² β² / u = O(n^{−1/3} ln n).
 
 Hence, for all p with q ≥ q_−, Neg(p) ≤ η_n Pos(p) + q·P(no giant), where η_n → 0 uniformly over the class.
@@ -160,7 +169,7 @@ Call a vertex **high** if deg ≥ 0.9n and **low** otherwise. Σ_v (n−1−deg 
 low vertices. For q ≤ 1/10, −ln p ≤ 1.1q. For q > 1/10, every bound below holds with exponential room, and this is not
 repeated.
 
-### 5.1 Theorem D⁺ (Regime I: δ ≥ 0.9n) [proved]
+### 5.1 Theorem D⁺ (Regime I: δ ≥ 0.9n) [proved; CORRECTED AND VERIFIED 2026-12-03]
 
 **Theorem D⁺.** Fix c ≥ 1. For n ≥ n_0'(c), every irregular G ∈ 𝒢_{n,m} with δ(G) ≥ 0.9n satisfies A(G − hx + ℓx) > A(G).
 This holds for every h of maximum degree, every ℓ of minimum degree, and every x ∈ N(h)∖N[ℓ].
@@ -179,16 +188,29 @@ Put T_A(s) := Σ_{y∈A} t_y(s) ≤ 2|A|p^{δ−s−1}. Also |A| ≤ K := n − 
     Neg_i/Pos ≤ Σ_{s≥2} p^{Δ−δ−1−s} q^{s−1} e^{s+2} (s(s−1)/2) T_A² T^{s−2}
              ≤ Σ_{s≥2} 2e⁴ q|A|² s(s−1) (2eqμ)^{s−2} p^{Δ+δ−1−2s−s²}.
 
-The s = 2 term is 4e⁴ q|A|² p^{Δ+δ−9} ≤ 4e⁴ q K² p^{2n−K−c−11} ≤ 0.04e⁴ n u e^{−1.89u}(1+o(1)) = O(n^{−0.7} ln n),
-using u ≥ 0.9 ln n, p^{−K} ≤ e^{0.11u}, and the fact that u e^{−1.89u} decreases. Consecutive terms satisfy
-term_s/term_2 = (s(s−1)/2)·γ_s^{s−2}, with γ_s := 2eqμ p^{−(s+4)} ≤ 2eu e^{−0.34u} ≤ 2eu n^{−0.3} → 0. So the whole sum is ≤ 5·term_2.
+The s = 2 term is 4e⁴ q|A|² p^{Δ+δ−9} ≤ 4e⁴ q K² p^{2n−K−c−10} ≤ 0.036e^{4+(c+10)/10} (ln n) n^{−0.704} for q ≤ 1/10
+(corrected 2026-12-03: the factor "(1+o(1))" is the explicit constant e^{(c+10)/10}, from (E1)–(E2) of the report, §5),
+using u ≥ 0.9 ln n, p^{−K} ≤ e^{0.106u}, and the fact that u e^{−1.894u} decreases. Every term is compared with the s = 2 term,
+never with its predecessor: term_s/term_2 = (s(s−1)/2)·γ_s^{s−2}, with γ_s := 2eqμ p^{−(s+4)} ≤ 2eu p^{0.4n−4} ≤ 2eu e^{−0.39u}
+≤ γ_n := 1.8e(ln n)n^{−0.351} → 0, uniformly over s < w/2 and q ≥ q_−. So the whole sum is ≤ term_2/(1−γ_n)³.
 
 *Case (ii)* (x ∉ giant, so x ∈ O and s ≥ 2). As in §3, q p^r|Ψ| ≤ 2q p^{δ−s} ∏_{K⊆O} 2q|K|, and
 Σ_{O∋x} ∏ t_v ≤ t_x T^{s−1}/(s−1)!. So
 
     Neg_ii/Pos ≤ Σ_{s≥2} (2e²s/(nq)) (2e nq p^{0.9n−s−2})^s,
 
-whose s = 2 term is ≤ 16e⁴ u e^{−1.8u}(1+o(1)) = O(n^{−1.62} ln n). The ratio of consecutive terms is ≤ 2eu e^{−0.39u} → 0.
+whose s = 2 term is a_2 ≤ 16e^{4.8}(0.9 ln n) n^{−1.62} for q ≤ 1/10, and ≤ 16e⁴n·0.9^{1.8n−8} for q > 1/10.
+
+**Corrected 2026-12-03.** The original text said "the ratio of consecutive terms is ≤ 2eu e^{−0.39u} → 0". **This is false.**
+With a_s := (2e²s/u)(2eu p^{0.9n−s−2})^s one has a_{s+1}/a_s = ((s+1)/s)·2eu·p^{0.9n−2s−3}. The exponent is negative for
+s > 0.45n − 1.5, so the ratio exceeds 1 on the upper part of the range s < w/2, and numerically already for s ≥ 0.17n at n = 10³.
+The conclusion survives, because every term is compared with a_2 instead. Since s(0.9n−s−2) − 2(0.9n−4) = (s−2)(0.9n−s−4),
+
+    a_s / a_2 = (s/2) · [2eu p^{0.9n−s−4}]^{s−2},
+
+and for 2 ≤ s < n/2 the bracket is ≤ γ := 2eu p^{0.4n−4} ≤ 2eu e^{−0.39u} ≤ γ_n = 1.8e(ln n)n^{−0.351} (n ≥ 400, u ≥ 0.9 ln n).
+Hence Σ_s a_s ≤ a_2 Σ_{s≥2}(s/2)γ_n^{s−2} ≤ a_2/(1−γ_n)² = O(n^{−1.6} ln n). The identity is checked with sympy, and the full sums
+over all s < w/2 and all q are evaluated numerically: Σa_s/a_2 ≤ 1.008 (`experiments/review_D_series.py`).
 
 *No giant.* Every vertex of W has ≥ 0.9n − 2 neighbours in W. A union U of components with w/4 ≤ |U| ≤ 3w/4 has each
 vertex with ≥ 0.14n neighbours outside U. So P(no giant) ≤ 2^n p^{(n/4−1)·0.14n} ≤ 2^n n^{−0.03n}.
@@ -264,9 +286,18 @@ gets a parent cluster, free or K-attached, and each free cluster gets a parent O
 The giant needs no q-factor. Bound π_M by 2(1+10c)q·∏2|K|. The root then carries 4(1+10c)q|K|, and each child K carries 2|K|
 times the indicator that its parent cluster touches it. Union-bound over all assignments: each K is a root, or a child of
 one of ≤ 10c clusters; each free C is untouched (factor p^{e(C,O)}π_C), or touched with a chosen parent K (indicator of
-touching K). Every term of the resulting sum is a product of indicators of events on distinct (C,K) pairs, which are
-independent, or of contradictory events, which have probability 0. Taking expectations and factorising over K and over C
-gives the bound, because 2|K|·10cq|K| ≤ 20c q|K|². ∎
+touching K). ~~Every term of the resulting sum is a product of indicators of events on distinct (C,K) pairs, which are
+independent, or of contradictory events, which have probability 0.~~
+
+**Corrected 2026-12-03 (gap found in review).** The struck sentence is false for the unrestricted union bound: it contains
+assignments with α(K) = C and α(C) = K. There both factors are the same indicator 1{T_{CK}}, with expectation P(T_{CK}), not
+P(T_{CK})², and the factorisation fails. Repair: sum only over the set 𝒜 of assignments with **no such 2-cycle**. The realised
+assignment comes from a rooted spanning tree, so it lies in 𝒜, and the domination by Σ_{α∈𝒜} X_α is still valid. For α ∈ 𝒜, the
+pairs (α(K),K) are distinct, the pairs (C,α(C)) are distinct, and no pair lies in both families. A cluster C with α(C) = U that is
+also some K's parent gives U_C ∩ T_{CK} = ∅ and contributes 0. Otherwise all events in X_α use pairwise disjoint edge sets, so
+E X_α equals the product of the probabilities. Finally Σ_{α∈𝒜} ≤ Σ_{all α} of these products, and the unrestricted sum
+factorises over K and over C. That gives the bound, because 2|K|·10cq|K| ≤ 20c q|K|². ∎ The full write-up is in
+`reports/review_dense.md` §6.2. The proof in fact gives the smaller constant κ_1 = 4(1+Λ) + 2Λ.
 
 The positive configuration has the same law of ω. In it, a free cluster is unattached iff it touches no vertex of O, so
 E_{ω_LO}[Φ_low] = ∏_{C free}[p^{e(C,O)}π_C + 1 − p^{e(C,O)}]. Also 1 − p^{e} ≥ min(1, qe)/2 and
@@ -279,13 +310,15 @@ t = 1/(2e) gives E[∏ κ_1 q|K|²] ≤ e^{κ_1}(2e)^s s! q^s. This yields
                    = O_c( (ln n)^{10c+1} n^{−1.8} )   uniformly in q ≥ q_−.
 
 The bound holds because u^{10c+1} e^{−0.9u} decreases for large u and the s-sum is dominated by s = 1. For q > 1/10 the
-factor p^{0.9n} is exponentially small.
+factor p^{0.9n} is exponentially small. *(Proof of the s = 1 dominance, added 2026-12-03; it was previously only asserted.)*
+With b_s := s(4eu p^{N−s})^s and N := 0.9n − 10c − 2: b_s/b_1 = s[4eu p^{N−s−1}]^{s−1}, and N − s − 1 ≥ 0.4n − 10c − 3 for
+s < n/2. So b_s ≤ b_1 sγ_c^{s−1} with γ_c := 4eu p^{0.4n−10c−3} ≤ 3.6e(ln n)n^{−0.351}, and Σb_s ≤ b_1/(1−γ_c)².
 
 *Conclusion (Regime II).* ΔR ≥ (1 − O_c(n^{−1.8}(ln n)^{10c+1}))Pos_II − q·[(a) + (b)] on q ≥ q_−. Integrate and use the
 fragmented-regime bound: ∫ΔR ≥ (1/2)n^{−6−20c−o(1)} − (super-polynomially small) > 0 for n ≥ n_1(c). ∎
 
-*Caveats.* (1) n_0'(c) and n_1(c) are effective but astronomically large, and were not optimised. (2) This is a new proof
-checked only by its author (Regime I twice, Regime II and Lemma M once). It should be refereed independently before any
-external claim. The identity (1) underneath it is proved in `relocation_identity.md` and was checked symbolically (§3).
+*Caveats.* (1) n_0'(c) and n_1(c) are effective but astronomically large, and were not optimised. (2) This is a new proof. It was refereed independently on 2026-12-03 (`reports/review_dense.md`), with the corrections
+marked above. The thresholds are ≈ 10^{80}–10^{85} for c = 1 with the present constants. A human expert check is still
+advisable before any external claim. The identity (1) underneath it is proved in `relocation_identity.md` and was checked symbolically (§3).
 (3) Nothing here touches fixed d. The sparse regime is treated separately in `sparse_regime.md` (Theorem S, d ≥ 4).
 (4) Exhaustive computation covers c = 2 up to n = 12, both for the maximizer and for H7 (all moves coefficientwise dominant). The range 13 ≤ n < n_1(c) is open for every c ≥ 2.

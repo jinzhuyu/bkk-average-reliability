@@ -1,0 +1,158 @@
+{
+ "n": 8,
+ "d": 6,
+ "m": 24,
+ "L": "26771144400",
+ "count": 11,
+ "n_regular": 1,
+ "n_irregular": 10,
+ "float_disagreements": 0,
+ "wall_seconds": 0.3,
+ "n_regular_geng_degree_filter": 1,
+ "n_regular_consistent": true,
+ "count_geng_direct": 11,
+ "count_consistent": true,
+ "regular": {
+  "A_exact": "23841546/37182145",
+  "A_float": 0.6412095375347495,
+  "J": "17165913120",
+  "n_maximizers": 1,
+  "maximizers": [
+   "G]~v~w"
+  ],
+  "maximizer_N": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   82944,
+   364248,
+   898368,
+   1598664,
+   2236128,
+   2554048,
+   2427312,
+   1936752,
+   1300976,
+   734247,
+   345960,
+   134588,
+   42504,
+   10626,
+   2024,
+   276,
+   24,
+   1
+  ],
+  "runner_up_A_exact": null,
+  "n_runner_up": 0,
+  "runner_up_examples": [],
+  "margin_best_minus_runner_up": null,
+  "independently_rechecked_with_arpy": 1
+ },
+ "irregular": {
+  "A_exact": "2440970629/3824449200",
+  "A_float": 0.6382541645474072,
+  "J": "17086794403",
+  "n_maximizers": 1,
+  "maximizers": [
+   "G]~vv{"
+  ],
+  "maximizer_N": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   80640,
+   355348,
+   880444,
+   1574159,
+   2211075,
+   2534084,
+   2414740,
+   1930522,
+   1298592,
+   733567,
+   345824,
+   134571,
+   42503,
+   10626,
+   2024,
+   276,
+   24,
+   1
+  ],
+  "runner_up_A_exact": "151874057/239028075",
+  "n_runner_up": 1,
+  "runner_up_examples": [
+   "GU~v~{"
+  ],
+  "margin_best_minus_runner_up": "10985717/3824449200",
+  "independently_rechecked_with_arpy": 2
+ },
+ "gap_irr_minus_reg_exact": "-4164143/1409007600",
+ "gap_irr_minus_reg_float": -0.002955372987342297,
+ "gap_relative": -0.004609059619893964,
+ "strong_conjecture_holds": true,
+ "maximizers_unique": true,
+ "comparison_with_float_run": {
+  "regular_value_same": true,
+  "regular_maximizer_same": true,
+  "irregular_value_same": true,
+  "irregular_maximizer_same": true,
+  "count_same": true
+ },
+ "best_by_signature": [
+  [
+   "6^8",
+   0.6412095375347495,
+   "G]~v~w"
+  ],
+  [
+   "5^1 6^6 7^1",
+   0.6382541645474072,
+   "G]~vv{"
+  ],
+  [
+   "5^2 6^4 7^2",
+   0.6353816680320921,
+   "GU~v~{"
+  ],
+  [
+   "5^3 6^2 7^3",
+   0.6328095361138166,
+   "GFz~~{"
+  ],
+  [
+   "4^1 6^5 7^2",
+   0.6296975608558594,
+   "G]zn~{"
+  ],
+  [
+   "5^4 7^4",
+   0.6296778325247837,
+   "GQ~~~{"
+  ],
+  [
+   "4^1 5^1 6^3 7^3",
+   0.6269843987319421,
+   "GTz~~{"
+  ],
+  [
+   "4^1 5^2 6^1 7^4",
+   0.6246021316892229,
+   "GE~~~{"
+  ],
+  [
+   "3^1 6^4 7^3",
+   0.609742619183661,
+   "GTn~~{"
+  ]
+ ]
+}

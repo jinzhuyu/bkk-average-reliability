@@ -1,0 +1,45 @@
+Part 1 (sympy):
+  D+(ii) a_s/a_2 = (s/2)[2eu p^{0.9n-s-4}]^{s-2}            : True
+  D+(ii) a_{s+1}/a_s = ((s+1)/s) 2eu p^{0.9n-2s-3}            : True
+  D+(i)  exponent  = Delta+delta-1-2s-s^2                      : True
+  D+(i)  term_s/term_2 exponent = -(s-2)(s+4)                  : True
+  D+(ii) per-O exponent = s(0.9n-s-2)                          : True
+  D*(c)  a_s/a_1 exponent = (s-1)(N-s-1), N = 0.9n-10c-2       : True
+
+Part 2 (numerics), c = 1  -- all eta / sum columns are log10 values (so "< 0" means "< 1")
+n | max ln ratio(ii) | first s: a_{s+1}>a_s | log10 max S_ii/a_2 | max env.viol | log10 eta_ii | log10 eta_i(D+) | log10 S_i/term2 | log10 eta(D i) | log10 eta(D ii) | log10 S_c/a_1 | log10 eta_c
+1e+03 | 2.69e+03 | 166 (=0.1660 n) | 226.074 | 0.0e+00 | 224.956 | 227.787 | 228.771 | 103.075 | 101.713 | 388.549 | 512.894
+1e+04 | 2.76e+04 | 2203 (=0.2203 n) | 1072.375 | 0.0e+00 | 1069.755 | 1074.493 | 1076.074 | -5.325 | -3.323 | 2593.332 | 2717.065
+1e+05 | 2.76e+05 | 2.555e+04 (=0.2555 n) | 0.003 | 0.0e+00 | -4.140 | -2.189 | 0.007 | -7.664 | -5.040 | 12613.166 | 12736.058
+2e+05 | 5.53e+05 | 5.277e+04 (=0.2639 n) | 0.002 | 0.0e+00 | -4.604 | -2.380 | 0.004 | -8.358 | -5.558 | 16905.707 | 17028.310
+1e+07 | 2.76e+07 | 2.995e+06 (=0.2995 n) | n/a | n/a | -7.237 | -3.469 | n/a | -12.238 | -8.497 | n/a | 120.755
+1e+10 | 2.76e+10 | 3.371e+09 (=0.3371 n) | n/a | n/a | -11.942 | -5.444 | n/a | -19.032 | -13.742 | n/a | 116.918
+1e+13 | 2.76e+13 | 3.575e+12 (=0.3575 n) | n/a | n/a | -16.688 | -7.460 | n/a | -25.827 | -19.028 | n/a | 112.675
+1e+20 | 2.5e+20 | 3.875e+19 (=0.3875 n) | n/a | n/a | -27.841 | -12.243 | n/a | -41.742 | -31.441 | n/a | 101.982
+1e+40 | 2.19e+40 | 4.141e+39 (=0.4141 n) | n/a | n/a | -59.940 | -26.142 | n/a | -87.441 | -67.140 | n/a | 69.034
+1e+70 | 1.73e+70 | 4.291e+69 (=0.4291 n) | n/a | n/a | -108.297 | -47.199 | n/a | -156.198 | -120.897 | n/a | 17.397
+1e+100 | 1.27e+100 | 4.475e+99 (=0.4475 n) | n/a | n/a | -156.742 | -68.344 | n/a | -225.043 | -174.742 | n/a | -35.200
+Columns: max ln ratio(ii) = max over u,s of ln(a_{s+1}/a_s) in D+ (ii) [text claims ratio <= 2eu e^{-0.39u} < 1];
+  first s = smallest s (over all u >= 0.9 ln n) with a_{s+1} > a_s;  S_ii/a_2, S_i/term2, S_c/a_1 = full-sum ratios (n/a when
+  only a grid of s is used); env.viol = max_s,u [ln(a_s/a_2) - ln((s/2)gamma^{s-2})], gamma = 2eu p^{0.4n-4} (must be <= 0);
+  eta_* = the series bounds for Neg/Pos summed over all s, sup over u (grid sums are lower bounds of the full sum, but
+  the envelope makes the s = 2 (resp. s = 1) term dominant, so they are accurate).
+
+Part 2 (numerics), c = 3  -- all eta / sum columns are log10 values (so "< 0" means "< 1")
+n | max ln ratio(ii) | first s: a_{s+1}>a_s | log10 max S_ii/a_2 | max env.viol | log10 eta_ii | log10 eta_i(D+) | log10 S_i/term2 | log10 eta(D i) | log10 eta(D ii) | log10 S_c/a_1 | log10 eta_c
+1e+03 | 2.69e+03 | 166 (=0.1660 n) | 226.074 | 0.0e+00 | 224.956 | 227.793 | 228.771 | 105.936 | 104.410 | 415.471 | 1325.746
+1e+04 | 2.76e+04 | 2203 (=0.2203 n) | 1072.375 | 0.0e+00 | 1069.755 | 1074.493 | 1076.074 | -5.207 | -3.322 | 2629.325 | 3541.393
+1e+05 | 2.76e+05 | 2.555e+04 (=0.2555 n) | 0.003 | 0.0e+00 | -4.140 | -2.189 | 0.007 | -7.588 | -5.040 | 12658.165 | 13571.317
+2e+05 | 5.53e+05 | 5.277e+04 (=0.2639 n) | 0.002 | 0.0e+00 | -4.604 | -2.380 | 0.004 | -8.292 | -5.558 | 16953.416 | 17866.786
+1e+07 | 2.76e+07 | 2.995e+06 (=0.2995 n) | n/a | n/a | -7.237 | -3.469 | n/a | -12.210 | -8.497 | n/a | 917.558
+1e+10 | 2.76e+10 | 3.371e+09 (=0.3371 n) | n/a | n/a | -11.942 | -5.444 | n/a | -19.027 | -13.742 | n/a | 914.557
+1e+13 | 2.76e+13 | 3.575e+12 (=0.3575 n) | n/a | n/a | -16.688 | -7.460 | n/a | -25.826 | -19.028 | n/a | 911.483
+1e+20 | 2.5e+20 | 3.875e+19 (=0.3875 n) | n/a | n/a | -27.841 | -12.243 | n/a | -41.742 | -31.441 | n/a | 904.281
+1e+40 | 2.19e+40 | 4.141e+39 (=0.4141 n) | n/a | n/a | -59.940 | -26.142 | n/a | -87.441 | -67.140 | n/a | 877.353
+1e+70 | 1.73e+70 | 4.291e+69 (=0.4291 n) | n/a | n/a | -108.297 | -47.199 | n/a | -156.198 | -120.897 | n/a | 830.578
+1e+100 | 1.27e+100 | 4.475e+99 (=0.4475 n) | n/a | n/a | -156.742 | -68.344 | n/a | -225.043 | -174.742 | n/a | 781.078
+Columns: max ln ratio(ii) = max over u,s of ln(a_{s+1}/a_s) in D+ (ii) [text claims ratio <= 2eu e^{-0.39u} < 1];
+  first s = smallest s (over all u >= 0.9 ln n) with a_{s+1} > a_s;  S_ii/a_2, S_i/term2, S_c/a_1 = full-sum ratios (n/a when
+  only a grid of s is used); env.viol = max_s,u [ln(a_s/a_2) - ln((s/2)gamma^{s-2})], gamma = 2eu p^{0.4n-4} (must be <= 0);
+  eta_* = the series bounds for Neg/Pos summed over all s, sup over u (grid sums are lower bounds of the full sum, but
+  the envelope makes the s = 2 (resp. s = 1) term dominant, so they are accurate).

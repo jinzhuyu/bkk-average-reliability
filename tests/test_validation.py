@@ -163,9 +163,54 @@ def test_tutte():
     print(f"networkx Tutte-polynomial cross-check OK on {len(pool)} graphs")
 
 
+def test_xscan_exact():
+    """arel xscan: exact integer ranking equals brute-force ranking by arpy over all connected graphs, every tie recorded."""
+    import json, math
+    for n, m in [(6, 9), (7, 14), (8, 12)]:
+        gs = geng(["-c", str(n), f"{m}:{m}"])
+        out = subprocess.run([AREL, "xscan", "--tag", "test"], input="\n".join(gs) + "\n",
+                             capture_output=True, text=True, check=True).stdout
+        X = json.loads(out)
+        L = math.lcm(*range(1, m + 2))
+        check(int(X["L"]) == L and X["count"] == len(gs) and X["float_disagreements"] == 0, f"xscan header ({n},{m})")
+        vals = {}
+        for g6 in gs:
+            G = arpy.from_g6(g6)
+            A = arpy.AR_exact(arpy.N_vector(G))
+            reg = len({dg for _, dg in G.degree()}) == 1
+            vals.setdefault(reg, []).append((A, g6))
+        for reg, key in [(True, "regular"), (False, "irregular")]:
+            best = max(a for a, _ in vals[reg])
+            arg = sorted(g for a, g in vals[reg] if a == best)
+            check(Fraction(int(X[key]["best"]), L) == best, f"xscan {key} value ({n},{m})")
+            check(X[key]["n_best"] == len(arg) and sorted(e["g6"] for e in X[key]["argmax"]) == arg, f"xscan {key} argmax/ties ({n},{m})")
+    print("xscan exact ranking == arpy brute-force ranking (all ties) OK")
+
+
+def test_reloc_smallp_counterexample():
+    """The false small-p consequence of Theorem 5: relocation 02 -> 12 gives R_G' - R_G = -p + O(p^2) (bridge 45 of G-h-l); the false claim predicted +p^2."""
+    E = [(0, 2), (0, 5), (0, 6), (0, 7), (1, 3), (1, 4), (2, 3), (3, 4), (2, 4), (4, 5), (5, 6), (6, 7)]
+    E2 = [e for e in E if e != (0, 2)] + [(1, 2)]
+    def coeffs(EE):
+        G = nx.Graph(EE); N = arpy.N_vector(G); m = len(EE)
+        from math import comb
+        c = [0] * (m + 1)
+        for k, Nk in enumerate(N):
+            for j in range(k + 1):
+                c[m - k + j] += Nk * comb(k, j) * (-1) ** j
+        return c
+    d = [a - b for a, b in zip(coeffs(E2), coeffs(E))]
+    low = next(i for i, x in enumerate(d) if x)
+    # deg h = 4, deg l = 2 (h,l not adjacent): the false claim predicted +p^2; the true leading term is negative
+    check(low <= 2 and d[low] < 0, f"small-p counterexample: leading term {d[low]} p^{low}")
+    print(f"small-p counterexample confirmed: R_G' - R_G = {d[low]} p^{low} + ...")
+
+
 if __name__ == "__main__":
     test_closed_forms()
     test_ar_forms()
     test_tutte()
     test_cross_methods()
+    test_xscan_exact()
+    test_reloc_smallp_counterexample()
     print("ALL VALIDATION TESTS PASSED")

@@ -1,7 +1,10 @@
 # Sparse regime: fixed d, n → ∞
 
-Status legend as in `PROOF_STATUS.md`. **PROVED\***: complete proof, new, checked only by its author, and relying on the
-published results cited (**MNPS** below, and standard facts about random regular graphs).
+Status legend as in `PROOF_STATUS.md`. Theorems S and S₃ are **CORRECTED AND VERIFIED** (2026-12-03). Each was refereed by an
+independent adversarial agent working from this file alone (`reports/review_theorem_S.md`, `reports/review_theorem_S3.md`). The
+referees found the errors listed in `FAILED_APPROACHES.md` §E. The corrections are applied below and marked
+"corrected 2026-12-03". The proofs rely on the published results cited (**MNPS** below; Bollobás–Wormald cycle counts; Bordenave
+2020, Thm 1). "Verified" means checked by an independent referee agent, not by a human expert or a journal.
 
 Notation. p = edge *failure* probability. G_p is the surviving graph. For S ⊂ V, ∂S is the set of edges with exactly one end in S,
 and B_S := {every edge of ∂S fails}. Write I_v := B_{{v}} (v isolated) and J_{uv} := B_{{u,v}} for uv ∈ E.
@@ -19,7 +22,7 @@ is between 1.03 and 1.38. So vertex isolation alone explains 73–97% of every g
 
 ## 1. Main result
 
-**Theorem S [PROVED\*].** Fix d ≥ 4. There is n_0(d) such that for every n ≥ n_0(d) with nd even, every connected irregular
+**Theorem S [CORRECTED AND VERIFIED — independent referee report `reports/review_theorem_S.md`, 2026-12-03].** Fix d ≥ 4. There is n_0(d) such that for every n ≥ n_0(d) with nd even, every connected irregular
 G ∈ 𝒢_{n,nd/2} satisfies
 
     A(G) ≤ A(H) − 1/(40 e² d n)
@@ -42,7 +45,7 @@ once n is large. Still open: d and n − d both growing, and the finite range be
   * ρ_{k+1} = max over V with |V| ≤ k+1 of P[some X_i = 1, i ∈ V ∪ ∂V].
   We use k = 3, ε = 1/2, Ω = E(G), and Ω_p = the set of failed edges.
 * Random d-regular graphs (d ≥ 3). For fixed g, P(girth ≥ g) → exp(−Σ_{k=3}^{g−1}(d−1)^k/(2k)) > 0 (Bollobás 1980; Wormald 1981).
-  Whp λ_2 ≤ 2√(d−1) + 0.01 (Friedman 2008). Hence e(S, S^c) ≥ (d − λ_2)|S||S^c|/n ≥ α_d|S| for |S| ≤ n/2, with α_d := (d − 2√(d−1) − 0.01)/2 > 0.
+  Whp λ_2 ≤ 2√(d−1) + 0.01 (Bordenave, Ann. Sci. ÉNS 2020, Thm 1: uniform simple d-regular graphs, d ≥ 3, nd even; corrected 2026-12-03 from "Friedman 2008", whose theorem is not stated for this model). Girth and λ_2 are combined by a union bound, not by conditioning. Hence e(S, S^c) ≥ (d − λ_2)|S||S^c|/n ≥ α_d|S| for |S| ≤ n/2, with α_d := (d − 2√(d−1) − 0.01)/2 > 0.
   So for all large n with nd even there is a d-regular H with girth ≥ g_0 and expansion ≥ α_d.
 
 ## 2. Lemmas
@@ -56,7 +59,7 @@ R ≤ (1 − p^d)^{n/(d(d+1))} ≤ exp(−np^d/(d(d+1))) ≤ n^{−3}. ∎
 **Lemma W (weights of non-local clusters).** Let F be a graph and Q a set of vertices all of degree d ≥ 4 in F. Consider the events
 I_v (v ∈ Q) and J_{uv} (u, v ∈ Q, uv ∈ E(F)). Call a set 𝒱 of these events *edge-local* if 𝒱 ⊆ {I_u, I_v, J_{uv}} for a single edge uv.
 If 𝒱 is connected in the dependency graph and not edge-local, then |∪_{A∈𝒱} E_A| ≥ 3d − 4.
-*Proof.* Build 𝒱 from one event by adding dependent events. Consider the first moment at which the union of supports ({v} for I_v,
+*Proof.* Since 𝒱 is connected in the dependency graph, it can be built from one event by repeatedly adding an event dependent on one already present. The support union starts with ≤ 2 vertices and, as 𝒱 is not edge-local, ends with ≥ 3 (shown below), so the following moment exists. Consider the first moment at which the union of supports ({v} for I_v,
 {u,v} for J_{uv}) has ≥ 3 vertices. Before that, the support is ⊆ {u,v} with uv ∈ E, so the union of edge sets contains ∂{u,v}
 or δ(u) ∪ δ(v), or the support is a single vertex u and the union is δ(u). The added event A gives:
 * A = I_w, w ∉ {u,v}: ∂{u,v} ∪ δ(w) has ≥ (2d−2) + d − 2 edges, and δ(u)∪δ(v)∪δ(w) has ≥ 3d − 3.
@@ -79,10 +82,9 @@ event) = −0.001601 and −κ_1 + κ_2 − κ_3 = −0.001601.)
 **Lemma C (cluster expansion of a locally d-regular family).** Let 𝓕 = {I_v : v ∈ Q} ∪ {J_e : e ∈ E_Q}, where E_Q is a set of edges with
 both ends in Q, and every vertex of Q has degree d ≥ 4. Then for p ≤ p_+ and n ≥ n_1(d):
 
-    | log P(no event of 𝓕) + |Q| p^d + |E_Q| ψ(p) − Ξ_0 | ≤ C_d n (p^{3d−4} + p^{2d}),
+    | log P(no event of 𝓕) + |Q| p^d + |E_Q| ψ(p) | ≤ C_d n (p^{3d−4} + p^{2d}),
 
-where Ξ_0 := Σ over uv ∈ E with u, v ∈ Q but uv ∉ E_Q of the (I_u, I_v) covariance p^{2d−1} − p^{2d} ∈ [0, p^{2d−1}]. In our uses
-E_Q = all such edges, so Ξ_0 = 0.
+where E_Q must contain every edge with both ends in Q (as in both applications). (An earlier version carried a term Ξ_0 for omitted edges; it is never used and was removed.)
 *Proof.* Each event depends on ≤ M := 4d² others. So ρ_4 ≤ 4(1+M)p^d ≤ 1/2 for p ≤ p_+ and n large, and MNPS (k = 3, ε = 1/2) applies.
 Split κ_1, κ_2, κ_3 into edge-local parts (Lemma E) and the rest. Every non-edge-local connected set of ≤ K events has union ≥ 3d − 4
 (Lemma W). Its joint cumulant is bounded by 6·p^{3d−4} (each product of moments over a partition is ≤ p^{|∪E|}), and there are
@@ -99,14 +101,14 @@ degree d. Counting N_2[D]:
     |V ∖ V_far| ≤ |D| + d Σ_{v∈D} deg v ≤ (2 + 2d²) T,   |E ∖ E_far| ≤ d |V ∖ V_far| ≤ C_1 T,   C_1 := 2d + 2d³.
 
 This uses three facts. A vertex at distance 2 from D is reached through a neighbour w ∉ D, which has degree d. Next,
-Σ_{v∈D} deg v = d|D|, because Σ_v (deg v − d) = 0. Finally, |D| ≤ 2T. Deficient vertices have degree ≤ d − 1, so a greedy independent set I* ⊆ D⁻ has
+Σ_{v∈D} deg v = d|D|, because Σ_v (deg v − d) = 0. Finally, |D| ≤ 2T. For the edge count: every vertex of V ∖ V_far outside D has degree d, so Σ_{v∉V_far} deg v = d|D| + d(|V∖V_far| − |D|) = d|V∖V_far|, and every edge outside E_far has an end outside V_far. None of this uses a bound on the maximum degree. Deficient vertices have degree ≤ d − 1, so a greedy independent set I* ⊆ D⁻ has
 |I*| ≥ |D⁻|/d ≥ T/(d(d−1)), and |I*| ≥ 1. The stars of the vertices of I* are pairwise disjoint and disjoint from every edge set in
 𝓕_far := {I_v : v ∈ V_far} ∪ {J_e : e ∈ E_far}, because those edges are at distance ≥ 2 from D. Hence
 
     R_G ≤ ∏_{v∈I*}(1 − p^{deg v}) · P(no event of 𝓕_far),
     log R_G ≤ −τ p^{d−1} − |V_far| p^d − |E_far| ψ + ε_1 ≤ −Y − τp^{d−1} + C_1 T (p^d + 4p^{2d−2}) + ε_1,
 
-with τ := max(1, T/(d(d−1))). Here ψ ≤ 4p^{2d−2}, and Lemma C is applied with Q = V_far and E_Q = E_far, so Ξ_0 = 0.
+with τ := max(1, T/(d(d−1))). Here ψ ≤ 4p^{2d−2}, and Lemma C is applied with Q = V_far and E_Q = E_far.
 For p ≤ p_1(d) := 1/(10 C_1 d²), the T-term is ≤ 5C_1 T p^d ≤ τ p^{d−1}/2, because τ ≥ T/d². For large n, p_+ ≤ p_1. So, for every
 irregular G (no restriction on T) and every p ≤ p_+,
 
@@ -136,7 +138,7 @@ using Y ≥ np^d. The first term is ≥ 0, so we may drop it on [p_*, p_+], wher
 The first term is increasing in τ, so take τ = 1. Then x = p^{d−1}/2 ≤ 1 on [0, p_*], so 1 − e^{−x} ≥ x/2, and the first term is
 ≥ e^{−2}∫_0^{p_*} p^{d−1}/4 dp = 1/(4e²dn).
 The second is O(n·n^{−(3d−3)/d} + n·n^{−(2d+1)/d}) = O(n^{−2+3/d} + n^{−1−1/d}).
-The third is O(n p_+^{3d−3}) = O(n^{−2+3/d}(ln n)^3).
+The third is O(n p_+^{3d−3}) = O(n^{−2+3/d}(ln n)^{3−3/d}).
 For d ≥ 4, −2 + 3/d ≤ −5/4. Hence A(H) − A(G) ≥ 1/(4e²dn) − o(1/n) ≥ 1/(40e²dn) for n ≥ n_0(d).
 
 All constants depend only on d, so n_0(d) does not depend on G. ∎
@@ -153,9 +155,9 @@ argument above does not need this case split.
 * Where d ≥ 4 is used in §2–3: in Lemma W (4d − 8 ≥ 3d − 4) and in requiring every non-local term to integrate to o(1/n)
   (weight ≥ 2d ⟸ 3d − 4 ≥ 2d). For d = 3 see §5, which replaces Lemma W by the defect-charging Lemma P.
 
-## 5. d = 3 (BKK's cubic case): Theorem S₃ [PROVED\*]
+## 5. d = 3 (BKK's cubic case): Theorem S₃ [CORRECTED AND VERIFIED — referee report `reports/review_theorem_S3.md`]
 
-**Theorem S₃ [PROVED\*].** There is n_0 such that for every even n ≥ n_0, every connected irregular G with n vertices and 3n/2 edges
+**Theorem S₃ [CORRECTED AND VERIFIED].** There is n_0 such that for every even n ≥ n_0, every connected irregular G with n vertices and 3n/2 edges
 satisfies A(G) ≤ A(H) − 1/(120e²n). Here H is any cubic graph with girth ≥ g_0 and edge expansion ≥ α_3, where
 α_3 = (3 − 2√2 − 0.01)/2 and g_0 = 15/α_3 + 1. **So the strong conjecture holds for d = 3 and all large n.**
 
@@ -176,7 +178,9 @@ degree 3. For connected S ⊆ V_far, |∂S| = 3|S| − 2e(S) = |S| + 2 − 2β(S
 * **Reduction.** 𝓕*_G is obtained by deleting every *defect* event B_S for which some other event of 𝓕_G has an edge set ⊊ ∂S.
   This does not change P(no event): if ∂S' ⊆ ∂S then B_S ⊆ B_{S'}. All standard events are kept.
 * Bookkeeping value: Y_far := |V_far| p³ + |E_far| ψ(p) + N p⁵, where N := Σ_{y∈V_far} C(deg_{G[V_far]} y, 2) counts 2-edge paths by
-  their centre. Since |V ∖ V_far|, |E ∖ E_far| ≤ C_1T, we have Y_far ≥ Y − C_1T(p³ + p⁴ + p⁵), where Y := np³ + (3n/2)ψ + 3np⁵.
+  their centre. Lemma Y (corrected 2026-12-03; the earlier justification ignored N): n − |V_far| ≤ 20T, 3n/2 − |E_far| ≤ 60T and
+  3n − N ≤ 108T, so for p ≤ 1/3, Y − Y_far ≤ 20Tp³ + 60Tp⁴ + 108Tp⁵ ≤ 60T(p³ + p⁴ + p⁵), where Y := np³ + (3n/2)ψ + 3np⁵.
+  (Proof: `reports/review_theorem_S3.md`, Lemma Y.)
 
 **Lemma W3.** Let 𝒱 ⊆ 𝓕*_G be connected in the dependency graph, with |𝒱| ≥ 2. Let U be the union of its edge sets and W the union of
 its supports. Then:
@@ -227,13 +231,29 @@ Terms with |U| ≥ 6 sum to O(n p⁶): there are O(n) clusters of size ≤ K, an
 Every other term of size ≤ C p^w (w ≤ 5) is **charged** to a kept defect A* within distance r_0 of it, with w(A*) ≤ w − 1. Such a cluster has at most 2^5 events, all of whose edge sets lie in U, so r_0 is a constant:
 * a cluster containing a defect is charged to that defect (Lemma W3(a));
 * a standard-only cluster with |U| = 5 is charged to the vertex set S_0 of a cycle of length ≤ 4 in G[W]. This set has w ≤ 4. If B_{S_0}
-  was deleted, follow strictly decreasing dominating events. A standard event can dominate a defect only when the defect has weight
-  ≥ 4, which happens only for a 4-cycle whose three boundary edges go to one outside vertex x. In that case S_0 ∪ {x} is a weight-1
-  defect, which is undominated. So the chain ends at a kept defect of weight ≤ 3;
-* the 3p⁵ of a triangle is charged to the triangle, or to the end of its domination chain;
+  was deleted, it is charged to the event A* of minimum weight among those with E_{A*} ⊊ ∂S_0, which is a kept defect of weight ≤ 3
+  (Lemma D below);
+* the 3p⁵ of a triangle (exactly 3p⁵ per triangle of G_far) is charged to the triangle, or via Lemma D;
+
+**Lemma D (domination; replaces the earlier "domination chain", corrected 2026-12-03).** Let B_{S_0} ∈ 𝓕_G be a defect with
+|S_0| ≤ 6 and w(S_0) ≤ 4 that is dominated. Let A* = B_{S*} have minimum weight among the events of 𝓕_G with E_{A*} ⊊ ∂S_0.
+Then A* is a kept defect, w(A*) ≤ w(S_0) − 1, and S* ∪ S_0 is connected in G_far := G[V_far].
+*Proof.*
+* A* is undominated: a B with E_B ⊊ E_{A*} would contradict minimality. Strict inclusion gives w(A*) ≤ w(S_0) − 1 ≤ 3.
+* If A* were standard, then w(A*) = 3, so A* = I_x and w(S_0) = 4.
+  * x ∉ S_0, since δ(x) would otherwise contain an edge inside the connected set S_0.
+  * So all three neighbours of x lie in S_0, and x ∈ V_far because I_x ∈ 𝓕_G.
+  * Then S' = S_0 ∪ {x} ⊆ V_far is connected, with |S'| ≤ 7 and ∂S' = ∂S_0 ∖ δ(x) of weight 1, so B_{S'} ∈ 𝓕_G contradicts
+    minimality.
+* Hence A* is a defect, and being undominated it is kept.
+* Connectivity: take ab ∈ E_{A*} ⊆ ∂S_0 with a ∈ S_0. Either a ∈ S*, or b ∈ S* ⊆ V_far.
+∎
+(The earlier text claimed in general that "a standard event can dominate a defect only for a 4-cycle with an apex". That is false: for
+example, I_x dominates a 5-cycle with x adjacent to three of its vertices. It was only needed in the case covered by Lemma D.)
+
 * the δ_1 term p^{2w(A)} of a defect is charged to A itself.
 
-Each kept defect receives at most M_0 charges, since degrees and cluster sizes are bounded. Each charge is ≤ C p^{w(A*)+1}. Hence
+Each kept defect receives at most M_0 charges. *Correction (2026-12-03):* the earlier justification, "within distance r_0 in G", fails for irregular G, because a ball in G can pass through a hub of unbounded degree. Every charged object, together with the defect receiving it, is connected inside G_far = G[V_far]. That graph has maximum degree 3, and the objects have bounded size, so the count is bounded when distances are measured in G_far. Each charge is ≤ C p^{w(A*)+1}. Hence
 
     −κ_1 + κ_2 − κ_3 + K(δ_{1,K} + Δ_{4,K}) ≤ −Y_far − Σ_{A* kept defect} p^{w(A*)} (1 − M_0 C p) + C n p⁶ ≤ −Y_far + C n p⁶
 
@@ -264,7 +284,8 @@ coefficient is +40 in a graph with weight-2 and weight-3 defects. This is exactl
 such that the strong conjecture holds for all n ≥ n_0(d).**
 
 Caveats:
-* The proof is new and has been checked only by its author. It needs an independent check, especially the charging bookkeeping in
-  Lemma P.
+* The proofs were refereed independently on 2026-12-03 (`reports/review_theorem_S.md`, `reports/review_theorem_S3.md`). The
+  charging bookkeeping in Lemma P was redone in full by the referee, with Lemmas Y and D added. A human expert check is still
+  advisable before publication.
 * n_0(d) is not explicit. The data (n ≤ 12) are consistent with it, but do not test it.
 * The regime where d and n−d both grow is not covered.

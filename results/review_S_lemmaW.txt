@@ -1,0 +1,20 @@
+d=4 kmax=4 graphs_with_Q=350 nonlocal_clusters=12435143 violations=0 3d-4=8 min_union=8
+  attained in g6 D~{ [('I', (0,)), ('J', (1, 2))]
+d=5 kmax=4 graphs_with_Q=64 nonlocal_clusters=3564620 violations=0 3d-4=11 min_union=11
+  attained in g6 E~~w [('I', (0,)), ('J', (1, 2))]
+d=6 kmax=4 graphs_with_Q=27 nonlocal_clusters=2463981 violations=0 3d-4=14 min_union=14
+  attained in g6 F~~~w [('I', (0,)), ('J', (1, 2))]
+d=4 kmax=4 graphs_with_Q=1214 nonlocal_clusters=206645 violations=0 3d-4=8 min_union=8
+  attained in g6 G?aN~{ [('I', (0,)), ('J', (4, 5))]
+d=4 kmax=4 graphs_with_Q=60 nonlocal_clusters=20721 violations=0 3d-4=8 min_union=8
+  attained in g6 FCf~w [('I', (0,)), ('J', (3, 4))]
+d=4 kmax=3 graphs_with_Q=31871 nonlocal_clusters=1064506 violations=0 3d-4=8 min_union=8
+  attained in g6 H?ACN~~ [('I', (0,)), ('J', (5, 6))]
+d=5 kmax=3 graphs_with_Q=207 nonlocal_clusters=27224 violations=0 3d-4=11 min_union=11
+  attained in g6 GCf^~{ [('I', (0,)), ('J', (3, 4))]
+d=4 kmax=4 graphs_with_Q=105 nonlocal_clusters=2555727 violations=0 3d-4=8 min_union=8
+  attained in rr D~{ [('I', (0,)), ('J', (1, 2))]
+d=5 kmax=4 graphs_with_Q=54 nonlocal_clusters=4568934 violations=0 3d-4=11 min_union=11
+  attained in rr E~~w [('I', (0,)), ('J', (1, 2))]
+
+[killed]

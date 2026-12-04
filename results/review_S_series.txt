@@ -1,0 +1,92 @@
+== 4-regular n=10
+d=4 graphs=59 predicted residual order >= 8; violations=0
+   lowest order 8, coefficient -5: 2 graphs
+   lowest order 8, coefficient 1: 3 graphs
+   lowest order 8, coefficient 10: 8 graphs
+   lowest order 8, coefficient 13: 13 graphs
+   lowest order 8, coefficient 16: 5 graphs
+   lowest order 8, coefficient 19: 8 graphs
+   lowest order 8, coefficient 22: 2 graphs
+   lowest order 8, coefficient 25: 2 graphs
+   lowest order 8, coefficient 28: 1 graphs
+   lowest order 8, coefficient 31: 1 graphs
+   lowest order 8, coefficient 37: 1 graphs
+   lowest order 8, coefficient 4: 2 graphs
+   lowest order 8, coefficient 49: 1 graphs
+   lowest order 8, coefficient 7: 10 graphs
+== irregular n=7 m=14 (avg deg 4)
+d=4 graphs=60 predicted residual order >= 8; violations=0
+   lowest order 8, coefficient -1: 14 graphs
+   lowest order 8, coefficient -1/2: 9 graphs
+   lowest order 8, coefficient -2: 6 graphs
+   lowest order 8, coefficient -3/2: 12 graphs
+   lowest order 8, coefficient -5/2: 1 graphs
+   lowest order 8, coefficient 1: 2 graphs
+   lowest order 8, coefficient 1/2: 1 graphs
+   lowest order 8, coefficient 13/2: 1 graphs
+   lowest order 8, coefficient 29/2: 1 graphs
+   lowest order 8, coefficient 3/2: 7 graphs
+   lowest order 8, coefficient 35/2: 1 graphs
+   lowest order 8, coefficient 4: 2 graphs
+   lowest order 8, coefficient 7/2: 3 graphs
+== irregular n=8 m=16 (avg deg 4)
+d=4 graphs=1214 predicted residual order >= 8; violations=0
+   lowest order 8, coefficient -1: 350 graphs
+   lowest order 8, coefficient -1/2: 186 graphs
+   lowest order 8, coefficient -2: 155 graphs
+   lowest order 8, coefficient -3: 6 graphs
+   lowest order 8, coefficient -3/2: 261 graphs
+   lowest order 8, coefficient -4: 1 graphs
+   lowest order 8, coefficient -5/2: 25 graphs
+   lowest order 8, coefficient 1: 72 graphs
+   lowest order 8, coefficient 1/2: 29 graphs
+   lowest order 8, coefficient 12: 1 graphs
+   lowest order 8, coefficient 13: 2 graphs
+   lowest order 8, coefficient 13/2: 3 graphs
+   lowest order 8, coefficient 14: 1 graphs
+   lowest order 8, coefficient 17: 1 graphs
+   lowest order 8, coefficient 20: 1 graphs
+   lowest order 8, coefficient 25/2: 1 graphs
+   lowest order 8, coefficient 26: 1 graphs
+   lowest order 8, coefficient 3: 17 graphs
+   lowest order 8, coefficient 3/2: 47 graphs
+   lowest order 8, coefficient 4: 17 graphs
+   lowest order 8, coefficient 6: 10 graphs
+   lowest order 8, coefficient 7/2: 20 graphs
+   lowest order 8, coefficient 8: 1 graphs
+   lowest order 8, coefficient 9: 1 graphs
+   lowest order 9, coefficient 18: 4 graphs
+   lowest order 9, coefficient 20: 1 graphs
+== irregular n=9 m=18 (avg deg 4), first 1500
+d=4 graphs=1500 predicted residual order >= 8; violations=0
+   lowest order 8, coefficient -1: 571 graphs
+   lowest order 8, coefficient -1/2: 505 graphs
+   lowest order 8, coefficient -2: 83 graphs
+   lowest order 8, coefficient -3: 2 graphs
+   lowest order 8, coefficient -3/2: 285 graphs
+   lowest order 8, coefficient -5/2: 14 graphs
+   lowest order 8, coefficient 1: 10 graphs
+   lowest order 8, coefficient 13/2: 1 graphs
+   lowest order 8, coefficient 3/2: 23 graphs
+   lowest order 8, coefficient 4: 4 graphs
+   lowest order 8, coefficient 7/2: 2 graphs
+>E writeline : error on writing
+>E gtools
+: Invalid argument
+== 5-regular n=6,8
+d=5 graphs=4 predicted residual order >= 10; violations=0
+   lowest order 10, coefficient -3: 1 graphs
+   lowest order 10, coefficient -4: 3 graphs
+== irregular n=8 m=20 (avg deg 5)
+d=5 graphs=207 predicted residual order >= 10; violations=0
+   lowest order 10, coefficient -1: 53 graphs
+   lowest order 10, coefficient -1/2: 27 graphs
+   lowest order 10, coefficient -2: 47 graphs
+   lowest order 10, coefficient -3: 10 graphs
+   lowest order 10, coefficient -3/2: 49 graphs
+   lowest order 10, coefficient -4: 3 graphs
+   lowest order 10, coefficient -5/2: 18 graphs
+== 6-regular n=7,8
+d=6 graphs=2 predicted residual order >= 12; violations=0
+   lowest order 12, coefficient -4: 1 graphs
+   lowest order 12, coefficient -7/2: 1 graphs

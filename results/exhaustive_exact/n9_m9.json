@@ -1,0 +1,212 @@
+{
+ "n": 9,
+ "d": 2,
+ "m": 9,
+ "L": "2520",
+ "count": 240,
+ "n_regular": 1,
+ "n_irregular": 239,
+ "float_disagreements": 0,
+ "wall_seconds": 0.2,
+ "n_regular_geng_degree_filter": 1,
+ "n_regular_consistent": true,
+ "count_geng_direct": 240,
+ "count_consistent": true,
+ "regular": {
+  "A_exact": "1/5",
+  "A_float": 0.2,
+  "J": "504",
+  "n_maximizers": 1,
+  "maximizers": [
+   "H?bB@_W"
+  ],
+  "maximizer_N": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   9,
+   1
+  ],
+  "runner_up_A_exact": null,
+  "n_runner_up": 0,
+  "runner_up_examples": [],
+  "margin_best_minus_runner_up": null,
+  "independently_rechecked_with_arpy": 1
+ },
+ "irregular": {
+  "A_exact": "17/90",
+  "A_float": 0.18888888888888888,
+  "J": "476",
+  "n_maximizers": 1,
+  "maximizers": [
+   "H?BDA_w"
+  ],
+  "maximizer_N": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   8,
+   1
+  ],
+  "runner_up_A_exact": "8/45",
+  "n_runner_up": 5,
+  "runner_up_examples": [
+   "H?AEB?{",
+   "H?AEB_k",
+   "H?ABE_k",
+   "H?BDA_Y",
+   "H?`D@`W"
+  ],
+  "margin_best_minus_runner_up": "1/90",
+  "independently_rechecked_with_arpy": 6
+ },
+ "gap_irr_minus_reg_exact": "-1/90",
+ "gap_irr_minus_reg_float": -0.011111111111111112,
+ "gap_relative": -0.05555555555555555,
+ "strong_conjecture_holds": true,
+ "maximizers_unique": true,
+ "comparison_with_float_run": {
+  "regular_value_same": true,
+  "regular_maximizer_same": true,
+  "irregular_value_same": true,
+  "irregular_maximizer_same": true,
+  "count_same": true
+ },
+ "best_by_signature": [
+  [
+   "2^9",
+   0.2,
+   "H?bB@_W"
+  ],
+  [
+   "1^1 2^7 3^1",
+   0.18888888888888888,
+   "H?BDA_w"
+  ],
+  [
+   "1^2 2^5 3^2",
+   0.17777777777777778,
+   "H?AEB_k"
+  ],
+  [
+   "1^2 2^6 4^1",
+   0.17777777777777778,
+   "H?AEB?{"
+  ],
+  [
+   "1^3 2^3 3^3",
+   0.16666666666666666,
+   "H??FCpS"
+  ],
+  [
+   "1^3 2^4 3^1 4^1",
+   0.16666666666666666,
+   "H??ED`k"
+  ],
+  [
+   "1^3 2^5 5^1",
+   0.16666666666666666,
+   "H??ED@{"
+  ],
+  [
+   "1^4 2^2 3^2 4^1",
+   0.15555555555555556,
+   "H??ED_m"
+  ],
+  [
+   "1^4 2^3 3^1 5^1",
+   0.15555555555555556,
+   "H??CF@]"
+  ],
+  [
+   "1^4 2^3 4^2",
+   0.15555555555555556,
+   "H??CF`M"
+  ],
+  [
+   "1^4 2^4 6^1",
+   0.15555555555555556,
+   "H??CE@}"
+  ],
+  [
+   "1^4 2^1 3^4",
+   0.15555555555555556,
+   "H?ABEaI"
+  ],
+  [
+   "1^5 2^1 3^1 4^2",
+   0.14444444444444443,
+   "H??CFbK"
+  ],
+  [
+   "1^5 2^1 3^2 5^1",
+   0.14444444444444443,
+   "H??CFB["
+  ],
+  [
+   "1^5 2^2 3^1 6^1",
+   0.14444444444444443,
+   "H???FB]"
+  ],
+  [
+   "1^5 2^2 4^1 5^1",
+   0.14444444444444443,
+   "H???FbM"
+  ],
+  [
+   "1^5 2^3 7^1",
+   0.14444444444444443,
+   "H???EB}"
+  ],
+  [
+   "1^5 3^3 4^1",
+   0.14444444444444443,
+   "H?AAFBW"
+  ],
+  [
+   "1^6 2^1 3^1 7^1",
+   0.13333333333333333,
+   "H???EA~"
+  ],
+  [
+   "1^6 2^1 4^1 6^1",
+   0.13333333333333333,
+   "H???FA^"
+  ],
+  [
+   "1^6 2^1 5^2",
+   0.13333333333333333,
+   "H???FaN"
+  ],
+  [
+   "1^6 2^2 8^1",
+   0.13333333333333333,
+   "H???CB~"
+  ],
+  [
+   "1^6 3^1 4^1 5^1",
+   0.13333333333333333,
+   "H??CFA\\"
+  ],
+  [
+   "1^6 3^2 6^1",
+   0.13333333333333333,
+   "H??CEA|"
+  ],
+  [
+   "1^6 4^3",
+   0.13333333333333333,
+   "H??E@cN"
+  ]
+ ]
+}

@@ -1,0 +1,9 @@
+n=2: sum_m geng = 1, OEIS A001349 = 1, match = True, per-m atlas match (n<=7) = True
+n=3: sum_m geng = 2, OEIS A001349 = 2, match = True, per-m atlas match (n<=7) = True
+n=4: sum_m geng = 6, OEIS A001349 = 6, match = True, per-m atlas match (n<=7) = True
+n=5: sum_m geng = 21, OEIS A001349 = 21, match = True, per-m atlas match (n<=7) = True
+n=6: sum_m geng = 112, OEIS A001349 = 112, match = True, per-m atlas match (n<=7) = True
+n=7: sum_m geng = 853, OEIS A001349 = 853, match = True, per-m atlas match (n<=7) = True
+n=8: sum_m geng = 11117, OEIS A001349 = 11117, match = True, per-m atlas match (n<=7) = None
+n=9: sum_m geng = 261080, OEIS A001349 = 261080, match = True, per-m atlas match (n<=7) = None
+n=10: sum_m geng = 11716571, OEIS A001349 = 11716571, match = True, per-m atlas match (n<=7) = None

@@ -1,0 +1,97 @@
+{
+ "n": 5,
+ "d": 2,
+ "m": 5,
+ "L": "60",
+ "count": 5,
+ "n_regular": 1,
+ "n_irregular": 4,
+ "float_disagreements": 0,
+ "wall_seconds": 0.4,
+ "n_regular_geng_degree_filter": 1,
+ "n_regular_consistent": true,
+ "count_geng_direct": 5,
+ "count_consistent": true,
+ "regular": {
+  "A_exact": "1/3",
+  "A_float": 0.3333333333333333,
+  "J": "20",
+  "n_maximizers": 1,
+  "maximizers": [
+   "DUW"
+  ],
+  "maximizer_N": [
+   0,
+   0,
+   0,
+   0,
+   5,
+   1
+  ],
+  "runner_up_A_exact": null,
+  "n_runner_up": 0,
+  "runner_up_examples": [],
+  "margin_best_minus_runner_up": null,
+  "independently_rechecked_with_arpy": 1
+ },
+ "irregular": {
+  "A_exact": "3/10",
+  "A_float": 0.3,
+  "J": "18",
+  "n_maximizers": 1,
+  "maximizers": [
+   "DEw"
+  ],
+  "maximizer_N": [
+   0,
+   0,
+   0,
+   0,
+   4,
+   1
+  ],
+  "runner_up_A_exact": "4/15",
+  "n_runner_up": 3,
+  "runner_up_examples": [
+   "DC{",
+   "DEk",
+   "DQw"
+  ],
+  "margin_best_minus_runner_up": "1/30",
+  "independently_rechecked_with_arpy": 4
+ },
+ "gap_irr_minus_reg_exact": "-1/30",
+ "gap_irr_minus_reg_float": -0.03333333333333333,
+ "gap_relative": -0.1,
+ "strong_conjecture_holds": true,
+ "maximizers_unique": true,
+ "comparison_with_float_run": {
+  "regular_value_same": true,
+  "regular_maximizer_same": true,
+  "irregular_value_same": true,
+  "irregular_maximizer_same": true,
+  "count_same": true
+ },
+ "best_by_signature": [
+  [
+   "2^5",
+   0.3333333333333333,
+   "DUW"
+  ],
+  [
+   "1^1 2^3 3^1",
+   0.3,
+   "DEw"
+  ],
+  [
+   "1^2 2^1 3^2",
+   0.26666666666666666,
+   "DEk"
+  ],
+  [
+   "1^2 2^2 4^1",
+   0.26666666666666666,
+   "DC{"
+  ]
+ ]
+}

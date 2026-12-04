@@ -1,0 +1,61 @@
+(E1) ex(n;{C3,C4}) : max e such that geng -tf n e:e is nonempty
+  n= 1: ex =  0 (claimed  0) OK;  with max degree 3: 0
+  n= 2: ex =  1 (claimed  1) OK;  with max degree 3: 1
+  n= 3: ex =  2 (claimed  2) OK;  with max degree 3: 2
+  n= 4: ex =  3 (claimed  3) OK;  with max degree 3: 3
+  n= 5: ex =  5 (claimed  5) OK;  with max degree 3: 5
+  n= 6: ex =  6 (claimed  6) OK;  with max degree 3: 6
+  n= 7: ex =  8 (claimed  8) OK;  with max degree 3: 8
+  n= 8: ex = 10 (claimed 10) OK;  with max degree 3: 10
+  n= 9: ex = 12 (claimed 12) OK;  with max degree 3: 12
+  n=10: ex = 15 (claimed 15) OK;  with max degree 3: 15
+(E2) least s with a connected girth>=5, maxdeg<=3 graph of cyclomatic number beta
+  beta=1: least s = 5  (#graphs at that s: 1)
+  beta=2: least s = 7  (#graphs at that s: 1)
+  beta=3: least s = 8  (#graphs at that s: 1)
+  beta=4: least s = 9  (#graphs at that s: 1)
+  beta=5: least s = 10  (#graphs at that s: 1)
+(E3) lower bound LB(s,beta) = max(|dW| + [beta>=1], ceil(7s/3 - e)) over occurring (s, beta), girth>=5, maxdeg 3, connected
+  s= 1 beta=0 e= 0 #graphs=     1 |dW|= 3 LB=3
+  s= 2 beta=0 e= 1 #graphs=     1 |dW|= 4 LB=4
+  s= 3 beta=0 e= 2 #graphs=     1 |dW|= 5 LB=5
+  s= 4 beta=0 e= 3 #graphs=     2 |dW|= 6 LB=7
+  s= 5 beta=0 e= 4 #graphs=     2 |dW|= 7 LB=8
+  s= 5 beta=1 e= 5 #graphs=     1 |dW|= 5 LB=7
+  s= 6 beta=0 e= 5 #graphs=     4 |dW|= 8 LB=9
+  s= 6 beta=1 e= 6 #graphs=     2 |dW|= 6 LB=8
+  s= 7 beta=0 e= 6 #graphs=     6 |dW|= 9 LB=11
+  s= 7 beta=1 e= 7 #graphs=     5 |dW|= 7 LB=10
+  s= 7 beta=2 e= 8 #graphs=     1 |dW|= 5 LB=9
+  s= 8 beta=0 e= 7 #graphs=    11 |dW|=10 LB=12
+  s= 8 beta=1 e= 8 #graphs=    12 |dW|= 8 LB=11
+  s= 8 beta=2 e= 9 #graphs=     5 |dW|= 6 LB=10
+  s= 8 beta=3 e=10 #graphs=     1 |dW|= 4 LB=9
+  s= 9 beta=0 e= 8 #graphs=    18 |dW|=11 LB=13
+  s= 9 beta=1 e= 9 #graphs=    28 |dW|= 9 LB=12
+  s= 9 beta=2 e=10 #graphs=    17 |dW|= 7 LB=11
+  s= 9 beta=3 e=11 #graphs=     5 |dW|= 5 LB=10
+  s= 9 beta=4 e=12 #graphs=     1 |dW|= 3 LB=9
+  s=10 beta=0 e= 9 #graphs=    37 |dW|=12 LB=15
+  s=10 beta=1 e=10 #graphs=    68 |dW|=10 LB=14
+  s=10 beta=2 e=11 #graphs=    59 |dW|= 8 LB=13
+  s=10 beta=3 e=12 #graphs=    28 |dW|= 6 LB=12
+  s=10 beta=4 e=13 #graphs=     7 |dW|= 4 LB=11
+  s=10 beta=5 e=14 #graphs=     1 |dW|= 2 LB=10
+  s=10 beta=6 e=15 #graphs=     1 |dW|= 0 LB=9
+  s=11 beta=0 e=10 #graphs=    66 |dW|=13 LB=16
+  s=11 beta=1 e=11 #graphs=   159 |dW|=11 LB=15
+  s=11 beta=2 e=12 #graphs=   182 |dW|= 9 LB=14
+  s=11 beta=3 e=13 #graphs=   117 |dW|= 7 LB=13
+  s=11 beta=4 e=14 #graphs=    41 |dW|= 5 LB=12
+  s=11 beta=5 e=15 #graphs=     8 |dW|= 3 LB=11
+  s=11 beta=6 e=16 #graphs=     1 |dW|= 1 LB=10
+  s=12 beta=0 e=11 #graphs=   135 |dW|=14 LB=17
+  s=12 beta=1 e=12 #graphs=   389 |dW|=12 LB=16
+  s=12 beta=2 e=13 #graphs=   559 |dW|=10 LB=15
+  s=12 beta=3 e=14 #graphs=   480 |dW|= 8 LB=14
+  s=12 beta=4 e=15 #graphs=   243 |dW|= 6 LB=13
+  s=12 beta=5 e=16 #graphs=    68 |dW|= 4 LB=12
+  s=12 beta=6 e=17 #graphs=    11 |dW|= 2 LB=11
+  s=12 beta=7 e=18 #graphs=     2 |dW|= 0 LB=10
+(E3) cases with s >= 4 and LB < 6: 0

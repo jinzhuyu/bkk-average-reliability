@@ -50,7 +50,7 @@ automatically connected. The joining events for different K use disjoint edge se
 conditionally independent. P(K joined to a only) = (1−p^{s_K})p^{t_K} and P(K joined to b only)
 = p^{s_K}(1−p^{t_K}). Their sum is π_K. ∎
 
-## Theorem 5 (one-endpoint relocation identity) [proved]
+## Theorem 5 (one-endpoint relocation identity) [proved; VERIFIED 2026-12-03 by independent referee, `reports/review_dense.md` §1; elementary — derived by the standard Kelmans identification argument, no explicit prior statement found]
 Let h, ℓ, x be distinct, hx ∈ E, ℓx ∉ E, G' = G − hx + ℓx. With s_K = |N_G(ℓ)∩K|, t_K = |N_G(h)∩K|
 (computed in G) and K_x the component of H_0 = random subgraph of G − h − ℓ containing x:
 
@@ -63,9 +63,27 @@ changes, with (s,t) ↦ (s+1, t−1). So π − π' = p^s + p^t − p^{s+1} − 
 Consequences.
 * **Pointwise criterion.** If every connected K ⊆ V∖{h,ℓ} (connected in G − h − ℓ) with x ∈ K satisfies
   |N(h)∩K| ≥ |N(ℓ)∩K| + 1, then R_{G'} ≥ R_G on [0,1].
-* **Small-p behaviour.** If G − h − ℓ is connected, then R_{G'} − R_G = p^{deg ℓ}(1 + O(p)) > 0 for small
-  p > 0: the low-degree vertex becomes harder to isolate. If {h,ℓ} separates G, all leading terms can cancel.
-  Example: `GCQrUo`, where ΔR ≡ 0 (a Whitney twist; see below).
+* **Small-p behaviour — CORRECTED (2026-12-03, review item 1).** The earlier text claimed: "if G − h − ℓ is connected, then
+  R_{G'} − R_G = p^{deg ℓ}(1 + O(p)) > 0 for small p". **This is false.** Counterexample (n = 8, m = 12, h = 0, ℓ = 1, x = 2),
+  E(G) = {02, 05, 06, 07, 13, 14, 23, 34, 24, 45, 56, 67}. G is bridgeless, G − h − ℓ is connected, and G' = G − 02 + 12 has the bridge 45.
+  Exactly, R_{G'} − R_G = −p(1−p)⁷(4p²+3p+1)(6p²+3p+1) < 0 on (0,1), with A(G) = 764/2145 and A(G') = 1939/6435
+  (`experiments/check_relocation_smallp.py`, two independent evaluators). The flaw: G − h − ℓ being connected does not make H_0
+  connected with probability 1 − o(p^{deg ℓ}). The bridge 45 of G − h − ℓ fails with probability p, and then the component
+  {5,6,7} touches only h (π ≈ 1) while K_x = {2,3,4} has s(K_x) = 2 ≥ t(K_x) − 1 = 0. That contributes −p.
+  The false statement was not used anywhere else in the project (checked by search; the dense-regime proofs use the identity directly).
+
+  **Proposition 5a [proved].** Let s_0 = deg ℓ − [hℓ∈E] and t_0 = deg h − [hℓ∈E]. Suppose deg h ≥ deg ℓ + 2, and G − h − ℓ is
+  connected with edge connectivity λ' ≥ s_0 + 1 (λ' = ∞ if it has one vertex). Then R_{G'}(p) − R_G(p) = p^{deg ℓ}(1 + O(p)) as p → 0.
+  In particular R_{G'} > R_G on some interval (0, p_0).
+  *Proof.* Write Φ = ∏_{K≠K_x} π_K · (p^{s(K_x)} − p^{t(K_x)−1}). Each π_K is a probability, so π_K ∈ [0,1], and
+  |p^s − p^{t−1}| ≤ 1. Hence |Φ| ≤ 1. On the event that H_0 is connected, K_x = V ∖ {h,ℓ} and Φ = p^{s_0} − p^{t_0−1}.
+  H_0 is disconnected only if all edges of some cut of G − h − ℓ fail, so P(H_0 disconnected) ≤ 2^{n} p^{λ'}. By Theorem 5,
+  ΔR = (1−p)p^{[hℓ∈E]}[p^{s_0} − p^{t_0−1} + O(p^{λ'})]. Here t_0 − 1 ≥ s_0 + 1 and λ' ≥ s_0 + 1, so ΔR = p^{[hℓ∈E]+s_0}(1 + O(p)),
+  and [hℓ∈E] + s_0 = deg ℓ. ∎
+  The hypothesis λ' ≥ s_0 + 1 cannot be dropped: in the counterexample λ' = 1 ≤ s_0 = 2. Exhaustive check over all connected graphs
+  with n ≤ 7: all 3,568 relocations satisfying the hypotheses have leading term exactly +p^{deg ℓ}. 90 relocations violate the
+  hypothesis and have a leading term that is negative or of lower order than p^{deg ℓ}.
+* If {h,ℓ} separates G, all leading terms can also cancel. Example: `GCQrUo`, where ΔR ≡ 0 (a Whitney twist; see below).
 * Negative contributions come only from configurations where K_x holds at least as many neighbours
   of ℓ as of h.
 
@@ -78,7 +96,7 @@ H_0. For a component K let α = |A∩K|, β = |B∩K|, γ = |C∩K|. Then
 π_K(Γ) = p^{α+γ} + p^{β+γ} − 2p^{α+β+2γ} and π_K(Γ') = p^{α+β+γ} + p^{γ} − 2p^{α+β+2γ}, so
 π_K(Γ') − π_K(Γ) = p^γ(1 − p^α)(1 − p^β) ≥ 0 for every K. Hence ∏π(Γ') ≥ ∏π(Γ) pointwise in H_0. ∎
 
-**Corollary 7 (nested relocation) [proved].** If deg b ≥ deg a + 2 and N(a)∖{b} ⊆ N(b), then for every
+**Corollary 7 (nested relocation) [proved; classical — this is "swing surgery", Satyanarayana–Schoppmann–Suffel 1992; Romero 2022 survey, Cor. 1. Attribution added 2026-12-03 after the novelty review].** If deg b ≥ deg a + 2 and N(a)∖{b} ⊆ N(b), then for every
 x ∈ N(b)∖N[a], G' = G − bx + ax satisfies R_{G'} ≥ R_G on [0,1], and D(G') < D(G).
 *Proof.* Apply the Kelmans transform at (a ← b) to G'. a receives all of b's private neighbours in G',
 which together with x is N_G(b)∖{a}; b keeps N_G(a)∖{b}. The result is G with the labels a, b swapped,

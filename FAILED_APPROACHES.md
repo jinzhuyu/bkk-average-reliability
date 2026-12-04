@@ -41,6 +41,9 @@ Each entry gives what was tried, why it fails, and the lesson. Counterexamples h
 
 1. **(7,4) optimum.** A search-engine summary said the complement of C7 is the UMRG. The primary source (Canale–Rela–Robledo–Romero,
    arXiv:2012.04738) and our computation both give the complement of C3 ∪ C4. *Lesson:* check primary texts.
+   **Second-order error (found in review, 2026-12-03):** the lesson was applied to the wrong version. **v1** of arXiv:2012.04738
+   *does* state the complement of C7 is the known 4-regular UMRG, citing Rela et al. 2019; only v2 and later sources list
+   C3 ∪ C4. *Lesson:* record which version of a preprint was read.
 2. **Entropy paper.** A subagent claimed it does not restate the AR conjecture. It does (Conjecture 1); verified directly.
 3. **Theorem D, first draft.** The bound p^{−1} ≤ e^{2q} gave p^{n−λ−s−1} ≤ e^{−u(1−2(λ+s+1)/n)}, which fails for s near n/2.
    Fixed by splitting at q = 1/10.
@@ -61,3 +64,51 @@ Each entry gives what was tried, why it fails, and the lesson. Counterexamples h
    charge (Lemma P).
 4. **Omitting 3-vertex-path events at d = 3.** In H they cancel against the edge-local terms (−3np⁵ + 3np⁵ = 0). Dropping them from G's
    family loses 3np⁵, which integrates to ≈ 1/n, three times the T = 1 penalty 1/(3n).
+
+## E. Errors found in the independent review (2026-12-03)
+
+Each item below was found by an independent adversarial referee agent, or by the review brief, and has been corrected. Nothing is
+deleted from the original texts. Corrections are marked "corrected 2026-12-03" in place. Reports: `reports/review_*.md`. Summary:
+`reports/INDEPENDENT_VERIFICATION.md`.
+
+1. **False small-p consequence of Theorem 5** (`theory/relocation_identity.md`). Claimed: "if G − h − ℓ is connected and
+   deg h ≥ deg ℓ + 2, then R_{G'} − R_G = p^{deg ℓ}(1 + O(p)) > 0". **DISPROVED.** For n = 8, m = 12,
+   E = {02,05,06,07,13,14,23,34,24,45,56,67}, h = 0, ℓ = 1, x = 2, we get R_{G'} − R_G = −p(1−p)⁷(4p²+3p+1)(6p²+3p+1) < 0 on (0,1).
+   Cause: G − h − ℓ is connected but has a bridge (45). Replaced by Proposition 5a, which adds the hypothesis
+   λ(G−h−ℓ) ≥ deg ℓ − [hℓ∈E] + 1, with proof and an exhaustive check for n ≤ 7. No proof used the false claim; the referee
+   confirmed this for the dense regime. *Lesson:* a statement about the leading term needs the whole expectation, including the
+   disconnected configurations of H_0, not just the connected one.
+2. **Wrong citation, Theorem S** (H-side expansion). Friedman 2008 was cited for the uniform simple d-regular model. The direct
+   reference is Bordenave 2020 (Ann. Sci. ÉNS), Thm 1. The S₃ text had the same citation and was fixed too.
+3. **Excision edge count, Theorem S.** The bound |E∖E_far| ≤ d|V∖V_far| was not justified for graphs of unbounded maximum degree.
+   Fixed via Σ_{v∉V_far} deg v = d|V∖V_far|.
+4. **Lemma W first-moment step, Lemma C's Ξ₀, log exponent (Theorem S).** These were exposition gaps and cosmetic constants:
+   (ln n)³ → (ln n)^{3−3/d}. All are fixed.
+5. **Charge counting in Lemma P (S₃).** "Bounded degree ⇒ bounded charges within distance r_0" is false in G, which may contain hubs of
+   unbounded degree. Fixed by measuring all distances in G_far = G[V_far], which has maximum degree 3.
+6. **Y_far bound (S₃).** The justification ignored the path count N, and 3n − N ≤ 60T is false: T = 1 with a tree-like N₂[D] gives
+   108. Replaced by Lemma Y (3n − N ≤ 108T). The inequality used, with C = 60, still holds for p ≤ 0.9.
+7. **False domination claim (S₃, Lemma P).** "A standard event can dominate a defect only when it has weight ≥ 4 (4-cycle with
+   three boundary edges to one vertex)" is false in general. I_x can dominate a 5-cycle with x adjacent to three of its vertices.
+   It was replaced by Lemma D, a one-step minimum-weight argument valid for |S_0| ≤ 6.
+8. **"At most 3p⁵ per triangle" should read "exactly 3p⁵ per triangle of G_far"** (S₃). Harmless.
+9. **Numerical check did not test the defined family (S₃).** `experiments/check_cubic_defects.py` reduces to a full antichain, also
+   deleting dominated *standard* events, and caps |S| at (n−1)/2. Its P values are right, but it does not test the bookkeeping of
+   𝓕*_G. `experiments/review_S3_irregular.py` does, on 80 irregular graphs.
+10. **D⁺ Case (ii) series** (`theory/dense_regime.md` §5.1). Claimed: "the ratio of consecutive terms is ≤ 2eu e^{−0.39u} → 0".
+    **False:** a_{s+1}/a_s = ((s+1)/s)·2eu·p^{0.9n−2s−3} > 1 for s ≳ 0.45n. Repaired by comparing every term with a_2:
+    a_s/a_2 = (s/2)[2eu p^{0.9n−s−4}]^{s−2}. *Lesson:* a ratio test needs a bound uniform over the whole index range; when the
+    base depends on s, compare with a fixed term.
+11. **Lemma M proof (D\*).** The unrestricted union bound over parent assignments contains 2-cycles α(K) = C, α(C) = K, for which
+    "independent events on distinct pairs" fails. Repaired by summing only over 2-cycle-free assignments, which contain the realised
+    rooted-tree assignment. The statement was true, and checked numerically on 400 random instances.
+12. **Asserted, not proved (D\*).** "The s-sum is dominated by s = 1" is now proved (b_s/b_1 envelope). The constant
+    "(1+o(1))" in D⁺ Case (i) is now explicit, and a 1/q typo in Theorem D Case (ii) is fixed.
+13. **Descriptive overstatement.** "Every regular maximizer is 3-connected" is false for d = 2 (C_n). The corrected statement is
+    κ ≥ 3 for d ≥ 3 and λ = d always. κ < d occurs at (7,4) and (10,7).
+14. **Literature framing of (7,4)** (second-order error; see §C.1). The C̄₇ claim *is* in print (Rela–Robledo–Romero 2019;
+    arXiv:2012.04738v1 §3.6). The correct graph, the complement of C₃ ∪ C₄, was already listed in later literature. Our contribution
+    is the refutation of the 2019 claim, not a new optimum.
+15. **Novelty overstatements.** Corollary 7 (nested relocation) is classical "swing surgery" (Satyanarayana–Schoppmann–Suffel
+    1992). d = 2 and d = n−2 are consequences of known UMRG results (Boesch–Li–Suffel 1991; Kelmans 1981). The Θ(1/n) heuristic
+    follows from BKK's own product approximation. The exhaustive certification for 6 ≤ n ≤ 9 overlaps Rosenstock–Canale 2022.

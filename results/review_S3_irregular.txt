@@ -1,0 +1,102 @@
+self-test of the series routine (brute force over 2^m failure sets, small cubic graphs):
+  selftest n=10 m=15 events=57: series brute == inclusion-exclusion: True
+  selftest n=12 m=18 events=92: series brute == inclusion-exclusion: True
+  selftest n=14 m=21 events=124: series brute == inclusion-exclusion: True
+  selftest n=10 m=15 events=60: series brute == inclusion-exclusion: True
+  selftest n=12 m=18 events=93: series brute == inclusion-exclusion: True
+  selftest n=14 m=21 events=104: series brute == inclusion-exclusion: True
+#  0 n= 72 |D|= 2 maxdeg=4 |V_far|= 52 events= 393 kept defects by weight={5: 98, 4: 27, 3: 12, 2: 2} deleted defects=4 residual r_1..r_5=['0', '-2', '-11', '-7', '43'] prediction=OK viol={}
+#  1 n= 90 |D|= 4 maxdeg=5 |V_far|= 58 events= 334 kept defects by weight={5: 60, 3: 10, 4: 15, 2: 3, 1: 1} deleted defects=21 residual r_1..r_5=['-1', '-7/2', '-25/3', '13/4', '164/5'] prediction=OK viol={}
+#  2 n= 50 |D|= 4 maxdeg=5 |V_far|= 19 events=  83 kept defects by weight={5: 19, 3: 3, 4: 8} deleted defects=0 residual r_1..r_5=['0', '0', '-3', '-8', '24'] prediction=OK viol={}
+#  3 n= 70 |D|= 7 maxdeg=6 |V_far|= 20 events=  64 kept defects by weight={4: 4, 5: 6, 3: 5, 2: 1} deleted defects=0 residual r_1..r_5=['0', '-1', '-5', '-1/2', '49'] prediction=OK viol={}
+#  4 n= 84 |D|= 8 maxdeg=7 |V_far|= 27 events= 125 kept defects by weight={5: 13, 4: 14, 3: 10, 2: 2} deleted defects=8 residual r_1..r_5=['0', '-2', '-9', '3', '84'] prediction=OK viol={}
+#  5 n= 60 |D|= 3 maxdeg=4 |V_far|= 32 events= 149 kept defects by weight={4: 8, 5: 13, 3: 7, 2: 2} deleted defects=0 residual r_1..r_5=['0', '-2', '-7', '5', '55'] prediction=OK viol={}
+#  6 n= 54 |D|= 3 maxdeg=5 |V_far|= 31 events= 195 kept defects by weight={5: 27, 4: 22, 3: 11, 2: 3} deleted defects=12 residual r_1..r_5=['0', '-3', '-11', '-3/2', '74'] prediction=OK viol={}
+#  7 n= 90 |D|= 4 maxdeg=7 |V_far|= 54 events= 299 kept defects by weight={5: 44, 4: 13, 3: 6, 2: 1} deleted defects=0 residual r_1..r_5=['0', '-1', '-6', '-11/2', '20'] prediction=OK viol={}
+#  8 n= 96 |D|= 6 maxdeg=6 |V_far|= 51 events= 269 kept defects by weight={5: 50, 4: 16, 3: 4} deleted defects=0 residual r_1..r_5=['0', '0', '-4', '-16', '10'] prediction=OK viol={}
+#  9 n= 84 |D|= 4 maxdeg=7 |V_far|= 46 events= 254 kept defects by weight={5: 47, 4: 20, 3: 13, 2: 3, 1: 1} deleted defects=10 residual r_1..r_5=['-1', '-7/2', '-34/3', '-7/4', '519/5'] prediction=OK viol={}
+# 10 n= 96 |D|= 6 maxdeg=7 |V_far|= 56 events= 395 kept defects by weight={3: 31, 5: 81, 4: 54, 2: 5} deleted defects=16 residual r_1..r_5=['0', '-5', '-30', '-3/2', '290'] prediction=OK viol={}
+# 11 n= 70 |D|= 6 maxdeg=6 |V_far|= 19 events=  62 kept defects by weight={5: 5, 4: 2, 3: 1} deleted defects=0 residual r_1..r_5=['0', '0', '-1', '-2', '6'] prediction=OK viol={}
+# 12 n= 52 |D|= 4 maxdeg=7 |V_far|= 22 events=  85 kept defects by weight={3: 5, 4: 6, 2: 1, 5: 1} deleted defects=4 residual r_1..r_5=['0', '-1', '-5', '-1/2', '54'] prediction=OK viol={}
+# 13 n= 78 |D|= 6 maxdeg=5 |V_far|= 28 events= 113 kept defects by weight={5: 15} deleted defects=0 residual r_1..r_5=['0', '0', '0', '0', '-15'] prediction=OK viol={}
+# 14 n=104 |D|= 3 maxdeg=6 |V_far|= 74 events= 452 kept defects by weight={4: 30, 5: 79, 3: 18, 2: 3} deleted defects=12 residual r_1..r_5=['0', '-3', '-18', '-7/2', '121'] prediction=OK viol={}
+# 15 n= 64 |D|= 8 maxdeg=7 |V_far|= 22 events= 116 kept defects by weight={4: 9, 5: 20, 3: 6, 2: 1} deleted defects=4 residual r_1..r_5=['0', '-1', '-6', '1/2', '50'] prediction=OK viol={}
+# 16 n= 70 |D|= 4 maxdeg=7 |V_far|= 43 events= 305 kept defects by weight={5: 62, 4: 39, 3: 21, 2: 3} deleted defects=10 residual r_1..r_5=['0', '-3', '-21', '-15/2', '186'] prediction=OK viol={}
+# 17 n= 88 |D|= 7 maxdeg=7 |V_far|= 34 events= 158 kept defects by weight={4: 15, 5: 29, 3: 7, 2: 1} deleted defects=4 residual r_1..r_5=['0', '-1', '-7', '-17/2', '55'] prediction=OK viol={}
+# 18 n= 52 |D|= 3 maxdeg=6 |V_far|= 30 events= 187 kept defects by weight={5: 42, 4: 17, 3: 5} deleted defects=19 residual r_1..r_5=['0', '0', '-5', '-13', '24'] prediction=OK viol={}
+# 19 n= 94 |D|= 4 maxdeg=6 |V_far|= 67 events= 419 kept defects by weight={5: 73, 4: 31, 1: 2, 2: 6, 3: 20} deleted defects=69 residual r_1..r_5=['-2', '-7', '-50/3', '21/2', '608/5'] prediction=OK viol={}
+# 20 n=102 |D|= 4 maxdeg=7 |V_far|= 65 events= 328 kept defects by weight={5: 41, 4: 20, 3: 16, 2: 4, 1: 1} deleted defects=25 residual r_1..r_5=['-1', '-9/2', '-43/3', '39/4', '684/5'] prediction=OK viol={}
+# 21 n= 90 |D|= 3 maxdeg=5 |V_far|= 64 events= 476 kept defects by weight={5: 116, 4: 49, 3: 24, 2: 4} deleted defects=12 residual r_1..r_5=['0', '-4', '-22', '-11', '161'] prediction=OK viol={}
+# 22 n= 88 |D|= 4 maxdeg=6 |V_far|= 63 events= 480 kept defects by weight={5: 138, 3: 19, 2: 2, 4: 46} deleted defects=8 residual r_1..r_5=['0', '-2', '-19', '-28', '130'] prediction=OK viol={}
+# 23 n= 62 |D|= 2 maxdeg=4 |V_far|= 48 events= 309 kept defects by weight={5: 51, 4: 31, 3: 24, 2: 6, 1: 1} deleted defects=54 residual r_1..r_5=['-1', '-13/2', '-64/3', '83/4', '954/5'] prediction=OK viol={}
+# 24 n= 54 |D|= 5 maxdeg=5 |V_far|= 20 events=  95 kept defects by weight={4: 12, 3: 9, 2: 2, 5: 2} deleted defects=8 residual r_1..r_5=['0', '-2', '-9', '1', '94'] prediction=OK viol={}
+# 25 n= 82 |D|= 2 maxdeg=4 |V_far|= 65 events= 483 kept defects by weight={5: 117, 4: 42, 3: 18, 2: 2} deleted defects=27 residual r_1..r_5=['0', '-2', '-18', '-18', '108'] prediction=OK viol={}
+# 26 n= 94 |D|= 3 maxdeg=5 |V_far|= 64 events= 341 kept defects by weight={5: 39, 3: 18, 2: 5, 4: 20, 1: 1} deleted defects=23 residual r_1..r_5=['-1', '-11/2', '-49/3', '53/4', '679/5'] prediction=OK viol={}
+# 27 n= 84 |D|= 6 maxdeg=7 |V_far|= 46 events= 236 kept defects by weight={5: 23, 4: 17, 3: 10, 2: 3, 1: 1} deleted defects=39 residual r_1..r_5=['-1', '-7/2', '-25/3', '29/4', '279/5'] prediction=OK viol={}
+# 28 n= 50 |D|= 2 maxdeg=5 |V_far|= 32 events= 181 kept defects by weight={5: 34, 4: 4} deleted defects=0 residual r_1..r_5=['0', '0', '0', '-4', '-34'] prediction=OK viol={}
+# 29 n= 62 |D|= 3 maxdeg=5 |V_far|= 40 events= 221 kept defects by weight={3: 14, 4: 13, 5: 22, 2: 5, 1: 2} deleted defects=52 residual r_1..r_5=['-2', '-6', '-32/3', '20', '543/5'] prediction=OK viol={}
+# 30 n= 92 |D|= 7 maxdeg=6 |V_far|= 45 events= 204 kept defects by weight={3: 12, 5: 7, 2: 5, 4: 9, 1: 2} deleted defects=22 residual r_1..r_5=['-2', '-6', '-26/3', '19', '438/5'] prediction=OK viol={}
+# 31 n= 62 |D|= 6 maxdeg=6 |V_far|= 27 events= 144 kept defects by weight={5: 21, 3: 9, 4: 13, 2: 2} deleted defects=4 residual r_1..r_5=['0', '-2', '-9', '2', '75'] prediction=OK viol={}
+# 32 n= 76 |D|= 2 maxdeg=5 |V_far|= 58 events= 361 kept defects by weight={5: 66, 4: 23, 3: 10, 2: 1} deleted defects=6 residual r_1..r_5=['0', '-1', '-10', '-27/2', '74'] prediction=OK viol={}
+# 33 n= 52 |D|= 2 maxdeg=5 |V_far|= 37 events= 266 kept defects by weight={3: 21, 5: 57, 4: 35, 2: 4} deleted defects=8 residual r_1..r_5=['0', '-4', '-19', '10', '174'] prediction=OK viol={}
+# 34 n= 96 |D|= 5 maxdeg=6 |V_far|= 55 events= 299 kept defects by weight={4: 15, 5: 36, 2: 4, 1: 1, 3: 13} deleted defects=16 residual r_1..r_5=['-1', '-9/2', '-31/3', '59/4', '354/5'] prediction=OK viol={}
+# 35 n= 84 |D|= 4 maxdeg=6 |V_far|= 47 events= 264 kept defects by weight={3: 9, 4: 19, 5: 44, 2: 2} deleted defects=4 residual r_1..r_5=['0', '-2', '-9', '-6', '61'] prediction=OK viol={}
+# 36 n= 80 |D|= 3 maxdeg=5 |V_far|= 53 events= 310 kept defects by weight={5: 53, 4: 14, 3: 7, 2: 1} deleted defects=4 residual r_1..r_5=['0', '-1', '-7', '-9/2', '26'] prediction=OK viol={}
+# 37 n= 86 |D|= 4 maxdeg=5 |V_far|= 57 events= 394 kept defects by weight={5: 89, 3: 26, 4: 42, 2: 5} deleted defects=12 residual r_1..r_5=['0', '-5', '-25', '9/2', '210'] prediction=OK viol={}
+# 38 n= 98 |D|= 7 maxdeg=7 |V_far|= 54 events= 301 kept defects by weight={5: 43, 4: 32, 3: 23, 2: 5, 1: 1} deleted defects=17 residual r_1..r_5=['-1', '-11/2', '-61/3', '45/4', '964/5'] prediction=OK viol={}
+# 39 n=110 |D|= 5 maxdeg=7 |V_far|= 69 events= 452 kept defects by weight={5: 76, 4: 55, 3: 31, 2: 5} deleted defects=20 residual r_1..r_5=['0', '-5', '-31', '-25/2', '291'] prediction=OK viol={}
+# 40 n=100 |D|= 5 maxdeg=6 |V_far|= 57 events= 342 kept defects by weight={5: 65, 3: 17, 4: 35, 2: 3} deleted defects=8 residual r_1..r_5=['0', '-3', '-17', '-25/2', '129'] prediction=OK viol={}
+# 41 n= 64 |D|= 3 maxdeg=6 |V_far|= 39 events= 192 kept defects by weight={5: 15, 4: 4, 3: 6, 1: 1, 2: 2} deleted defects=42 residual r_1..r_5=['-1', '-5/2', '-13/3', '43/4', '194/5'] prediction=OK viol={}
+# 42 n= 80 |D|= 4 maxdeg=6 |V_far|= 49 events= 304 kept defects by weight={5: 39, 4: 31, 3: 16, 2: 3} deleted defects=31 residual r_1..r_5=['0', '-3', '-16', '-9/2', '120'] prediction=OK viol={}
+# 43 n= 80 |D|= 2 maxdeg=4 |V_far|= 60 events= 389 kept defects by weight={5: 65, 3: 18, 4: 31, 2: 5} deleted defects=14 residual r_1..r_5=['0', '-5', '-17', '3/2', '111'] prediction=OK viol={}
+# 44 n= 76 |D|= 3 maxdeg=5 |V_far|= 49 events= 289 kept defects by weight={3: 15, 5: 41, 2: 3, 4: 23} deleted defects=12 residual r_1..r_5=['0', '-3', '-14', '15/2', '112'] prediction=OK viol={}
+# 45 n= 64 |D|= 4 maxdeg=4 |V_far|= 42 events= 234 kept defects by weight={3: 6, 5: 32, 4: 16, 2: 1} deleted defects=4 residual r_1..r_5=['0', '-1', '-6', '-17/2', '35'] prediction=OK viol={}
+# 46 n= 80 |D|= 2 maxdeg=4 |V_far|= 63 events= 424 kept defects by weight={5: 81, 4: 28, 3: 14, 2: 2} deleted defects=23 residual r_1..r_5=['0', '-2', '-14', '-5', '87'] prediction=OK viol={}
+# 47 n= 92 |D|= 3 maxdeg=5 |V_far|= 68 events= 421 kept defects by weight={5: 84, 4: 28, 2: 3, 3: 16, 1: 1} deleted defects=8 residual r_1..r_5=['-1', '-7/2', '-46/3', '-39/4', '509/5'] prediction=OK viol={}
+# 48 n= 68 |D|= 7 maxdeg=6 |V_far|= 40 events= 242 kept defects by weight={5: 41, 4: 7, 3: 4, 2: 1} deleted defects=4 residual r_1..r_5=['0', '-1', '-4', '1/2', '-7'] prediction=OK viol={}
+# 49 n= 76 |D|= 4 maxdeg=5 |V_far|= 43 events= 206 kept defects by weight={5: 23, 3: 10, 4: 15, 2: 2, 1: 1} deleted defects=9 residual r_1..r_5=['-1', '-5/2', '-28/3', '-5/4', '434/5'] prediction=OK viol={}
+# 50 n= 88 |D|= 3 maxdeg=5 |V_far|= 63 events= 393 kept defects by weight={5: 57, 4: 31, 3: 14, 2: 3} deleted defects=8 residual r_1..r_5=['0', '-3', '-14', '-13/2', '85'] prediction=OK viol={}
+# 51 n= 72 |D|= 3 maxdeg=5 |V_far|= 45 events= 276 kept defects by weight={5: 51, 4: 28, 3: 14, 1: 1, 2: 2} deleted defects=44 residual r_1..r_5=['-1', '-5/2', '-37/3', '-33/4', '724/5'] prediction=OK viol={}
+# 52 n= 72 |D|= 4 maxdeg=5 |V_far|= 55 events= 400 kept defects by weight={5: 80, 4: 49, 3: 24, 2: 4} deleted defects=18 residual r_1..r_5=['0', '-4', '-23', '-8', '192'] prediction=OK viol={}
+# 53 n= 54 |D|= 4 maxdeg=6 |V_far|= 23 events=  99 kept defects by weight={5: 11, 3: 8, 4: 8, 2: 2} deleted defects=0 residual r_1..r_5=['0', '-2', '-8', '5', '65'] prediction=OK viol={}
+# 54 n= 86 |D|= 8 maxdeg=7 |V_far|= 34 events= 166 kept defects by weight={4: 11, 3: 9, 5: 24, 2: 3, 1: 1} deleted defects=8 residual r_1..r_5=['-1', '-7/2', '-22/3', '33/4', '254/5'] prediction=OK viol={}
+# 55 n= 60 |D|= 2 maxdeg=4 |V_far|= 48 events= 351 kept defects by weight={5: 84, 4: 33, 3: 13, 2: 2} deleted defects=4 residual r_1..r_5=['0', '-2', '-12', '-10', '80'] prediction=OK viol={}
+# 56 n= 70 |D|= 2 maxdeg=5 |V_far|= 51 events= 289 kept defects by weight={4: 24, 5: 20, 2: 6, 3: 19, 1: 2} deleted defects=48 residual r_1..r_5=['-2', '-7', '-47/3', '35/2', '828/5'] prediction=OK viol={}
+# 57 n= 62 |D|= 7 maxdeg=7 |V_far|= 27 events= 125 kept defects by weight={5: 17, 4: 1, 3: 1} deleted defects=0 residual r_1..r_5=['0', '0', '-1', '-1', '-6'] prediction=OK viol={}
+# 58 n= 66 |D|= 4 maxdeg=7 |V_far|= 32 events= 158 kept defects by weight={4: 10, 5: 24, 3: 3} deleted defects=0 residual r_1..r_5=['0', '0', '-3', '-10', '13'] prediction=OK viol={}
+# 59 n=100 |D|= 5 maxdeg=7 |V_far|= 62 events= 371 kept defects by weight={4: 35, 5: 52, 3: 19, 2: 4} deleted defects=16 residual r_1..r_5=['0', '-4', '-19', '-5', '143'] prediction=OK viol={}
+# 60 n= 70 |D|= 3 maxdeg=6 |V_far|= 50 events= 321 kept defects by weight={5: 58, 3: 12, 4: 23, 2: 2} deleted defects=8 residual r_1..r_5=['0', '-2', '-12', '-7', '76'] prediction=OK viol={}
+# 61 n= 86 |D|= 6 maxdeg=7 |V_far|= 36 events= 132 kept defects by weight={2: 2, 3: 6, 1: 1, 4: 4, 5: 2} deleted defects=8 residual r_1..r_5=['-1', '-5/2', '-13/3', '19/4', '254/5'] prediction=OK viol={}
+# 62 n=106 |D|= 8 maxdeg=7 |V_far|= 49 events= 316 kept defects by weight={3: 14, 5: 67, 4: 30, 2: 2} deleted defects=4 residual r_1..r_5=['0', '-2', '-14', '-13', '95'] prediction=OK viol={}
+# 63 n= 92 |D|= 3 maxdeg=6 |V_far|= 68 events= 452 kept defects by weight={5: 88, 3: 33, 2: 7, 4: 47, 1: 1} deleted defects=45 residual r_1..r_5=['-1', '-15/2', '-91/3', '89/4', '1359/5'] prediction=OK viol={}
+# 64 n= 64 |D|= 4 maxdeg=6 |V_far|= 33 events= 177 kept defects by weight={3: 13, 5: 21, 4: 20, 2: 3} deleted defects=8 residual r_1..r_5=['0', '-3', '-13', '1/2', '116'] prediction=OK viol={}
+# 65 n=100 |D|= 7 maxdeg=6 |V_far|= 51 events= 332 kept defects by weight={5: 47, 3: 21, 4: 40, 2: 4} deleted defects=37 residual r_1..r_5=['0', '-4', '-21', '-6', '165'] prediction=OK viol={}
+# 66 n= 84 |D|= 4 maxdeg=7 |V_far|= 59 events= 371 kept defects by weight={3: 18, 5: 52, 4: 30, 2: 3} deleted defects=12 residual r_1..r_5=['0', '-3', '-18', '-5/2', '151'] prediction=OK viol={}
+# 67 n= 68 |D|= 4 maxdeg=7 |V_far|= 39 events= 233 kept defects by weight={5: 48, 3: 10, 4: 23, 2: 1} deleted defects=4 residual r_1..r_5=['0', '-1', '-10', '-31/2', '70'] prediction=OK viol={}
+# 68 n=106 |D|= 7 maxdeg=7 |V_far|= 61 events= 386 kept defects by weight={4: 35, 5: 63, 3: 21, 2: 4} deleted defects=16 residual r_1..r_5=['0', '-4', '-20', '4', '158'] prediction=OK viol={}
+# 69 n= 92 |D|= 7 maxdeg=7 |V_far|= 40 events= 183 kept defects by weight={4: 8, 5: 22, 3: 5, 2: 1} deleted defects=0 residual r_1..r_5=['0', '-1', '-5', '-9/2', '39'] prediction=OK viol={}
+# 70 n= 82 |D|= 2 maxdeg=4 |V_far|= 68 events= 495 kept defects by weight={5: 120, 4: 39, 3: 16, 2: 2} deleted defects=23 residual r_1..r_5=['0', '-2', '-16', '-18', '81'] prediction=OK viol={}
+# 71 n= 60 |D|= 3 maxdeg=5 |V_far|= 35 events= 165 kept defects by weight={3: 8, 5: 14, 4: 6, 2: 3, 1: 2} deleted defects=8 residual r_1..r_5=['-2', '-4', '-20/3', '12', '358/5'] prediction=OK viol={}
+# 72 n= 58 |D|= 3 maxdeg=5 |V_far|= 39 events= 237 kept defects by weight={5: 48, 4: 4} deleted defects=0 residual r_1..r_5=['0', '0', '0', '-4', '-48'] prediction=OK viol={}
+# 73 n= 68 |D|= 4 maxdeg=7 |V_far|= 36 events= 221 kept defects by weight={4: 24, 3: 12, 5: 46, 2: 2} deleted defects=4 residual r_1..r_5=['0', '-2', '-11', '-4', '87'] prediction=OK viol={}
+# 74 n=100 |D|= 2 maxdeg=4 |V_far|= 87 events= 600 kept defects by weight={5: 105, 3: 28, 4: 43, 2: 8, 1: 1} deleted defects=41 residual r_1..r_5=['-1', '-17/2', '-73/3', '111/4', '734/5'] prediction=OK viol={}
+# 75 n=104 |D|= 6 maxdeg=6 |V_far|= 63 events= 335 kept defects by weight={3: 11, 5: 35, 4: 24, 2: 2} deleted defects=27 residual r_1..r_5=['0', '-2', '-11', '-7', '66'] prediction=OK viol={}
+# 76 n= 64 |D|= 2 maxdeg=5 |V_far|= 44 events= 234 kept defects by weight={3: 13, 4: 16, 2: 4, 5: 11, 1: 1} deleted defects=22 residual r_1..r_5=['-1', '-9/2', '-34/3', '35/4', '459/5'] prediction=OK viol={}
+# 77 n=106 |D|= 3 maxdeg=5 |V_far|= 78 events= 484 kept defects by weight={5: 81, 3: 16, 4: 35, 2: 4} deleted defects=8 residual r_1..r_5=['0', '-4', '-15', '-2', '77'] prediction=OK viol={}
+# 78 n=102 |D|= 5 maxdeg=6 |V_far|= 68 events= 446 kept defects by weight={4: 36, 5: 87, 3: 20, 2: 4} deleted defects=8 residual r_1..r_5=['0', '-4', '-20', '-5', '146'] prediction=OK viol={}
+# 79 n=100 |D|= 3 maxdeg=6 |V_far|= 74 events= 552 kept defects by weight={5: 138, 3: 30, 4: 61, 2: 4} deleted defects=21 residual r_1..r_5=['0', '-4', '-30', '-21', '262'] prediction=OK viol={}
+==== summary
+self-test failures: 0
+{'graphs': 80, 'pred_ok': 80, 'struct_viol': 0}
+cluster / configuration categories met (|U| <= 5):
+     ... containing a standard event dominated by a kept defect: 5352
+     ... dominated by a standard event (I_x): 50
+   cluster with defect, |U|=3: 167
+   cluster with defect, |U|=4: 3670
+   cluster with defect, |U|=5: 27270
+   edge-local: 19608
+   short-cycle set deleted: 70
+   short-cycle set kept: 1051
+   standard non-edge-local, |U|=5: 1889
+max number of charges received by one kept defect: 75
+failures: 0

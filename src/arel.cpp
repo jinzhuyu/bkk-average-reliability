@@ -11,7 +11,9 @@
 //
 // Modes (graphs read as graph6 lines from stdin):
 //   eval [--method fdp|vsr|bf] [--check]   print  g6 n m mindeg maxdeg AR N_0..N_m
-//   scan [--top K] [--tag name]            exhaustive scan; best regular / irregular,
+//   xscan [--tag name]                     exhaustive scan ranked by the exact integer J = lcm(1..m+1)*AR;
+//                                          records every maximizer (ties) and the runner-up value per class
+//   scan [--top K] [--tag name]            (legacy, float-ranked) exhaustive scan; best regular / irregular,
 //                                          per-degree-signature bests, JSON summary
 // AR printed with long double; exact certification is done separately (python, Fractions).
 #include <bits/stdc++.h>
@@ -467,6 +469,72 @@ static void json_entries(FILE* f, const vector<Entry>& v) {
     fprintf(f, "]");
 }
 
+
+// ---------------------------------------------------------------- exact objective (review item 2)
+// J(G) = sum_k N_k * L_m / ((m+1) C(m,k)),  L_m = lcm_k (m+1) C(m,k) = lcm(1..m+1).  Then J(G) = L_m * A(G) exactly.
+// J <= L_m < 2^128 for m+1 <= 88; every product and sum is overflow-checked.
+static u128 g_L = 0; static vector<u128> g_w; static int g_wm = -1;
+static u128 gcd128(u128 a, u128 b) { while (b) { u128 t = a % b; a = b; b = t; } return a; }
+static void init_weights(int m) {
+    if (g_wm == m) return;
+    if (m + 1 > 88) { fprintf(stderr, "xscan: m too large for 128-bit exact objective\n"); exit(3); }
+    vector<u128> C(m + 1); C[0] = 1;
+    for (int k = 1; k <= m; k++) C[k] = C[k - 1] * (u128)(m - k + 1) / (u128)k;   // exact: C[k-1]*(m-k+1) divisible by k
+    u128 L = 1;
+    for (int k = 0; k <= m; k++) {
+        u128 a = (u128)(m + 1) * C[k];
+        u128 g = gcd128(L, a); u128 q = a / g, r;
+        if (__builtin_mul_overflow(L, q, &r)) { fprintf(stderr, "xscan: L overflow\n"); exit(3); }
+        L = r;
+    }
+    u128 L2 = 1;   // independent check: lcm(1..m+1)
+    for (int j = 1; j <= m + 1; j++) { u128 g = gcd128(L2, (u128)j); L2 = L2 / g * (u128)j; }
+    if (L != L2) { fprintf(stderr, "xscan: lcm identity check failed\n"); exit(3); }
+    g_w.assign(m + 1, 0);
+    for (int k = 0; k <= m; k++) {
+        u128 a = (u128)(m + 1) * C[k];
+        if (L % a != 0) { fprintf(stderr, "xscan: weight not integral\n"); exit(3); }
+        g_w[k] = L / a;
+    }
+    g_L = L; g_wm = m;
+}
+static u128 J_exact(const vector<i128>& N, int m) {
+    init_weights(m);
+    u128 s = 0, t;
+    for (int k = 0; k <= m; k++) {
+        if (N[k] < 0) { fprintf(stderr, "xscan: negative N\n"); exit(3); }
+        if (__builtin_mul_overflow((u128)N[k], g_w[k], &t) || __builtin_add_overflow(s, t, &s)) {
+            fprintf(stderr, "xscan: overflow in J\n"); exit(3);
+        }
+    }
+    if (s > g_L) { fprintf(stderr, "xscan: J > L (A > 1)\n"); exit(3); }
+    return s;
+}
+static string u128s(u128 x) { return i128_to_string((i128)x); }
+
+struct XClass {
+    u128 best = 0, second = 0; bool have = false, have2 = false;
+    vector<pair<string,string>> arg;        // all graphs attaining best (g6, N)
+    vector<string> arg2;                    // up to 10 graphs attaining second
+    long long nbest = 0, nsecond = 0;
+    void add(u128 J, const string& g6, const vector<i128>& N) {
+        if (!have || J > best) {
+            if (have) { second = best; have2 = true; arg2.clear(); nsecond = nbest; for (auto& a : arg) if (arg2.size() < 10) arg2.push_back(a.first); }
+            best = J; have = true; arg.clear(); nbest = 0;
+        }
+        if (J == best) { nbest++; if (arg.size() < 1000) arg.push_back({g6, Nstr(N)}); return; }
+        if (!have2 || J > second) { second = J; have2 = true; arg2.clear(); nsecond = 0; }
+        if (J == second) { nsecond++; if (arg2.size() < 10) arg2.push_back(g6); }
+    }
+    void json(FILE* f) const {
+        fprintf(f, "{\"best\": \"%s\", \"n_best\": %lld, \"argmax\": [", have ? u128s(best).c_str() : "", nbest);
+        for (size_t i = 0; i < arg.size(); i++) fprintf(f, "%s{\"g6\": \"%s\", \"N\": [%s]}", i ? ", " : "", json_escape(arg[i].first).c_str(), arg[i].second.c_str());
+        fprintf(f, "], \"second\": \"%s\", \"n_second\": %lld, \"arg_second\": [", have2 ? u128s(second).c_str() : "", nsecond);
+        for (size_t i = 0; i < arg2.size(); i++) fprintf(f, "%s\"%s\"", i ? ", " : "", json_escape(arg2[i]).c_str());
+        fprintf(f, "]}");
+    }
+};
+
 int main(int argc, char** argv) {
     string mode = argc > 1 ? argv[1] : "eval";
     string method = "auto"; bool check = false; size_t topk = 30; string tag = "";
@@ -535,6 +603,37 @@ int main(int argc, char** argv) {
         vector<Entry> bs; for (auto& kv : bestBySig) bs.push_back(kv.second);
         sort(bs.begin(), bs.end(), [](const Entry& a, const Entry& b) { return a.ar > b.ar; });
         printf("\"best_by_degree_signature\": "); json_entries(stdout, bs); printf("\n}\n");
+        return 0;
+    }
+    if (mode == "xscan") {
+        // exhaustive scan ranked by the exact integer J(G) = L_m * A(G); records ALL maximizers (ties) per class
+        XClass reg, irr; map<string, pair<u128,string>> bestBySig;
+        long long cnt = 0, nreg = 0, nirr = 0; int n0 = -1, m0 = -1; long long floatDisagree = 0;
+        auto t0 = chrono::steady_clock::now();
+        while (getline(cin, line)) {
+            if (!parse_g6(line, G)) continue;
+            if (n0 < 0) { n0 = G.n; m0 = G.m; }
+            if (G.m != m0 || G.n != n0) { fprintf(stderr, "xscan: mixed (n,m)\n"); return 3; }
+            vector<i128> N = count_N(G, method);
+            if (N[G.m] != 1) { fprintf(stderr, "xscan: N_m != 1 for %s\n", line.c_str()); return 3; }
+            u128 J = J_exact(N, G.m);
+            // consistency of the old floating-point value with the exact one (relative 1e-15)
+            long double a = ar_from_N(N, G.m), ax = (long double)J / (long double)g_L;
+            if (fabsl(a - ax) > 1e-15L * ax + 1e-300L) floatDisagree++;
+            int mind, maxd; string ds = degsig(G, mind, maxd);
+            string g6 = line; while (!g6.empty() && (g6.back() == '\r' || g6.back() == '\n')) g6.pop_back();
+            cnt++;
+            if (mind == maxd) { nreg++; reg.add(J, g6, N); } else { nirr++; irr.add(J, g6, N); }
+            auto it = bestBySig.find(ds);
+            if (it == bestBySig.end() || J > it->second.first) bestBySig[ds] = {J, g6};
+        }
+        double secs = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
+        printf("{\"tag\": \"%s\", \"n\": %d, \"m\": %d, \"L\": \"%s\", \"count\": %lld, \"n_regular\": %lld, \"n_irregular\": %lld, \"seconds\": %.3f, \"float_disagreements\": %lld,\n",
+               tag.c_str(), n0, m0, g_L ? u128s(g_L).c_str() : "", cnt, nreg, nirr, secs, floatDisagree);
+        printf("\"regular\": "); reg.json(stdout); printf(",\n\"irregular\": "); irr.json(stdout); printf(",\n\"by_signature\": {");
+        bool first = true;
+        for (auto& kv : bestBySig) { printf("%s\"%s\": [\"%s\", \"%s\"]", first ? "" : ", ", kv.first.c_str(), u128s(kv.second.first).c_str(), json_escape(kv.second.second).c_str()); first = false; }
+        printf("}}\n");
         return 0;
     }
     if (mode == "reloc") {

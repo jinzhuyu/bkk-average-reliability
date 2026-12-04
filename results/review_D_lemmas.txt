@@ -1,0 +1,7 @@
+Lemma F: 842 (graph,q,k) cases, max P(no isolated)/bound = 0.0473  (must be <= 1)
+Lemma Q (E_O = "O internally connected"): 520 cases, max LHS/RHS = 1.000000000000  (must be <= 1; = 1 is attained e.g. for |O| = 1)
+Lemma T on K_s (s<=40, exact rationals): max ratio = 0.0995741  (must be <= 1)
+T-variant on K_s (exact): max ratio by kappa = {1: '0.0676676', 4: '0.0134759', 44: '2.08276e-15'}
+Lemma T on random graphs (brute force, s<=7): max ratio = 7.323e-02
+Lemma M: 5200 (instance,p) cases, max LHS/RHS = 0.100000 at ([1], [(1, True)], 1, 0.1)  (must be <= 1)
+Lemma M free-cluster factor: max N_C/(D_C (1+2max(1,qe))) = 0.4760; max N_C/(D_C (2+qe)) = 0.6664  (both must be <= 1)
