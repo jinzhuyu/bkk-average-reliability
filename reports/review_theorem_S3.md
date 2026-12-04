@@ -288,3 +288,21 @@ Hence A(H) − A(G) ≥ 1/(12e²n) − o(1/n) ≥ 1/(120e²n). ∎
   theorem, and the Bollobás–Wormald girth distribution for random cubic graphs.
 * The local certificate covers W3(b) completely, via the step argument. Lemma P's charging is a proof, not a computation. The
   irregular-graph run is corroboration only.
+
+## Addendum (author, 2026-12-04, final consolidation): two corrections to the proofs above
+
+The referee's text above is kept unchanged. Its consolidated replacement is `theory/fixed_degree_proof.md` §3–4.
+
+1. **P6 counted the triangle term twice.**
+   * P2 gives the exact part −Y_far + 3t₃p⁵, and C4 charges the same +3t₃p⁵ to triangle defects.
+   * The first line of P6 writes "+3t p⁵" explicitly *and* includes the C4 charges in Σ_{charges}, which counts it twice.
+   * The conclusion is unaffected: double counting a non-negative term only weakens an upper bound, and the final constant absorbs
+     it.
+   * Correct bookkeeping: log P ≤ −Y_far − Σ_A p^{w(A)} + Σ_{C1–C4} + Cnp⁶, where Σ_{C4} = 3t₃p⁵ (Lemma 4.4, P6, of the
+     consolidated proof).
+2. **W3(b) does not need the exact list at |U| = 5, nor any computation.** Step 4's s ≤ 6 can be derived first. Then Step 3's
+   cases reduce to β ≤ 1, because a theta subgraph of girth ≥ 5 has ≥ 7 vertices, and two cyclic blocks sharing a vertex would
+   need degree 4. So ex(s; {C₃, C₄}) is not needed. In C3, charge to the vertex set S₀ of a *shortest* cycle of G[W]. It is
+   chordless, so |∂S₀| = |S₀| ≤ 4. Lemma D applies, since |S₀| ≤ 4. P5 then uses |W| ≤ 6 in place of |W| ≤ 5.
+
+   The enumeration (`results/review_S3_*`, `experiments/check_cubic_defects.py`) remains as supplementary verification.

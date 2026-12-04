@@ -58,7 +58,8 @@ R ≤ (1 − p^d)^{n/(d(d+1))} ≤ exp(−np^d/(d(d+1))) ≤ n^{−3}. ∎
 
 **Lemma W (weights of non-local clusters).** Let F be a graph and Q a set of vertices all of degree d ≥ 4 in F. Consider the events
 I_v (v ∈ Q) and J_{uv} (u, v ∈ Q, uv ∈ E(F)). Call a set 𝒱 of these events *edge-local* if 𝒱 ⊆ {I_u, I_v, J_{uv}} for a single edge uv.
-If 𝒱 is connected in the dependency graph and not edge-local, then |∪_{A∈𝒱} E_A| ≥ 3d − 4.
+If 𝒱 consists of **at least two distinct events**, is connected in the dependency graph and is not edge-local, then
+|∪_{A∈𝒱} E_A| ≥ 3d − 4. *(Restriction made explicit 2026-12-04. Singletons are κ₁-terms and are treated exactly in Lemma C.)*
 *Proof.* Since 𝒱 is connected in the dependency graph, it can be built from one event by repeatedly adding an event dependent on one already present. The support union starts with ≤ 2 vertices and, as 𝒱 is not edge-local, ends with ≥ 3 (shown below), so the following moment exists. Consider the first moment at which the union of supports ({v} for I_v,
 {u,v} for J_{uv}) has ≥ 3 vertices. Before that, the support is ⊆ {u,v} with uv ∈ E, so the union of edge sets contains ∂{u,v}
 or δ(u) ∪ δ(v), or the support is a single vertex u and the union is δ(u). The added event A gives:
@@ -214,6 +215,13 @@ Suppose now that G[W] has no cycle of length ≤ 4.
 * β ≥ 4: s ≥ 9, because ex(8; {C₃, C₄}) = 10. Since e ≤ 3s/2, |U| ≥ 5s/6 > 6.
 
 So |U| ≤ 5 forces a cycle of length ≤ 4 in G[W]. ∎
+
+*Simplification (2026-12-04; `theory/fixed_degree_proof.md`, Lemma 3.2).* The bound |U| ≥ 7s/3 − e ≥ 5s/6 already gives s ≤ 6
+when |U| ≤ 5. For s ≤ 6, girth ≥ 5 and maximum degree 3 force β ≤ 1: a theta subgraph needs ≥ 7 vertices, and two cyclic blocks
+would be disjoint, needing ≥ 10. So the cases β ≥ 2, and with them the values ex(s; {C₃, C₄}), are not needed. Lemma P charges a
+weight-5 standard cluster to a **shortest** cycle S₀ of G[W]. It is chordless, so |∂S₀| = |S₀| ∈ {3, 4}. The exact list of
+weight-5 clusters (K3, K4 − e, K_{2,3} + e) and its computer enumeration are therefore supplementary checks only, not logical
+dependencies.
 
 Checked by brute force (`experiments/check_cubic_defects.py`): no violation of (b) among the 470,076 clusters of standard events with
 union ≤ 5, over every cubic graph with n = 10, 12, 14 and 16.

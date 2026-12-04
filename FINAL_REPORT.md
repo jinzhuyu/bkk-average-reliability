@@ -35,7 +35,7 @@ multigraph version is tested separately (`PROOF_STATUS.md` §1).
 | Strict degree balancing; every pair; averaging; every x for max→min; coefficientwise dominance in general | REFUTED (explicit counterexamples) |
 | Fixed d ≥ 4: sharp constant n·Δ(n,d) → −1/d; best irregular graph has signature (d−1)¹dⁿ⁻²(d+1)¹ for large n (Theorem K) | **CORRECTED AND VERIFIED** (2026-12-04) |
 | d = 3: n·Δ(n,3) → −1/3; best irregular graph has degree sequence (2, 3ⁿ⁻², 4) for large even n (Theorem K₃) | **VERIFIED** (2026-12-04) |
-| ⇒ Theorem F: for every fixed d ≥ 3, regular maximizers, gap (1+o(1))/(dn), and exactly one vertex each of degree d∓1 in the best irregular graph | from the rows above (`theory/fixed_degree_theorem.md`) |
+| ⇒ Theorem F: for every fixed d ≥ 3, regular maximizers, gap (1+o(1))/(dn), and exactly one vertex each of degree d∓1 in the best irregular graph | **VERIFIED** (single consolidated proof `theory/fixed_degree_proof.md`, refereed 2026-12-04; final report `reports/proof_consolidation.md`) |
 | Unified prediction Δ ≈ −∫q²p^{d−1}e^{−Y} for all 3 ≤ d ≤ n−2, incl. d ≈ α ln n | **OPEN** (conjectures U, U-mid; strong numerical support) |
 | d → ∞ and n−d → ∞ together; finite n between the computed range and n_0 | **OPEN** |
 

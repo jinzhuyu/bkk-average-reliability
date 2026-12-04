@@ -50,7 +50,7 @@ reading is simple graphs.** The multigraph reading is tracked separately (§2, l
 | Small-p consequence of Theorem 5: "if G − h − ℓ is connected then R_{G'} − R_G = p^{deg ℓ}(1+O(p))" | **DISPROVED** (n = 8 counterexample, leading term −p). Replaced by Proposition 5a (needs λ(G−h−ℓ) ≥ s_0+1), which is VERIFIED. No proof used the false claim. | `theory/relocation_identity.md`; `experiments/check_relocation_smallp.py` |
 | Fixed d ≥ 4: sharp constant n·Δ(n,d) → −1/d, and every best irregular graph has degree sequence (d−1)¹dⁿ⁻²(d+1)¹ for n ≥ n₂(d) (Theorem K, Cor. K1, K2) | **CORRECTED AND VERIFIED** (2026-12-04; exposition fixes E1–E7) | `theory/sharp_constant.md`; `reports/review_theorem_K.md` |
 | d = 3: sharp constant n·Δ(n,3) → −1/3, and every best irregular graph has degree sequence (2, 3ⁿ⁻², 4) for large even n (Theorem K₃, Cor. K₃1, K₃2; former conjecture C3) | **VERIFIED** (2026-12-04; referee found no fatal or substantive issue, eight minor exposition items applied; one arithmetic slip in the referee's own remark on T₀ corrected by erratum) | `theory/cubic_sharp.md`; `reports/review_theorem_K3.md` |
-| **Every fixed d ≥ 3: regular maximizers, gap (1+o(1))/(dn), best irregular graph has exactly one vertex of degree d−1 and one of degree d+1 (Theorem F)** | Assembly of Theorems S, S₃, K, K₃ (status of its parts) | `theory/fixed_degree_theorem.md` |
+| **Every fixed d ≥ 3: regular maximizers, gap (1+o(1))/(dn), best irregular graph has exactly one vertex of degree d−1 and one of degree d+1, high-girth expanders within O(n^{−1−1/d}(ln n)^{2+1/d}) (Theorem F)** | **VERIFIED** (2026-12-04; single consolidated proof, refereed: VERIFIED WITH CORRECTIONS, 9 minor items applied). W3 no longer depends on any computation. **Scope frozen.** | `theory/fixed_degree_proof.md`; `reports/review_fixed_degree_proof.md`; `reports/proof_consolidation.md` |
 | d and n−d both growing | OPEN. Neither Theorem S nor Theorem D\* applies. Conjectures U and U-mid and the obstruction are in `theory/middle_regime.md` | — |
 | Fixed d ≥ 3 with n_0(d) > n > 12, and c ≥ 2 with n_1(c) > n > 12 | OPEN (all thresholds are astronomical) | — |
 | Multigraph version (loopless) | SUPPORTED for 16 pairs, including d ≥ n | `results/multigraph/` |
@@ -81,7 +81,7 @@ reading is simple graphs.** The multigraph reading is tracked separately (§2, l
    "Every x" fails (H1'mmall refuted at d = 3, 4), although some good x always exists in the data.
    Theorem S instead uses a *global* comparison with a high-girth expander. The irregularity penalty is first order, at least
    p^{d−1} per deficient vertex, which integrates to ≍ 1/(dn). Non-local cluster terms integrate to o(1/n) exactly when d ≥ 4.
-   For **d = 3** the weight-5 terms (3-vertex paths, triangles, and the edge-local pairs and triple) are Θ(1/n). Theorem S₃ handles them:
+   For **d = 3** the weight-5 terms (3-vertex paths, triangles, and the edge-local pairs and triple) are Θ(1/n). Theorems S₃ and K₃ handle them:
    every small cut with |∂S| ≤ 5 goes into G's family, and each local defect is shown to be a net penalty (Lemma P).
    Theorems S and S₃ are asymptotic: n_0(d) is not explicit. The remaining open regime is d → ∞ with n − d → ∞.
 2. **Intermediate n in the dense regime.** Theorem D\* is asymptotic. Exhaustive computation closes c = 2 only up to n = 12,

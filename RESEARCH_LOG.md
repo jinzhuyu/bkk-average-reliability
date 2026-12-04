@@ -341,3 +341,28 @@ S, S₃ and the dense regime; a novelty audit; and statuses VERIFIED / CORRECTED
   X1–X8.
 * **Paper outline**: `reports/paper_outline.md` (no manuscript).
 * Full BKK conjecture: still OPEN (middle regime; finite n below the thresholds).
+
+### 2026-12-04 — Final proof consolidation (scope frozen)
+* **W3 simplified (verified).** Once |U| ≤ 5, the bound |U| ≥ 7s/3 − e ≥ 5s/6 gives s ≤ 6. Then girth ≥ 5 with maximum degree 3
+  forces β ≤ 1: a theta needs ≥ 7 vertices, and two cyclic blocks would be disjoint. So |U| ≥ 6 unless there is a cycle of length
+  ≤ 4. Lemma P's weight-5 charge goes to a *shortest* cycle, which is chordless, so |∂S₀| = |S₀| ≤ 4.
+  * No longer dependencies: the exact list {K₃, K₄ − e, K_{2,3} + e}, the local enumeration, and the ex(s; {C₃, C₄}) values.
+  * The computations remain as supplementary checks.
+* **Corrections.**
+  * Lemma P, P6: 3t₃p⁵ was counted both explicitly and as C4 charges. It is now counted once. The conclusion is unaffected,
+    because double counting only weakened an upper bound.
+  * Lemma W is restricted to clusters of ≥ 2 distinct events.
+  * Theorem F(4) is now stated precisely: O(n^{−1−1/d}(ln n)^{2+1/d}), i.e. O(n^{−4/3}(ln n)^{7/3}) for d = 3.
+  * The tail lemma is described correctly: it uses an independent set, not a union bound.
+  * References that said "d ≥ 4 only" are updated.
+* **Consolidated proof** `theory/fixed_degree_proof.md`, in 8 sections: tail and cut events; Lemma E; W, W3 and Proposition 3.3;
+  cubic charging (0, D, W3a, P, Y); near-optimality; penalty; construction; conclusions.
+  * One error function, ε = np^{2d}, for every d ≥ 3.
+  * One expansion proposition replaces Lemmas C and C₃.
+  * Uniform g_d and T₀(d).
+  * Theorems S and S₃ are superseded and not reproved.
+* **Referee** (`reports/review_fixed_degree_proof.md`): VERIFIED WITH CORRECTIONS. There was no fatal or substantive issue, and the
+  9 minor items R1–R9 were applied. Among them, the threshold remark was corrected to n ≈ 10^103 for d = 3.
+* **Final report:** `reports/proof_consolidation.md`, covering the corrections, statements, dependency map, remaining concerns,
+  external citations and the recommended manuscript structure. It recommends a fixed-degree paper first, with the dense regime
+  separate. No manuscript has been drafted.

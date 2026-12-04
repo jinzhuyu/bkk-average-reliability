@@ -1,0 +1,21 @@
+Lemma 2.1 d=3 identity True; min psi on (0,1/3] = 1.234e-14 (>=0: True); max psi/(4p^{2d-2}) = 0.2498 max psi/p^4 on (0,1/3] = 0.999333
+Lemma 2.1 d=4 identity True; min psi on (0,1/3] = 1.371e-21 (>=0: True); max psi/(4p^{2d-2}) = 0.2498
+Lemma 2.1 d=5 identity True; min psi on (0,1/3] = 1.523e-28 (>=0: True); max psi/(4p^{2d-2}) = 0.2498
+Lemma 2.1 d=6 identity True; min psi on (0,1/3] = 1.692e-35 (>=0: True); max psi/(4p^{2d-2}) = 0.2498
+Lemma 2.1 d=7 identity True; min psi on (0,1/3] = 1.880e-42 (>=0: True); max psi/(4p^{2d-2}) = 0.2498
+Lemma 2.1 d=8 identity True; min psi on (0,1/3] = 2.089e-49 (>=0: True); max psi/(4p^{2d-2}) = 0.2498
+(I5) max violations (should be <= 0): ['0.000e+00', '0.000e+00', '5.551e-17']
+(I5) proof claim e^y <= 1+1.2y: holds on [0,1/3]: True; first failure y = 0.35433333333333333 (proof applies it to y = eps'+E <= 2/3)
+(I5) e^{2/3} = 1.9477 vs 1+1.2*(2/3) = 1.8000; (e^{2/3}-1)/(2/3) = 1.4216
+d=3 alpha=0.080786 g_d=720 alpha*g/2=29.083 (>= 29: True) alpha*(g-1)/2=29.043 (>= 29: True) T0=421
+d=4 alpha=0.262949 g_d=292 alpha*g/2=38.391 (>= 38: True) alpha*(g-1)/2=38.259 (>= 38: True) T0=842
+d=5 alpha=0.495000 g_d=192 alpha*g/2=47.520 (>= 47: True) alpha*(g-1)/2=47.273 (>= 47: True) T0=1403
+d=6 alpha=0.758932 g_d=150 alpha*g/2=56.920 (>= 56: True) alpha*(g-1)/2=56.540 (>= 56: True) T0=2105
+d=7 alpha=1.045510 g_d=127 alpha*g/2=66.390 (>= 65: True) alpha*(g-1)/2=65.867 (>= 65: True) T0=2946
+d=8 alpha=1.349249 g_d=112 alpha*g/2=75.558 (>= 74: True) alpha*(g-1)/2=74.883 (>= 74: True) T0=3928
+T0(3): 36e^2/(1-1/e) = 420.8153 -> ceil 421
+Lambda_d inequality holds for d=3..50: True
+threshold e(d+1) p^{a/2} <= 1/2 (Prop 7.1)     p_+ <= 10^-33.11  =>  n >= 10^103.3
+threshold e d p^{a/2} <= 1/2 (Thm 5.2 L)       p_+ <= 10^-30.02  =>  n >= 10^93.9
+threshold 4e p^{a/2} <= 1 (cubic_sharp)        p_+ <= 10^-25.66  =>  n >= 10^80.8
+Lemma 4.5: 400 perturbed cubic graphs, max ratio of (|V-Vfar|/20T, |E-Efar|/60T, (3n-N)/108T) = 1.000 (<= 1 required)

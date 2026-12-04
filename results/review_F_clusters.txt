@@ -1,0 +1,4 @@
+review_F_clusters: TRIALS=3000 SEED=7
+d=3  graphs=3000  connected sets (|U|<=5, size>=2)=76695  non-edge-local with |U|<=5=2503  violations=0 []
+d=4  graphs=1500  connected sets (|U|<=3d-5, size>=2)=50200  violations=0 []
+d=5  graphs=1500  connected sets (|U|<=3d-5, size>=2)=68848  violations=0 []

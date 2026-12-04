@@ -178,6 +178,13 @@ was completed:
   was an arithmetic slip, corrected by an erratum appended to the report.
 * **Theorem F** (`theory/fixed_degree_theorem.md`): the unified statement for every fixed d ≥ 3, with all external results listed.
 * The intermediate regime stays exploratory (`theory/middle_regime.md`).
+* **Final consolidation (2026-12-04).** There is now one proof of Theorem F for every fixed d ≥ 3: `theory/fixed_degree_proof.md`.
+  * Lemma W3 was simplified: no exact classification and no computational dependency remain.
+  * The P6 triangle double count was removed.
+  * Lemma W was restricted to clusters of ≥ 2 distinct events.
+  * The error is now the uniform O(n^{−1−1/d}(ln n)^{2+1/d}).
+  * Referee (`reports/review_fixed_degree_proof.md`): VERIFIED WITH CORRECTIONS (9 minor items, all applied).
+  * Summary: `reports/proof_consolidation.md`.
 
 Not started, by instruction, until verification was complete. Verification is now complete in the sense of §1. Candidates, in
 order:

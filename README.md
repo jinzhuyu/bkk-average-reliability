@@ -22,7 +22,7 @@ A(G) = ∫₀¹ R_G(p) dp is the average all-terminal reliability.
     Theorem 5). See `reports/INDEPENDENT_VERIFICATION.md`. The referees are AI, not human experts, and all thresholds are
     astronomical or non-explicit.
   * See `PROOF_STATUS.md`, `theory/dense_regime.md` and `theory/sparse_regime.md`.
-* **Sharp constant (2026-12-04):** for fixed d ≥ 4, n·Δ(n,d) → −1/d, and for large n the best irregular graph has exactly one
+* **Sharp constant (2026-12-04):** for every fixed d ≥ 3, n·Δ(n,d) → −1/d, and for large n the best irregular graph has exactly one
   vertex of degree d−1 and one of degree d+1 (Theorem K, refereed: CORRECTED AND VERIFIED). For d = 3 the same holds (Theorem K₃, refereed: VERIFIED); unified statement Theorem F in
   `theory/fixed_degree_theorem.md`. Growing d remains conjectural.
 * **Open:** the regime where d and n−d both grow, and every finite n between the computed range and the (non-explicit) n_0.
@@ -48,6 +48,8 @@ A(G) = ∫₀¹ R_G(p) dp is the average all-terminal reliability.
 | `theory/dense_regime.md` | Theorems D, D⁺, D\* (dense regime) with Lemmas F, Q, T, M |
 | `theory/sharp_constant.md` | Theorem K (fixed d ≥ 4): n·Δ → −1/d; best irregular graph has signature (d−1)¹dⁿ⁻²(d+1)¹ for large n |
 | `theory/cubic_sharp.md` | Theorem K₃ (d = 3): n·Δ → −1/3; best irregular graph has degree sequence (2, 3ⁿ⁻², 4); Lemma C₃ |
+| `theory/fixed_degree_proof.md` | **Consolidated, refereed proof of Theorem F for every fixed d ≥ 3 (reference proof)** |
+| `reports/proof_consolidation.md` | final consolidation report: corrections, statements, dependency map, citations, manuscript structure |
 | `theory/fixed_degree_theorem.md` | Theorem F: unified fixed-d ≥ 3 statement, proof structure, complete list of external results |
 | `reports/paper_outline.md` | theorem-oriented paper outline (no manuscript) |
 | `theory/middle_regime.md` | exploratory: unified isolation prediction, d ≈ α ln n, why the proofs stop |

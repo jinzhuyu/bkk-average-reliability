@@ -1,5 +1,8 @@
 # Paper outline (theorem-oriented; not a manuscript)
 
+*Superseded 2026-12-04 by `reports/proof_consolidation.md` §8. The recommended first paper covers the fixed-degree theory only
+(Theorem F, with the proof in `theory/fixed_degree_proof.md`). The dense-regime results (§5 below) form a separate contribution.*
+
 Written 2026-12-04. No manuscript text is to be drafted until the proofs have had a final review (project constraint). This is a
 plan of contents only. Every theorem cited carries the status recorded in `PROOF_STATUS.md`. "Verified" there means checked by an
 independent AI referee, not by human experts.
