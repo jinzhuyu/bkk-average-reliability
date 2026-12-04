@@ -1,0 +1,26 @@
+{
+ "graphs": 112618,
+ "irregular": 112599,
+ "moves": 19799020,
+ "no_feasible": 0,
+ "M_pos": 112594,
+ "M_zero": 5,
+ "M_neg": 0,
+ "float_uncertain_moves": 0,
+ "shared_pos": 112594,
+ "shared_zero": 5,
+ "shared_neg": 0,
+ "shared_none": 0,
+ "n": 10,
+ "d": 3,
+ "m": 15,
+ "geng_extra": "",
+ "wall_seconds": 2110.0,
+ "bad": [
+  "ZERO I?`bCqW\\? I?`bcqWX?",
+  "ZERO I?`Dd`K\\? I?pDd`KL?",
+  "ZERO ICOce_kX_ ICWce_kP_",
+  "ZERO I?`DT`SZ? IA`DT`SJ?",
+  "ZERO I?`DTPS\\? IA`DTPSL?"
+ ]
+}

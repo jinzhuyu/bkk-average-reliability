@@ -1,0 +1,2 @@
+6-regular            runs=100  mean N=493.2  sd=84.7  se=8.5  A≈E[N]/(m+1)=0.3286  first disconnection isolates a vertex: 99/100
+(4,12)-semiregular   runs=100  mean N=304.6  sd=90.2  se=9.0  A≈E[N]/(m+1)=0.2029  first disconnection isolates a vertex: 100/100

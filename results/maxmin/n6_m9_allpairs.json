@@ -1,0 +1,140 @@
+{
+ "irregular": 18,
+ "moves": 221,
+ "disconnected_moves": 0,
+ "neg": 0,
+ "zero": 17,
+ "pos": 204,
+ "coefwise_nonneg": 221,
+ "graphs_all_x_good": 18,
+ "graphs_some_x_good": 18,
+ "graphs_all_x_strict": 14,
+ "fail_all": [],
+ "fail_some": [],
+ "zero_examples": [
+  [
+   "ECvw",
+   5,
+   0,
+   1,
+   "Ecuw"
+  ],
+  [
+   "ECvw",
+   5,
+   0,
+   2,
+   "ESvW"
+  ],
+  [
+   "ECvw",
+   5,
+   1,
+   2,
+   "EKvW"
+  ],
+  [
+   "ECvw",
+   5,
+   3,
+   1,
+   "EEuw"
+  ],
+  [
+   "ECvw",
+   5,
+   3,
+   2,
+   "EDvW"
+  ],
+  [
+   "EErw",
+   5,
+   0,
+   1,
+   "Eeqw"
+  ],
+  [
+   "EErw",
+   5,
+   0,
+   2,
+   "EUrW"
+  ],
+  [
+   "EErw",
+   5,
+   1,
+   0,
+   "Eepw"
+  ],
+  [
+   "EErw",
+   5,
+   1,
+   2,
+   "EMrW"
+  ],
+  [
+   "EErw",
+   5,
+   3,
+   2,
+   "EFrW"
+  ],
+  [
+   "EErw",
+   5,
+   3,
+   4,
+   "EEvo"
+  ],
+  [
+   "EErw",
+   5,
+   4,
+   2,
+   "EEzW"
+  ],
+  [
+   "EErw",
+   5,
+   4,
+   3,
+   "EEvg"
+  ],
+  [
+   "EEjw",
+   5,
+   0,
+   1,
+   "Eeiw"
+  ],
+  [
+   "EEjw",
+   5,
+   0,
+   2,
+   "EUjW"
+  ],
+  [
+   "EEuw",
+   5,
+   1,
+   0,
+   "Eesw"
+  ],
+  [
+   "EEuw",
+   5,
+   1,
+   2,
+   "EMuW"
+  ]
+ ],
+ "n": 6,
+ "d": 3,
+ "m": 9,
+ "allpairs": true,
+ "wall_seconds": 0.4
+}

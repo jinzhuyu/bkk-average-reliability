@@ -1,0 +1,2 @@
+n=16: 4060 cubic graphs; standard clusters (>=2 events, union<=5) checked: 415945
+(C2) violations: 0;  non-edge-local standard clusters with union<=4: 0

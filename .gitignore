@@ -1,0 +1,8 @@
+# compiled tools and third-party sources (see README, Dependencies)
+bin/
+third_party/
+*.exe
+*.o
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

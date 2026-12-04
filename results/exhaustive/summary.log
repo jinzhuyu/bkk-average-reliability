@@ -1,0 +1,9 @@
+10 3 15 count 112618 reg 19 bestR 0.3751248751 bestI 0.3632950383 gap -1.183e-02 regular strictly best #regmax 1 #irrmax 1 t 2.55
+10 4 20 count 1032754 reg 59 bestR 0.4852648212 bestI 0.4784887584 gap -6.776e-03 regular strictly best #regmax 1 #irrmax 1 t 112.38
+10 5 25 count 1057896 reg 60 bestR 0.5625361051 bestI 0.5580759134 gap -4.460e-03 regular strictly best #regmax 1 #irrmax 1 t 468.38
+10 6 30 count 136370 reg 21 bestR 0.6179563340 bestI 0.6154958818 gap -2.460e-03 regular strictly best #regmax 1 #irrmax 1 t 237.93
+11 8 44 count 10249 reg 6 bestR 0.6887319174 bestI 0.6875532065 gap -1.179e-03 regular strictly best #regmax 1 #irrmax 1 t 361.24
+12 10 60 count 68 reg 1 bestR 0.7356119796 bestI 0.7349646281 gap -6.474e-04 regular strictly best #regmax 1 #irrmax 1 t 114.96
+12 9 54 count 39242 reg 9 bestR 0.7111246111 bestI 0.7102596001 gap -8.650e-04 regular strictly best #regmax 1 #irrmax 1 t 13634.78
+12 3 18 count 14484609 reg 85 bestR 0.3509257684 bestI 0.3412110121 gap -9.715e-03 regular strictly best #regmax 1 #irrmax 1 t 752.24
+BATCH1 DONE

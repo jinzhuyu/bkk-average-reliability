@@ -1,0 +1,169 @@
+{
+ "n": 5,
+ "d": 2,
+ "m": 5,
+ "geng_extra": "",
+ "count": 5,
+ "n_regular": 1,
+ "n_irregular": 4,
+ "wall_seconds": 0.53,
+ "parts": 1,
+ "cpu_seconds_sum": 0.0,
+ "best_regular_exact": "1/3",
+ "best_regular_float": 0.3333333333333333,
+ "regular_maximizers": [
+  "DUW"
+ ],
+ "best_irregular_exact": "3/10",
+ "best_irregular_float": 0.3,
+ "irregular_maximizers": [
+  "DEw"
+ ],
+ "gap_irr_minus_reg_exact": "-1/30",
+ "gap_irr_minus_reg_float": -0.03333333333333333,
+ "n_regular_above_best_irregular_in_toplist": 1,
+ "verdict": "regular strictly best",
+ "top_regular": [
+  {
+   "g6": "DUW",
+   "degs": "2^5",
+   "ar_float": 0.3333333333333333,
+   "ar_exact": "1/3",
+   "N": [
+    0,
+    0,
+    0,
+    0,
+    5,
+    1
+   ]
+  }
+ ],
+ "top_irregular": [
+  {
+   "g6": "DEw",
+   "degs": "1^1 2^3 3^1",
+   "ar_float": 0.3,
+   "ar_exact": "3/10",
+   "N": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    1
+   ]
+  },
+  {
+   "g6": "DC{",
+   "degs": "1^2 2^2 4^1",
+   "ar_float": 0.26666666666666666,
+   "ar_exact": "4/15",
+   "N": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    1
+   ]
+  },
+  {
+   "g6": "DEk",
+   "degs": "1^2 2^1 3^2",
+   "ar_float": 0.26666666666666666,
+   "ar_exact": "4/15",
+   "N": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    1
+   ]
+  },
+  {
+   "g6": "DQw",
+   "degs": "1^1 2^3 3^1",
+   "ar_float": 0.26666666666666666,
+   "ar_exact": "4/15",
+   "N": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    1
+   ]
+  }
+ ],
+ "best_irregular_by_mindeg": [
+  {
+   "ar": 0.3,
+   "g6": "DEw",
+   "degs": "1^1 2^3 3^1",
+   "N": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    1
+   ]
+  }
+ ],
+ "best_by_degree_signature": [
+  {
+   "ar": 0.3333333333333333,
+   "g6": "DUW",
+   "degs": "2^5",
+   "N": [
+    0,
+    0,
+    0,
+    0,
+    5,
+    1
+   ]
+  },
+  {
+   "ar": 0.3,
+   "g6": "DEw",
+   "degs": "1^1 2^3 3^1",
+   "N": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    1
+   ]
+  },
+  {
+   "ar": 0.26666666666666666,
+   "g6": "DEk",
+   "degs": "1^2 2^1 3^2",
+   "N": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    1
+   ]
+  },
+  {
+   "ar": 0.26666666666666666,
+   "g6": "DC{",
+   "degs": "1^2 2^2 4^1",
+   "N": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    1
+   ]
+  }
+ ]
+}

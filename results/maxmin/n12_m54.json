@@ -1,0 +1,20 @@
+{
+ "irregular": 39233,
+ "moves": 671086,
+ "disconnected_moves": 0,
+ "neg": 0,
+ "zero": 0,
+ "pos": 671086,
+ "coefwise_nonneg": 671086,
+ "graphs_all_x_good": 39233,
+ "graphs_some_x_good": 39233,
+ "graphs_all_x_strict": 39233,
+ "fail_all": [],
+ "fail_some": [],
+ "zero_examples": [],
+ "n": 12,
+ "d": 9,
+ "m": 54,
+ "allpairs": false,
+ "wall_seconds": 1833.6
+}

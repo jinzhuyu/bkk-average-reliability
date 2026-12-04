@@ -1,0 +1,42 @@
+{
+ "n": 2,
+ "d": 1,
+ "m": 1,
+ "geng_extra": "",
+ "count": 1,
+ "n_regular": 1,
+ "n_irregular": 0,
+ "wall_seconds": 0.89,
+ "parts": 1,
+ "cpu_seconds_sum": 0.0,
+ "best_regular_exact": "1/2",
+ "best_regular_float": 0.5,
+ "regular_maximizers": [
+  "A_"
+ ],
+ "top_regular": [
+  {
+   "g6": "A_",
+   "degs": "1^2",
+   "ar_float": 0.5,
+   "ar_exact": "1/2",
+   "N": [
+    0,
+    1
+   ]
+  }
+ ],
+ "top_irregular": [],
+ "best_irregular_by_mindeg": [],
+ "best_by_degree_signature": [
+  {
+   "ar": 0.5,
+   "g6": "A_",
+   "degs": "1^2",
+   "N": [
+    0,
+    1
+   ]
+  }
+ ]
+}

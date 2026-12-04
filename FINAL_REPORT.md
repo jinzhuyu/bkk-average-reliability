@@ -1,0 +1,114 @@
+# Final report: the Brown–Kolokolnikov–Kooij average-reliability conjecture
+
+Date: 2026-12-03. This report summarizes the current state. Details, proofs and data are in the files cited. Status labels follow
+`PROOF_STATUS.md`. **PROVED\*** means a complete written proof that is new and has been checked only by its author. It is not a
+claim of an externally verified theorem.
+
+## 1. Problem
+
+G is a connected simple graph with n vertices and m = nd/2 edges (d an integer). Edges fail independently with probability p, and
+A(G) = ∫₀¹ R_G(p) dp.
+* **Weak conjecture** (BKK 2024, Networks 84:51–63): max over 𝒢_{n,m} of A equals the max over d-regular graphs.
+* **Strong conjecture:** every maximizer is regular.
+
+Let Δ(n,d) = A*_irr − A*_reg. Scope: simple graphs. BKK's setting allows multigraphs, but their evidence is simple-graph data; the
+multigraph version is tested separately (`PROOF_STATUS.md` §1).
+
+## 2. Results at a glance
+
+| Statement | Status |
+|---|---|
+| Strong conjecture for every admissible (n,d) with n ≤ 10, and for (11,8), (12,3), (12,9), (12,10). Maximizers are unique | **CERTIFIED** (exact integer arithmetic; 4 independent evaluators, including networkx Tutte) |
+| d = 2, all n; d = n−2, all n | PROVED |
+| Exact one-endpoint relocation identity (Theorem 5) | PROVED |
+| Fixed co-degree c = n−1−d, n ≥ n_1(c), all graphs (Theorem D\*). On the class δ ≥ 0.9n: Theorem D⁺ | D\* **PROVED\***, D⁺ PROVED |
+| Fixed d ≥ 4, n ≥ n_0(d): Δ(n,d) ≤ −1/(40e²dn) (Theorem S) | **PROVED\*** |
+| d = 3, even n ≥ n_0: Δ(n,3) ≤ −1/(120e²n) (Theorem S₃) | **PROVED\*** |
+| ⇒ For every fixed d, and for every fixed n−1−d, the strong conjecture holds for all large n | **PROVED\*** (from the rows above) |
+| Multigraph version, 16 small pairs including d ≥ n | SUPPORTED |
+| Some degree-balancing relocation never decreases A | SUPPORTED (n ≤ 9; n = 10 for d ∈ {2,3,7,8}) |
+| c = 2: every max→min relocation is coefficientwise dominant (H7) | SUPPORTED (n ≤ 12) |
+| Strict degree balancing; every pair; averaging; every x for max→min; coefficientwise dominance in general | REFUTED (explicit counterexamples) |
+| d → ∞ and n−d → ∞ together; finite n between the computed range and n_0 | **OPEN** |
+
+## 3. New mathematics
+
+**Relocation identity** (`theory/relocation_identity.md`, Theorem 5). Moving one endpoint of an edge hx to ℓx changes R by
+q p^r E[∏_K π_K · p^{c_x}(p^{b_x} − p^{a_x})], an exact formula over the components K of the rest. Consequences:
+* nested relocations strictly improve A;
+* Kelmans' theorem gives d = n−2;
+* Whitney twists show that a *strict* local balancing theorem is false.
+
+**Dense regime** (`theory/dense_regime.md`). For d = n−1−c the gain from relocation comes from isolating the minimum-degree vertex in
+the window q ≈ ln n/n. Competing configurations need further separations, which cost (nqp^n)². Proof ingredients:
+* Lemma F: fragmentation;
+* Lemma Q: separated sets;
+* Lemma T: cluster sums via Cayley's formula.
+
+Together they give Theorem D (bounded complement degree) and D⁺ (δ ≥ 0.9n). Theorem D\* covers all graphs: it chooses x of high
+degree, and Lemma M controls the gluing of low-degree clusters.
+
+**Sparse regime** (`theory/sparse_regime.md`). At fixed d the irregularity penalty is *first order*: a deficient vertex is isolated
+with probability p^{d−1} instead of p^d.
+
+The proof is a global comparison of G with a high-girth expander H, not a relocation argument.
+* **Upper bound for G.**
+  * Excise the neighbourhood of the irregular vertices, at cost O(T p^d).
+  * Keep an independent set of deficient vertices, which gives the penalty.
+  * Expand the rest with the Mousset–Noever–Panagiotou–Samotij cluster expansion (Ann. Probab. 2020, Thm 11) to third order.
+* **Lower bound for H.** The same expansion, plus a union bound that uses girth and expansion.
+* **d ≥ 4.** All non-local clusters weigh ≥ 3d−4 (Lemma W) and integrate to o(1/n).
+* **d = 3.** Weight-5 terms are of the same order as the penalty, so every small cut with |∂S| ≤ 5 goes into the family. Lemma P shows
+  that every local defect (triangle, 4-cycle, …) is a *net penalty*, by charging each positive correction to a nearby defect of
+  smaller weight. Lemma W3 supplies the combinatorics: a cubic cluster of weight ≤ 5 forces a cycle of length ≤ 4.
+* **Why the data look as they do.** The isolation model reproduces every exact gap with d ≥ 3 within a factor 1.03–1.38, and
+  n·Δ ≈ −0.12 for d = 3.
+
+## 4. Computation (`VERIFIED_RESULTS.md`)
+
+**Δ(n,d) table.** Exhaustive over all connected graphs for 26 pairs, up to 14.5 million graphs for (12,3). BKK's (12,3) values are
+reproduced exactly (A = 1856657/5290740). The best irregular graph always has degree signature (d−1)¹ d^{n−2} (d+1)¹. Certificates
+for all 61 maximizers were rechecked independently (`graphs/certificates.md`).
+
+**Literature correction.** The (7,4) optimum is the complement of C₃ ∪ C₄, not the complement of C₇.
+
+**Relocations.** Max→min with every x has been checked at 15 pairs (over 30 million moves):
+* No negative move for c ≤ 3, including (12,9): 671,086 moves.
+* Negative moves at every pair with c ≥ 4: (8,3), (9,4), (10,5) (only 58 of 13.6 million), (10,4) and (10,3). Even there, every irregular
+  graph has a good x.
+
+**Validation of the sparse-regime lemmas.**
+* Lemma C: exact power series for 4- and 5-regular graphs. Both predicted error terms occur and nothing else.
+* Lemma W3: brute force over all cubic graphs with n = 10, 12, 14, 16 (470,076 clusters), no violation.
+* Lemma P's sign: exact series for every cubic graph with n = 10, 12, 14 (613 graphs).
+
+**Entropy paper (motivation only).** The ordering in its edge-deletion experiment is reproduced: 493 ± 8.5 deletions for 6-regular
+graphs vs 305 ± 9 for (4,12)-semiregular. Its numbers (460, 325) differ by about 3 standard errors. Ours match the isolation
+prediction (494, 309).
+
+## 5. What did not work (`FAILED_APPROACHES.md`)
+
+* Local degree balancing as a proof strategy: refuted in its strong forms.
+* Janson and Stein–Chen bounds: too coarse at second order.
+* Lemma W at d = 3.
+* Excising short cycles at d = 3.
+* Inferring local properties from global gaps.
+
+## 6. Open problems and what to check first
+
+1. **Independent verification** of Theorems D\*, S and S₃, in this order of priority:
+   * Lemma P's charging bookkeeping (S₃);
+   * Lemma M (D\*);
+   * the MNPS hypotheses in Lemma C (ρ₄ ≤ 1/2, a constant K uniform in the graph).
+2. **The middle regime**, d → ∞ with n−d → ∞, e.g. d = n/2. Neither the isolation-window argument (dense) nor the fixed-d cluster
+   expansion applies uniformly. A natural target is d = Θ(log n), where both mechanisms meet.
+3. **Explicit n_0.** Effective constants that would close a range such as d = 3, n ≥ 14, by combining with computation. Currently the
+   constants are far too large.
+4. **Matching lower bound** Δ(n,d) ≥ −C_d/n (H8), and the constant: the data suggest n·Δ → −κ_d with κ_3 ≈ 0.12.
+5. **A local (relocation) proof at fixed d** (H6). The data say a good x always exists, but every-x fails.
+
+Lean formalization and a manuscript remain on hold, by instruction, until a result has been checked externally.
+
+## 7. Reproducing
+
+See `README.md` § Reproducing. Every number in this report comes from a script in `experiments/` and a file in `results/`.

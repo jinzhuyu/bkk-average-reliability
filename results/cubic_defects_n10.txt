@@ -1,0 +1,6 @@
+n=10: 19 cubic graphs; standard clusters (>=2 events, union<=5) checked: 1271
+(C2) violations: 0;  non-edge-local standard clusters with union<=4: 0
+(S) family |S|<=4: graphs whose lowest residual coefficient (order<=5) is positive: 0
+lowest-order distribution: Counter({(3, True): 8, (4, True): 5, (2, True): 5, (6, False): 1})
+girth>=5 graphs: 1; order-5 coefficient == -(#weight-5 defects) and nothing below: 1
+lowest order == min defect weight and coefficient == -(#min-weight defects): 18; no defect and nothing below order 6: 1; total 19

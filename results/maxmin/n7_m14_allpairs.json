@@ -1,0 +1,176 @@
+{
+ "irregular": 62,
+ "moves": 1195,
+ "disconnected_moves": 0,
+ "neg": 0,
+ "zero": 15,
+ "pos": 1180,
+ "coefwise_nonneg": 1193,
+ "graphs_all_x_good": 62,
+ "graphs_some_x_good": 62,
+ "graphs_all_x_strict": 59,
+ "fail_all": [],
+ "fail_some": [],
+ "zero_examples": [
+  [
+   "FCv^w",
+   6,
+   0,
+   1,
+   "Fcv\\w"
+  ],
+  [
+   "FCv^w",
+   6,
+   0,
+   2,
+   "FSv]w"
+  ],
+  [
+   "FCv^w",
+   6,
+   1,
+   2,
+   "FKv]w"
+  ],
+  [
+   "FCv^w",
+   6,
+   3,
+   1,
+   "FEv\\w"
+  ],
+  [
+   "FCv^w",
+   6,
+   3,
+   2,
+   "FDv]w"
+  ],
+  [
+   "FEr^w",
+   6,
+   0,
+   1,
+   "Fer\\w"
+  ],
+  [
+   "FEr^w",
+   6,
+   0,
+   2,
+   "FUr]w"
+  ],
+  [
+   "FEr^w",
+   6,
+   1,
+   0,
+   "FerZw"
+  ],
+  [
+   "FEr^w",
+   6,
+   1,
+   2,
+   "FMr]w"
+  ],
+  [
+   "FEr^w",
+   6,
+   3,
+   2,
+   "FFr]w"
+  ],
+  [
+   "FEr^w",
+   6,
+   3,
+   4,
+   "FEv^g"
+  ],
+  [
+   "FEr^w",
+   6,
+   4,
+   2,
+   "FEz]w"
+  ],
+  [
+   "FEr^w",
+   6,
+   4,
+   3,
+   "FEv^W"
+  ],
+  [
+   "FEv\\w",
+   6,
+   1,
+   0,
+   "FevXw"
+  ],
+  [
+   "FEv\\w",
+   6,
+   1,
+   2,
+   "FMv[w"
+  ]
+ ],
+ "coef_fail": [
+  [
+   "FC~uw",
+   4,
+   1,
+   2,
+   "FKvuw",
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -5,
+    34,
+    47,
+    27,
+    8,
+    1,
+    0,
+    0,
+    0
+   ]
+  ],
+  [
+   "FC~uw",
+   5,
+   1,
+   2,
+   "FK~Uw",
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -5,
+    34,
+    47,
+    27,
+    8,
+    1,
+    0,
+    0,
+    0
+   ]
+  ]
+ ],
+ "n": 7,
+ "d": 4,
+ "m": 14,
+ "allpairs": true,
+ "wall_seconds": 0.9
+}

@@ -1,0 +1,22 @@
+{
+ "graphs": 1169,
+ "irregular": 1164,
+ "moves": 86864,
+ "no_feasible": 0,
+ "M_pos": 1163,
+ "M_zero": 1,
+ "M_neg": 0,
+ "float_uncertain_moves": 0,
+ "shared_pos": 1163,
+ "shared_zero": 1,
+ "shared_neg": 0,
+ "shared_none": 0,
+ "n": 8,
+ "d": 3,
+ "m": 12,
+ "geng_extra": "",
+ "wall_seconds": 7.4,
+ "bad": [
+  "ZERO GCQrUo GSQrQo"
+ ]
+}

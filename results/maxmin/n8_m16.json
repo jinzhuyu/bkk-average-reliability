@@ -1,0 +1,83 @@
+{
+ "irregular": 1284,
+ "moves": 14501,
+ "disconnected_moves": 0,
+ "neg": 0,
+ "zero": 9,
+ "pos": 14492,
+ "coefwise_nonneg": 14399,
+ "graphs_all_x_good": 1284,
+ "graphs_some_x_good": 1284,
+ "graphs_all_x_strict": 1279,
+ "fail_all": [],
+ "fail_some": [],
+ "zero_examples": [
+  [
+   "G?rM^{",
+   7,
+   2,
+   3,
+   "G@rM^["
+  ],
+  [
+   "G?rM^{",
+   7,
+   3,
+   2,
+   "G@rM]{"
+  ],
+  [
+   "G?rN]{",
+   6,
+   3,
+   2,
+   "G@rM]{"
+  ],
+  [
+   "G?rN]{",
+   7,
+   2,
+   3,
+   "G@rN]["
+  ],
+  [
+   "GCrM^[",
+   7,
+   3,
+   2,
+   "GDrM]["
+  ],
+  [
+   "GCe[~w",
+   7,
+   1,
+   2,
+   "GKe[}w"
+  ],
+  [
+   "GCe[~w",
+   7,
+   2,
+   1,
+   "GKe[|w"
+  ],
+  [
+   "GCf\\s{",
+   5,
+   2,
+   1,
+   "GKe\\s{"
+  ],
+  [
+   "GCf\\s{",
+   6,
+   1,
+   2,
+   "GKf[s{"
+  ]
+ ],
+ "n": 8,
+ "d": 4,
+ "m": 16,
+ "wall_seconds": 12.9
+}

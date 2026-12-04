@@ -1,0 +1,20 @@
+{
+ "graphs": 20,
+ "irregular": 18,
+ "moves": 395,
+ "no_feasible": 0,
+ "M_pos": 18,
+ "M_zero": 0,
+ "M_neg": 0,
+ "float_uncertain_moves": 0,
+ "shared_pos": 18,
+ "shared_zero": 0,
+ "shared_neg": 0,
+ "shared_none": 0,
+ "n": 6,
+ "d": 3,
+ "m": 9,
+ "geng_extra": "",
+ "wall_seconds": 0.4,
+ "bad": []
+}
