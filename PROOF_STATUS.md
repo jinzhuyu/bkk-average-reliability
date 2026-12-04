@@ -48,7 +48,9 @@ reading is simple graphs.** The multigraph reading is tracked separately (§2, l
 | d = 3 (BKK's cubic case), all even n ≥ n_0: strong version, with Δ(n,3) ≤ −1/(120e²n) (Theorem S₃) | **CORRECTED AND VERIFIED** (corrections: charge counting in G_far, new Lemma Y (3n − N ≤ 108T), new Lemma D replacing a false domination claim, "at most" → "exactly 3p⁵ per triangle") | `theory/sparse_regime.md` §5; full proofs of W3, P in `reports/review_theorem_S3.md` |
 | **Every fixed d ≥ 2, all n ≥ n_0(d)** | **CORRECTED AND VERIFIED** (Cor. S: d = 2 plus Thms S, S₃). n_0(d) is not explicit (≈ 10^{47} or more for d = 3) | `theory/sparse_regime.md` |
 | Small-p consequence of Theorem 5: "if G − h − ℓ is connected then R_{G'} − R_G = p^{deg ℓ}(1+O(p))" | **DISPROVED** (n = 8 counterexample, leading term −p). Replaced by Proposition 5a (needs λ(G−h−ℓ) ≥ s_0+1), which is VERIFIED. No proof used the false claim. | `theory/relocation_identity.md`; `experiments/check_relocation_smallp.py` |
-| d and n−d both growing | OPEN. Neither Theorem S nor Theorem D\* applies | — |
+| Fixed d ≥ 4: sharp constant n·Δ(n,d) → −1/d, and every best irregular graph has degree sequence (d−1)¹dⁿ⁻²(d+1)¹ for n ≥ n₂(d) (Theorem K, Cor. K1, K2) | **CORRECTED AND VERIFIED** (2026-12-04; exposition fixes E1–E7) | `theory/sharp_constant.md`; `reports/review_theorem_K.md` |
+| d = 3: sharp constant −1/3 and T = 1 structure | OPEN (conjecture C3) | `theory/sharp_constant.md` Remark 3 |
+| d and n−d both growing | OPEN. Neither Theorem S nor Theorem D\* applies. Conjectures U and U-mid and the obstruction are in `theory/middle_regime.md` | — |
 | Fixed d ≥ 3 with n_0(d) > n > 12, and c ≥ 2 with n_1(c) > n > 12 | OPEN (all thresholds are astronomical) | — |
 | Multigraph version (loopless) | SUPPORTED for 16 pairs, including d ≥ n | `results/multigraph/` |
 

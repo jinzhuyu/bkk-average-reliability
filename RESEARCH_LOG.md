@@ -296,3 +296,25 @@ S, S₃ and the dense regime; a novelty audit; and statuses VERIFIED / CORRECTED
 * **Full BKK conjecture: still OPEN.** The middle regime, the finite ranges below the thresholds, and the multigraph reading are not
   covered.
 * **Records.** Error history: `FAILED_APPROACHES.md` §E. Summary: `reports/INDEPENDENT_VERIFICATION.md`.
+
+### 2026-12-04 — Extensions 1–3: structure, sharp constant, middle regime
+* **Extension 1 (structure).** `experiments/irregular_structure.py` → `results/irregular_structure.md`. At all 26 pairs, the best
+  irregular graph is the best single endpoint relocation of the regular maximizer (H4c). Its degree-(d+1) and degree-(d−1)
+  vertices are adjacent except at (7,4) and (10,7), exactly the pairs whose regular maximizer has κ < d.
+* **Extension 2 (sharp constant).** Theorem K (`theory/sharp_constant.md`), for fixed d ≥ 4:
+  * (a) all regular graphs have A within o(1/n) of A(H);
+  * (b) each deficient vertex of degree d−1 costs (1 − o(1))/(dn), and a vertex of degree ≤ d−2 costs more;
+  * (c) the explicit move H − ux + vx loses only (1 + o(1))/(dn).
+
+  Hence n·Δ(n,d) → −1/d (K1), and for large n the best irregular graph has signature (d−1)¹dⁿ⁻²(d+1)¹ (K2).
+  * Where Theorem S lost its constant: 1/2 from absorbing the excision, e^{−2} from restricting to [0, n^{−1/d}], and an
+    independent set instead of all deficient vertices. For bounded deficit T all three are sharp; for large T the old bound
+    already gives ≥ 3/(dn).
+  * Referee (`reports/review_theorem_K.md`): CORRECTED AND VERIFIED, with exposition fixes E1–E7 applied. Exact checks of
+    (b) and (c) on small graphs found 0 violations.
+  * Numerics: exact n·(A(H) − A(G₁)) for GP(n/2,k) up to n = 44 rises 0.118 → 0.160. The leading term converges like n^{−1/d}
+    (d = 3: 0.224 at n = 44, 0.332 at n = 10⁸). So the old κ₃ ≈ 0.12 is consistent with 1/3.
+* **Extension 3 (middle regime; exploratory).** The net isolation change of one move is q²p^{d−1}. Conjecture U:
+  Δ ≈ −∫q²p^{d−1}e^{−Y}. Its ratio to the exact gaps is 1.01–1.38 on all 19 pairs with d ≥ 3. For d = α ln n it predicts
+  n·d·Δ → −(1 − e^{−1/α})² (U-mid). Obstruction: the absolute-expansion comparison of Theorem S has a relative error
+  ≍ n^{−1/d}, which is constant when d ≍ log n. A differential cluster expansion is needed (`theory/middle_regime.md`).

@@ -1,0 +1,43 @@
+### exact, all connected (7,14), d=4
+d=4: irregular graphs=62 (case1=30, case2=32); violations=0; max(P0-bound) case1=-4.999e-13, case2=-1.110e-15; min |d(u) u d(v)| over deficient pairs (case 2) = 5 (claim >= 2d-3 = 5)
+### exact, all connected (8,16), d=4
+d=4: irregular graphs=1284 (case1=825, case2=459); violations=0; max(P0-bound) case1=-4.999e-13, case2=-1.110e-15; min |d(u) u d(v)| over deficient pairs (case 2) = 5 (claim >= 2d-3 = 5)
+### exact, all connected (8,20), d=5
+d=5: irregular graphs=217 (case1=130, case2=87); violations=0; max(P0-bound) case1=-1.110e-16, case2=1.110e-16; min |d(u) u d(v)| over deficient pairs (case 2) = 7 (claim >= 2d-3 = 7)
+### exact, connected (9,18) with max degree <= 6, d=4
+d=4: irregular graphs=26672 (case1=19595, case2=7077); violations=0; max(P0-bound) case1=-4.999e-13, case2=-1.110e-15; min |d(u) u d(v)| over deficient pairs (case 2) = 5 (claim >= 2d-3 = 5)
+### random excision
+random excision checks: graphs=358, violations=0
+### analytic
+scalar inequalities: failures=0
+  d=4 j=3: quad=2.500000e-05 formula=2.500000e-05
+  d=4 j=4: quad=2.266006e-06 formula=2.266006e-06
+  d=4 j=5: quad=2.215567e-07 formula=2.215567e-07
+  d=4 j=5: quad=2.215567e-07 formula=2.215567e-07
+  d=4 j=6: quad=2.297656e-08 formula=2.297656e-08
+  d=4 j=8: quad=2.832508e-10 formula=2.832508e-10
+  d=4 j=8: quad=2.832508e-10 formula=2.832508e-10
+  d=4 j=9: quad=3.323351e-11 formula=3.323351e-11
+  d=4: int k p^(d-1) 2dn p^(2d-2) e^(-np^d) = 5.317362e-06; claimed 2k Gamma(3-2/d) n^(-2+2/d) = 5.317362e-06
+  d=4: int_0^p* p^(d-2) = 3.333333e-04 = n^(-(d-1)/d)/(d-1) = 3.333333e-04
+  d=5 j=4: quad=2.000000e-05 formula=2.000000e-05
+  d=5 j=5: quad=2.910399e-06 formula=2.910399e-06
+  d=5 j=6: quad=4.457412e-07 formula=4.457412e-07
+  d=5 j=7: quad=7.114297e-08 formula=7.114297e-08
+  d=5 j=8: quad=1.175327e-08 formula=1.175327e-08
+  d=5 j=10: quad=3.492479e-10 formula=3.492479e-10
+  d=5 j=11: quad=6.240377e-11 formula=6.240377e-11
+  d=5 j=12: quad=1.138288e-11 formula=1.138288e-11
+  d=5: int k p^(d-1) 2dn p^(2d-2) e^(-np^d) = 2.276575e-06; claimed 2k Gamma(3-2/d) n^(-2+2/d) = 2.276575e-06
+  d=5: int_0^p* p^(d-2) = 1.577393e-04 = n^(-(d-1)/d)/(d-1) = 1.577393e-04
+  d=7 j=6: quad=1.428571e-05 formula=1.428571e-05
+  d=7 j=7: quad=3.584992e-06 formula=3.584992e-06
+  d=7 j=8: quad=9.250502e-07 formula=9.250502e-07
+  d=7 j=11: quad=1.809169e-08 formula=1.809169e-08
+  d=7 j=12: quad=5.047164e-09 formula=5.047164e-09
+  d=7 j=14: quad=4.097134e-10 formula=4.097134e-10
+  d=7 j=17: quad=1.035556e-11 formula=1.035556e-11
+  d=7 j=18: quad=3.101433e-12 formula=3.101433e-12
+  d=7: int k p^(d-1) 2dn p^(2d-2) e^(-np^d) = 8.684013e-07; claimed 2k Gamma(3-2/d) n^(-2+2/d) = 8.684013e-07
+  d=7: int_0^p* p^(d-2) = 6.212656e-05 = n^(-(d-1)/d)/(d-1) = 6.212656e-05
+analytic: total failures=0

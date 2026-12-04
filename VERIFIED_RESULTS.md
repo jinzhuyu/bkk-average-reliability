@@ -162,3 +162,18 @@ See `PROOF_STATUS.md` §2 and §4. In brief:
 * fixed d ≥ 3, n ≥ n_0(d): every irregular graph is beaten by a d-regular graph of large girth and good expansion, by at least
   1/(40e²dn) (Theorem S for d ≥ 4, Theorem S₃ for d = 3; PROVED\*, `theory/sparse_regime.md`);
 * the relocation identity (Theorem 5), checked symbolically on 12 graphs.
+
+## Structure of the best irregular graph (2026-12-04, `results/irregular_structure.md`)
+
+`experiments/irregular_structure.py`. Exact; every relocation evaluated with arel fdp and spot-checked with arpy.
+* At all 26 pairs, the best irregular graph G is one endpoint relocation away from the regular maximizer H*. It is the best of all
+  non-isomorphic relocations H* − ax + bx.
+* The surplus vertex a and the deficient vertex b are adjacent in G at 24/26 pairs. The exceptions, (7,4) and (10,7), are exactly
+  the pairs whose regular maximizer has vertex connectivity κ < d.
+
+## Larger-n evidence for the sharp constant (2026-12-04)
+
+* `results/sharp_constant_numerics_d3.md`, `_d4.md` give exact n·(A(H) − A(G₁)) for generalized Petersen (d = 3, n ≤ 44) and
+  circulant (d = 4, n ≤ 40) graphs. They increase toward 1/d, slowly. The test graphs have small pathwidth, so they are poor
+  expanders; this is evidence, not a test of Theorem K's hypotheses.
+* `results/sharp_constant_model.md`: the leading term M_d(n) converges like n^{−1/d}. For d = 3 it reaches 0.332 only at n = 10⁸.

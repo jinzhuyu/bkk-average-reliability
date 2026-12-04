@@ -1,0 +1,25 @@
+### d=4, all connected 4-regular n=8, up to 24 triples each
+d=4: graphs=6 triples=144 violations=0; min over A,p of 1 - P(A&B)/(P(A)P(B)) = 1.998e-09
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff -3: 28 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff 12: 13 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff 3: 49 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff 6: 47 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff 9: 7 triples
+### d=4, all connected 4-regular n=9, up to 6 triples each
+  ... 10 graphs, 60 triples, bad=0
+d=4: graphs=16 triples=96 violations=0; min over A,p of 1 - P(A&B)/(P(A)P(B)) = 1.998e-09
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff -1/2: 12 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff -7/2: 1 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff 11/2: 33 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff 17/2: 22 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff 23/2: 3 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff 29/2: 5 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff 35/2: 1 triples
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff 5/2: 19 triples
+### d=4, all connected 4-regular n=10, 2 triples each
+  ... 10 graphs, 20 triples, bad=0
+  [planned n=11 triangle-free run skipped (time budget)]
+  [n=10 run stopped by referee after ~17 min (time budget); 20 triples on 10 graphs checked, 0 violations]
+### d=4, triangle-free (girth 4) 4-regular n=10, 1 triple each
+d=4: graphs=2 triples=2 violations=0; min over A,p of 1 - P(A&B)/(P(A)P(B)) = 1.998e-09
+   Lemma C residual (G1, Q=V-{u,v}): lowest order 8, coeff -4: 2 triples

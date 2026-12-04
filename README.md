@@ -22,6 +22,8 @@ A(G) = ∫₀¹ R_G(p) dp is the average all-terminal reliability.
     Theorem 5). See `reports/INDEPENDENT_VERIFICATION.md`. The referees are AI, not human experts, and all thresholds are
     astronomical or non-explicit.
   * See `PROOF_STATUS.md`, `theory/dense_regime.md` and `theory/sparse_regime.md`.
+* **Sharp constant (2026-12-04):** for fixed d ≥ 4, n·Δ(n,d) → −1/d, and for large n the best irregular graph has exactly one
+  vertex of degree d−1 and one of degree d+1 (Theorem K, refereed: CORRECTED AND VERIFIED). d = 3 and growing d are conjectures.
 * **Open:** the regime where d and n−d both grow, and every finite n between the computed range and the (non-explicit) n_0.
 * **Degree-balancing strategy:** at every computed pair (n ≤ 9, and n = 10 for d ∈ {2,3,7,8}), every irregular graph has a
   degree-balancing relocation that does not decrease A. A max→min move with a good x always exists at all 15 pairs tested,
@@ -43,6 +45,8 @@ A(G) = ∫₀¹ R_G(p) dp is the average all-terminal reliability.
 | `reports/review_*.md` | referee reports: Theorem S, Theorem S₃, dense regime with Theorem 5, novelty |
 | `theory/relocation_identity.md` | Lemmas 1–4, Theorem 5 (relocation identity), Kelmans, nested relocation, d = n−2, Whitney twists |
 | `theory/dense_regime.md` | Theorems D, D⁺, D\* (dense regime) with Lemmas F, Q, T, M |
+| `theory/sharp_constant.md` | Theorem K (fixed d ≥ 4): n·Δ → −1/d; best irregular graph has signature (d−1)¹dⁿ⁻²(d+1)¹ for large n |
+| `theory/middle_regime.md` | exploratory: unified isolation prediction, d ≈ α ln n, why the proofs stop |
 | `theory/sparse_regime.md` | Theorem S (fixed d ≥ 4) with Lemmas 1, W, E, C; Theorem S₃ (d = 3) with Lemmas W3, P |
 | `src/arel.cpp` | exact AR engine (frontier DP, vertex-subset recursion, brute force); modes eval, scan, xscan (exact integer ranking), reloc, pairs |
 | `src/arpy.py` | independent Python deletion–contraction (exact Fractions) |
@@ -70,6 +74,10 @@ python experiments/run_exhaustive_exact.py 10 4 --parts 16 --workers 6   # exact
 python experiments/summarize_exhaustive_exact.py   # results/exhaustive_exact/SUMMARY.md
 python experiments/check_geng_counts.py         # generation completeness vs OEIS A001349
 python experiments/check_relocation_smallp.py   # counterexample to the old small-p claim; Proposition 5a check (n <= 7)
+python experiments/irregular_structure.py      # best irregular graph vs relocations of the regular maximizer
+python experiments/sharp_constant_model.py      # convergence of the Theorem K leading term
+python experiments/sharp_constant_numerics.py d3   # exact n*(A(H)-A(G1)) on larger graphs (also d4)
+python experiments/middle_regime_model.py       # unified isolation prediction, d = alpha ln n
 python experiments/review_D_series.py           # referee checks (also review_D_*, review_S_*, review_S3_*)
 python experiments/build_table.py > results/delta_table.md
 python experiments/maxmin_all_x.py 10 6 --parts 8 --workers 6
