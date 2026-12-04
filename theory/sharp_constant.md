@@ -161,7 +161,7 @@ Hence, on (0, p₊],
    * *The leading term alone converges very slowly.* M_d(n) := n∫p^{d−1}e^{−Y} equals 0.221 at n = 44 and 0.249 at n = 10⁶ for
      d = 4; for d = 3 it is 0.224 at n = 44 and 0.332 at n = 10⁸ (`results/sharp_constant_model.md`).
    * *Exact evidence at larger n* (`results/sharp_constant_numerics_d3.md`, `_d4.md`). For cubic generalized Petersen graphs H up to
-     n = 44, n·(A(H) − A(G₁)) increases monotonically along each family: 0.118 → 0.148 (girth 5) and 0.121 → 0.160 (girth 6).
+     n = 44, n·(A(H) − A(G₁)) increases along each family (members with shorter girth dip below the trend): 0.118 → 0.148 (girth 5) and 0.121 → 0.160 (girth 6).
      The exact isolation integral n∫p²R_H is within 3% of M₃(n) (0.229 vs 0.224 at n = 44).
    * *Caveat.* These test graphs have small pathwidth, which is what makes the exact computation feasible. That makes them poor
      expanders: arc cuts of size 2d occur Θ(n²) times. So they are outside the hypotheses on H, and they are evidence only. The
